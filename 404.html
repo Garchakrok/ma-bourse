@@ -21,7 +21,7 @@
   .liens a:hover { border-color:var(--accent); }
 </style>
 <link rel="stylesheet" href="/theme.css">
-<script>try { var t = localStorage.getItem("ma-bourse-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<script>try { var t = localStorage.getItem("ma-bourse-theme"); if (/^(terminal|neon|clair|ocean|vert)$/.test(t)) document.documentElement.dataset.theme = t; } catch (e) {}</script>
 </head>
 <body class="page-texte">
 <main>

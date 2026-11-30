@@ -85,6 +85,7 @@
       '<div class="etat-sync ' + etatSync + '">● ' + texteEtat() + "</div>" +
       '<button type="button" data-a="sortir">Se déconnecter</button>' +
       '<a href="' + (/\/cours\//.test(location.pathname) ? "../" : "") + 'confidentialite.html">Confidentialité</a>' +
+      '<a href="' + (/\/cours\//.test(location.pathname) ? "../" : "") + 'mentions-legales.html">Mentions légales</a>' +
       '<button type="button" data-a="supprimer" class="danger">Supprimer mon compte et mes données</button>';
     zone.appendChild(menu);
     menu.querySelector('[data-a="sortir"]').onclick = deconnexion;
