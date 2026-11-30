@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ma-bourse-one.vercel.app/sitemap.xml
+Sitemap: https://www.mapetitebourse.fr/sitemap.xml
