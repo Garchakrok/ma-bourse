@@ -1,0 +1,156 @@
+// Comptes Google + sauvegarde en ligne (Firebase Auth + Firestore)
+// Les données restent aussi dans le navigateur (localStorage) : le site marche sans compte.
+(function () {
+  var CLES = ["ma-bourse-portefeuille", "ma-bourse-objectifs", "ma-bourse-liquidites", "ma-bourse-valeurs"];
+  var CLE_MAJ = "ma-bourse-maj", VERSION_SDK = "10.14.1";
+  var config = window.FIREBASE_CONFIG;
+  var enLigne = /^https?:$/.test(location.protocol);
+  var ls = window.localStorage, setOrig, removeOrig, minuterie = null, utilisateur = null, db = null, applique = false, derniereSync = null, etatSync = "";
+
+  // 1. Suivre les modifications locales pour les envoyer en ligne
+  try {
+    setOrig = Storage.prototype.setItem; removeOrig = Storage.prototype.removeItem;
+    Storage.prototype.setItem = function (k, v) { setOrig.call(this, k, v); if (this === ls && CLES.indexOf(k) >= 0 && !applique) modifie(); };
+    Storage.prototype.removeItem = function (k) { removeOrig.call(this, k); if (this === ls && CLES.indexOf(k) >= 0 && !applique) modifie(); };
+  } catch (e) {}
+  function modifie() {
+    try { setOrig.call(ls, CLE_MAJ, String(Date.now())); } catch (e) {}
+    if (!utilisateur) return;
+    clearTimeout(minuterie); etat("envoi"); minuterie = setTimeout(envoyer, 1200);
+  }
+  function donneesLocales() {
+    var d = {}; CLES.forEach(function (k) { var v = null; try { v = ls.getItem(k); } catch (e) {} d[k.replace("ma-bourse-", "")] = v; }); return d;
+  }
+  function envoyer() {
+    if (!utilisateur || !db) return;
+    var maj = +(ls.getItem(CLE_MAJ) || Date.now());
+    db.collection("portefeuilles").doc(utilisateur.uid).set({ donnees: donneesLocales(), maj: maj })
+      .then(function () { derniereSync = new Date(); etat("ok"); })
+      .catch(function () { etat("erreur"); });
+  }
+  function appliquer(donnees, maj) {
+    applique = true;
+    try {
+      CLES.forEach(function (k) { var v = donnees[k.replace("ma-bourse-", "")];
+        if (v == null) removeOrig.call(ls, k); else setOrig.call(ls, k, v); });
+      setOrig.call(ls, CLE_MAJ, String(maj));
+    } catch (e) {}
+    applique = false;
+  }
+  function viderLocal() { applique = true; try { CLES.concat([CLE_MAJ]).forEach(function (k) { removeOrig.call(ls, k); }); } catch (e) {} applique = false; }
+
+  // 2. Interface : bouton / menu du compte
+  var zone, menu;
+  function construire() {
+    if (!config) return;
+    var ancre = document.querySelector(".date"); if (!ancre) return;
+    zone = document.createElement("div"); zone.className = "compte";
+    ancre.parentNode.insertBefore(zone, ancre);
+    rendre();
+    document.addEventListener("click", function (e) { if (menu && zone && !zone.contains(e.target)) fermerMenu(); });
+  }
+  function initiales(u) { var n = (u.displayName || u.email || "?").trim(); return n.split(/\s+/).map(function (x) { return x[0]; }).join("").slice(0, 2).toUpperCase(); }
+  function esc(s) { return String(s || "").replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function rendre() {
+    if (!zone) return;
+    if (!utilisateur) {
+      zone.innerHTML = '<button class="btn-compte" type="button"' + (enLigne ? "" : ' title="La connexion fonctionne sur le site en ligne, pas depuis le fichier"') + '>' +
+        '<svg viewBox="0 0 48 48" width="14" height="14" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>' +
+        "<span>Se connecter</span></button>";
+      zone.querySelector("button").onclick = connexion;
+    } else {
+      zone.innerHTML = '<button class="avatar" type="button" title="Mon compte">' +
+        (utilisateur.photoURL ? '<img src="' + esc(utilisateur.photoURL) + '" alt="" referrerpolicy="no-referrer">' : esc(initiales(utilisateur))) +
+        '<i class="sync ' + etatSync + '"></i></button>';
+      zone.querySelector(".avatar").onclick = function (e) { e.stopPropagation(); menu ? fermerMenu() : ouvrirMenu(); };
+    }
+  }
+  function texteEtat() {
+    if (etatSync === "envoi") return "Synchronisation…";
+    if (etatSync === "erreur") return "Synchronisation impossible pour le moment";
+    if (derniereSync) return "Synchronisé à " + derniereSync.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+    return "Connecté";
+  }
+  function ouvrirMenu() {
+    menu = document.createElement("div"); menu.className = "menu-compte";
+    menu.innerHTML = '<div class="qui"><b>' + esc(utilisateur.displayName || "Mon compte") + "</b><span>" + esc(utilisateur.email || "") + "</span></div>" +
+      '<div class="etat-sync ' + etatSync + '">● ' + texteEtat() + "</div>" +
+      '<button type="button" data-a="sortir">Se déconnecter</button>' +
+      '<a href="confidentialite.html">Confidentialité</a>' +
+      '<button type="button" data-a="supprimer" class="danger">Supprimer mon compte et mes données</button>';
+    zone.appendChild(menu);
+    menu.querySelector('[data-a="sortir"]').onclick = deconnexion;
+    menu.querySelector('[data-a="supprimer"]').onclick = supprimer;
+  }
+  function fermerMenu() { if (menu) { menu.remove(); menu = null; } }
+  function etat(e) { etatSync = e; if (zone && utilisateur) { var i = zone.querySelector(".sync"); if (i) i.className = "sync " + e; }
+    if (menu) { var m = menu.querySelector(".etat-sync"); if (m) { m.className = "etat-sync " + e; m.textContent = "● " + texteEtat(); } } }
+
+  // 3. Firebase
+  function charger(src) { return new Promise(function (ok, ko) { var s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = ko; document.head.appendChild(s); }); }
+  var pret = null;
+  function demarrer() {
+    if (pret) return pret;
+    var base = "https://www.gstatic.com/firebasejs/" + VERSION_SDK + "/";
+    pret = charger(base + "firebase-app-compat.js")
+      .then(function () { return Promise.all([charger(base + "firebase-auth-compat.js"), charger(base + "firebase-firestore-compat.js")]); })
+      .then(function () {
+        firebase.initializeApp(config); db = firebase.firestore();
+        firebase.auth().onAuthStateChanged(surChangement);
+        return firebase.auth().getRedirectResult().catch(function () {});
+      });
+    return pret;
+  }
+  function surChangement(u) {
+    utilisateur = u || null; rendre(); fermerMenu();
+    if (!u) return;
+    etat("envoi");
+    db.collection("portefeuilles").doc(u.uid).get().then(function (doc) {
+      var localMaj = +(ls.getItem(CLE_MAJ) || 0);
+      if (doc.exists && doc.data() && doc.data().donnees) {
+        var d = doc.data(), distant = +(d.maj || 0);
+        if (distant > localMaj || !localMaj) {
+          var avant = JSON.stringify(donneesLocales());
+          appliquer(d.donnees, distant || Date.now());
+          derniereSync = new Date(); etat("ok");
+          if (JSON.stringify(donneesLocales()) !== avant && !sessionStorage.getItem("ma-bourse-recharge")) {
+            try { sessionStorage.setItem("ma-bourse-recharge", "1"); } catch (e) {}
+            location.reload(); return;
+          }
+        } else if (localMaj > distant) envoyer();
+        else { derniereSync = new Date(); etat("ok"); }
+      } else {
+        envoyer(); // première connexion : on envoie les données déjà présentes sur cet appareil
+      }
+      try { sessionStorage.removeItem("ma-bourse-recharge"); } catch (e) {}
+    }).catch(function () { etat("erreur"); });
+  }
+  function connexion() {
+    if (!enLigne) { alert("La connexion Google fonctionne sur le site en ligne (votre adresse vercel.app), pas en ouvrant le fichier depuis l'ordinateur."); return; }
+    demarrer().then(function () {
+      var p = new firebase.auth.GoogleAuthProvider(); p.setCustomParameters({ prompt: "select_account" });
+      return firebase.auth().signInWithPopup(p).catch(function (e) {
+        if (e && (e.code === "auth/popup-blocked" || e.code === "auth/operation-not-supported-in-this-environment")) return firebase.auth().signInWithRedirect(p);
+        if (e && e.code !== "auth/popup-closed-by-user" && e.code !== "auth/cancelled-popup-request") alert("Connexion impossible : " + (e.message || e.code));
+      });
+    });
+  }
+  function deconnexion() {
+    clearTimeout(minuterie);
+    var fin = function () { firebase.auth().signOut().then(function () { viderLocal(); location.reload(); }); };
+    if (etatSync === "envoi") { envoyer(); setTimeout(fin, 800); } else fin();
+  }
+  function supprimer() {
+    if (!confirm("Supprimer définitivement votre compte et toutes vos données enregistrées en ligne (lignes, objectifs, liquidités, liste de valeurs) ? Cette action est irréversible.")) return;
+    var u = firebase.auth().currentUser; if (!u) return;
+    db.collection("portefeuilles").doc(u.uid).delete()
+      .then(function () { return u.delete().catch(function (e) {
+        if (e && e.code === "auth/requires-recent-login") return u.reauthenticateWithPopup(new firebase.auth.GoogleAuthProvider()).then(function () { return u.delete(); });
+        throw e; }); })
+      .then(function () { viderLocal(); alert("Votre compte et vos données ont été supprimés."); location.reload(); })
+      .catch(function (e) { alert("Suppression impossible : " + ((e && e.message) || e)); });
+  }
+
+  function init() { construire(); if (config && enLigne) demarrer().catch(function () {}); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
