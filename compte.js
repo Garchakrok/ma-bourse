@@ -1,3 +1,11 @@
+// Thème choisi sur l'accueil (terminal, néon, clair, océan), appliqué avant l'affichage
+(function () {
+  var t = "terminal"; try { t = localStorage.getItem("ma-bourse-theme") || t; } catch (e) {}
+  if (!/^(terminal|neon|clair|ocean)$/.test(t)) t = "terminal";
+  document.documentElement.setAttribute("data-theme", t);
+  window.TV_THEME = t === "clair" ? "light" : "dark";
+  window.TV_FOND = { terminal: "#111113", neon: "#0f0a1c", clair: "#ffffff", ocean: "#0b1a2e" }[t];
+})();
 // Comptes Google + sauvegarde en ligne (Firebase Auth + Firestore)
 // Les données restent aussi dans le navigateur (localStorage) : le site marche sans compte.
 (function () {
@@ -76,7 +84,7 @@
     menu.innerHTML = '<div class="qui"><b>' + esc(utilisateur.displayName || "Mon compte") + "</b><span>" + esc(utilisateur.email || "") + "</span></div>" +
       '<div class="etat-sync ' + etatSync + '">● ' + texteEtat() + "</div>" +
       '<button type="button" data-a="sortir">Se déconnecter</button>' +
-      '<a href="confidentialite.html">Confidentialité</a>' +
+      '<a href="' + (/\/cours\//.test(location.pathname) ? "../" : "") + 'confidentialite.html">Confidentialité</a>' +
       '<button type="button" data-a="supprimer" class="danger">Supprimer mon compte et mes données</button>';
     zone.appendChild(menu);
     menu.querySelector('[data-a="sortir"]').onclick = deconnexion;

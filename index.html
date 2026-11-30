@@ -9,11 +9,11 @@
 <style>
   :root {
     --bg:#0a0a0b; --card:#111113; --card2:#251d52; --text:#ededed; --muted:#9b9ba1; --faint:#6b6b72;
-    --accent:#f5a524; --accent2:#22d3ee; --accent3:#a78bfa; --border:rgba(255,255,255,.16); --border2:rgba(245,165,36,.45);
+    --accent:#f5a524; --accent2:#22d3ee; --accent3:#a78bfa; --border:rgba(255,255,255,.16); --border2:color-mix(in srgb, var(--accent) 45%, transparent);
   }
   * { box-sizing:border-box; }
   body { margin:0; min-height:100vh; font-family:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--text);
-    background: radial-gradient(900px 600px at 0% 0%, rgba(245,165,36,.25), transparent 60%),
+    background: radial-gradient(900px 600px at 0% 0%, color-mix(in srgb, var(--accent) 25%, transparent), transparent 60%),
                 radial-gradient(900px 700px at 100% 10%, rgba(34,211,238,.18), transparent 60%),
                 radial-gradient(1000px 700px at 50% 100%, rgba(255,255,255,.22), transparent 60%),
                 linear-gradient(160deg, #1a1240 0%, #0a0a0b 45%, #0e1533 100%);
@@ -21,7 +21,7 @@
   header { display:flex; align-items:center; justify-content:space-between; padding:20px 32px; }
   .logo { display:flex; align-items:center; gap:10px; font-weight:800; font-size:18px; letter-spacing:-.02em; }
   .logo i { width:30px; height:30px; border-radius:10px; background:linear-gradient(135deg,var(--accent),var(--accent3) 55%,var(--accent2));
-    display:grid; place-items:center; font-style:normal; font-size:15px; box-shadow:0 4px 20px rgba(245,165,36,.45); }
+    display:grid; place-items:center; font-style:normal; font-size:15px; box-shadow:0 4px 20px color-mix(in srgb, var(--accent) 45%, transparent); }
   .date { color:var(--muted); font-size:13px; }
   main { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:20px 32px 60px; }
   h1 { font-size:clamp(30px, 5vw, 52px); font-weight:800; letter-spacing:-.03em; margin:0; text-align:center; }
@@ -62,7 +62,7 @@
   .choix { grid-template-columns:repeat(4, minmax(0, 340px)) !important; gap:18px !important; }
   .porte { --c:#f5a524; border-top:3px solid var(--c) !important; padding:24px 22px 18px !important;
     background:linear-gradient(180deg, color-mix(in srgb, var(--c) 9%, var(--card)) 0%, var(--card) 45%) !important; }
-  .porte.bourse { --c:#f5a524; } .porte.crypto { --c:#38bdf8; } .porte.pf { --c:#22c55e; } .porte.macro { --c:#c084fc; }
+  .porte.bourse { --c:#f5a524; } .porte.crypto { --c:#38bdf8; } .porte.pf { --c:#22c55e; } .porte.macro { --c:#c084fc; } .porte.simu { --c:#2dd4bf; }
   .porte:hover { border-color:var(--c) !important; box-shadow:0 18px 50px color-mix(in srgb, var(--c) 14%, transparent) !important; transform:translateY(-5px) !important; }
   .porte .num { color:var(--c) !important; }
   .porte .num .k { color:var(--c) !important; }
@@ -103,7 +103,7 @@
   .cp.pea { color:#22c55e; } .cp.cto { color:#38bdf8; } .cp.cr { color:#c084fc; }
   @media (max-width:760px){ .liste { min-height:0; } .porte p { min-height:0; } }
   /* Carte fusionnée Bourse & crypto + fenêtre de choix */
-  .choix { grid-template-columns:repeat(3, minmax(0, 380px)) !important; }
+  .choix { grid-template-columns:repeat(4, minmax(0, 340px)) !important; }
   .porte.marches { --c:#f5a524; border-top:3px solid #f5a524 !important; border-image:linear-gradient(90deg,#f5a524,#38bdf8) 1 0 0 0 !important; }
   .porte.marches .go { background:linear-gradient(90deg,#f5a524,#38bdf8); -webkit-background-clip:text; background-clip:text; color:transparent !important; }
   .sous-t { font:600 10.5px var(--mono); text-transform:uppercase; letter-spacing:.08em; margin:2px 6px 2px; }
@@ -120,8 +120,8 @@
   .fc-opt:hover, .fc-opt:focus-visible { background:color-mix(in srgb, var(--c) 15%, transparent); transform:translateX(3px); outline:none; }
   .fc-ico { font-size:30px; text-align:center; } .fc-opt b { display:block; font-size:17px; color:var(--c); } .fc-opt small { display:block; color:var(--muted); font-size:13px; margin-top:3px; line-height:1.4; }
   .fc-go { font:700 20px var(--mono); color:var(--c); }
-  @media (max-width:1400px){ .choix { grid-template-columns:repeat(3, minmax(0, 360px)) !important; } }
-  @media (max-width:1100px){ .choix { grid-template-columns:minmax(0, 560px) !important; } }
+  @media (max-width:1400px){ .choix { grid-template-columns:repeat(2, minmax(0, 440px)) !important; } }
+  @media (max-width:760px){ .choix { grid-template-columns:minmax(0, 560px) !important; } }
 </style>
 </head>
 <body>
@@ -132,6 +132,12 @@
 <main>
   <h1>Bonjour 👋 Que voulez-vous <span>suivre</span> ?</h1>
   <p class="sous">Choisissez votre tableau de bord.</p>
+  <div class="themes" role="radiogroup" aria-label="Thème du site"><span class="lab">Thème :</span>
+    <button type="button" data-t="terminal" role="radio"><span class="pastille" style="background:linear-gradient(135deg,#0a0a0b 50%,#f5a524 50%)"></span>Terminal</button>
+    <button type="button" data-t="neon" role="radio"><span class="pastille" style="background:linear-gradient(135deg,#07040f 40%,#ff2bd6 40%,#ff2bd6 70%,#00e5ff 70%)"></span>Néon</button>
+    <button type="button" data-t="clair" role="radio"><span class="pastille" style="background:linear-gradient(135deg,#ffffff 50%,#b45309 50%)"></span>Clair</button>
+    <button type="button" data-t="ocean" role="radio"><span class="pastille" style="background:linear-gradient(135deg,#06111f 50%,#2dd4bf 50%)"></span>Océan</button>
+  </div>
   <div class="choix">
     <a class="porte marches" href="#marches" id="porte-marches" role="button" aria-haspopup="dialog">
       <div class="ico">📈 🪙</div>
@@ -154,6 +160,13 @@
       <div class="liste" id="l-macro"></div>
       <div class="go">Ouvrir la macro →</div>
     </a>
+    <a class="porte simu" href="simulateur.html">
+      <div class="ico">🧮</div>
+      <h2>Simulateur</h2>
+      <p>Intérêts composés, objectif d'épargne et effet de l'inflation : voyez ce que donnent vos placements dans le temps.</p>
+      <div class="liste" id="l-simu"></div>
+      <div class="go">Ouvrir le simulateur →</div>
+    </a>
   </div>
 </main>
 <div class="fen-choix" id="fen-choix" role="dialog" aria-modal="true" aria-labelledby="fc-titre">
@@ -163,7 +176,7 @@
     <a class="fc-opt c" href="crypto.html"><span class="fc-ico">🪙</span><span><b>Cryptomonnaies</b><small>Bitcoin, Ethereum et les autres, sentiment du marché crypto</small></span><span class="fc-go">→</span></a>
   </div>
 </div>
-<footer>Page personnelle, à titre d'information uniquement, ne constitue pas un conseil d'investissement.</footer>
+<footer><a href="cours/" style="color:var(--accent);text-decoration:none">📚 Apprendre la macro : 25 cours gratuits</a> · Page personnelle, à titre d'information uniquement, ne constitue pas un conseil d'investissement.</footer>
 <script>
 const n = new Date();
 document.getElementById("date").textContent = n.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" }).replace(/^./, c => c.toUpperCase());
@@ -230,6 +243,19 @@ async function macro() {
 }
 function tout() { bourse(); crypto(); macro(); }
 tout(); portefeuille(); setInterval(tout, 60000);
+// 5. Simulateur : trois exemples d'intérêts composés (20 ans à 5 % par an)
+(function () {
+  const r = Math.pow(1.05, 1 / 12) - 1, fv = m => m * (Math.pow(1 + r, 240) - 1) / r;
+  document.getElementById("l-simu").innerHTML = '<div class="sous-t" style="color:var(--c)">20 ans à 5 % par an</div>' + [50, 100, 200].map(m =>
+    `<div class="l"><span class="lg ini m">€</span><span class="nm">${m} € par mois</span><span class="px">${nf(fv(m), 0)} €</span><span class="ch pos">+${nf(fv(m) - m * 240, 0)} €</span></div>`).join("") +
+    '<div class="vide" style="margin-top:8px"><span>dont intérêts en vert · exemple théorique</span></div>';
+})();
+// Choix du thème : enregistré dans le navigateur, appliqué à toutes les pages
+function marquerTheme() { const t = document.documentElement.getAttribute("data-theme") || "terminal";
+  document.querySelectorAll(".themes button").forEach(b => { b.classList.toggle("on", b.dataset.t === t); b.setAttribute("aria-checked", b.dataset.t === t); }); }
+document.querySelectorAll(".themes button").forEach(b => b.onclick = () => {
+  document.documentElement.setAttribute("data-theme", b.dataset.t); try { localStorage.setItem("ma-bourse-theme", b.dataset.t); } catch (e) {} marquerTheme(); });
+marquerTheme();
 // Carte Bourse & crypto : fenêtre de choix
 const fc = document.getElementById("fen-choix");
 function ouvrirChoix(e) { if (e) e.preventDefault(); fc.classList.add("ouverte"); fc.querySelector(".fc-opt").focus(); }
