@@ -4,7 +4,7 @@
   if (!/^(terminal|neon|clair|ocean|vert)$/.test(t)) t = "terminal";
   document.documentElement.setAttribute("data-theme", t);
   window.TV_THEME = t === "clair" ? "light" : "dark";
-  window.TV_FOND = { terminal: "#111113", neon: "#0f0a1c", clair: "#ebe9e3", ocean: "#0b1a2e", vert: "#08130d" }[t];
+  window.TV_FOND = { terminal: "#111113", neon: "#0f0a1c", clair: "#f6f0e4", ocean: "#0b1a2e", vert: "#03100a" }[t];
 })();
 // Comptes Google + sauvegarde en ligne (Firebase Auth + Firestore)
 // Les données restent aussi dans le navigateur (localStorage) : le site marche sans compte.
