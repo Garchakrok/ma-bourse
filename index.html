@@ -101,8 +101,27 @@
   .cpts { display:flex; gap:6px; flex-wrap:wrap; margin-top:auto; }
   .cp { font:600 11px var(--mono); padding:3px 8px; border-radius:4px; border:1px solid var(--border); }
   .cp.pea { color:#22c55e; } .cp.cto { color:#38bdf8; } .cp.cr { color:#c084fc; }
-  @media (max-width:1400px){ .choix { grid-template-columns:repeat(2, minmax(0, 440px)) !important; } }
-  @media (max-width:760px){ .choix { grid-template-columns:1fr !important; } .liste { min-height:0; } .porte p { min-height:0; } }
+  @media (max-width:760px){ .liste { min-height:0; } .porte p { min-height:0; } }
+  /* Carte fusionnée Bourse & crypto + fenêtre de choix */
+  .choix { grid-template-columns:repeat(3, minmax(0, 380px)) !important; }
+  .porte.marches { --c:#f5a524; border-top:3px solid #f5a524 !important; border-image:linear-gradient(90deg,#f5a524,#38bdf8) 1 0 0 0 !important; }
+  .porte.marches .go { background:linear-gradient(90deg,#f5a524,#38bdf8); -webkit-background-clip:text; background-clip:text; color:transparent !important; }
+  .sous-t { font:600 10.5px var(--mono); text-transform:uppercase; letter-spacing:.08em; margin:2px 6px 2px; }
+  .sous-t.b { color:#f5a524; } .sous-t.c { color:#38bdf8; margin-top:8px; }
+  #l-crypto .lg.ini { color:#38bdf8; }
+  .fen-choix { position:fixed; inset:0; z-index:300; background:rgba(0,0,0,.7); backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px); display:none; align-items:center; justify-content:center; padding:20px; }
+  .fen-choix.ouverte { display:flex; }
+  .fc-boite { width:min(520px, 100%); background:var(--card); border:1px solid var(--border2, #2a2a2e); border-radius:10px; padding:18px; display:flex; flex-direction:column; gap:12px; animation:apparition .25s ease; }
+  .fc-haut { display:flex; align-items:center; justify-content:space-between; } .fc-haut b { font-size:18px; }
+  .fc-x { background:none; border:1px solid var(--border); color:var(--text); width:32px; height:32px; border-radius:5px; font-size:18px; cursor:pointer; }
+  .fc-opt { --c:#f5a524; display:grid; grid-template-columns:48px 1fr auto; align-items:center; gap:14px; padding:16px; border-radius:8px; text-decoration:none; color:var(--text);
+    border:1px solid color-mix(in srgb, var(--c) 40%, transparent); border-left:3px solid var(--c); background:color-mix(in srgb, var(--c) 7%, transparent); transition:background .15s, transform .15s; }
+  .fc-opt.c { --c:#38bdf8; }
+  .fc-opt:hover, .fc-opt:focus-visible { background:color-mix(in srgb, var(--c) 15%, transparent); transform:translateX(3px); outline:none; }
+  .fc-ico { font-size:30px; text-align:center; } .fc-opt b { display:block; font-size:17px; color:var(--c); } .fc-opt small { display:block; color:var(--muted); font-size:13px; margin-top:3px; line-height:1.4; }
+  .fc-go { font:700 20px var(--mono); color:var(--c); }
+  @media (max-width:1400px){ .choix { grid-template-columns:repeat(3, minmax(0, 360px)) !important; } }
+  @media (max-width:1100px){ .choix { grid-template-columns:minmax(0, 560px) !important; } }
 </style>
 </head>
 <body>
@@ -114,19 +133,12 @@
   <h1>Bonjour 👋 Que voulez-vous <span>suivre</span> ?</h1>
   <p class="sous">Choisissez votre tableau de bord.</p>
   <div class="choix">
-    <a class="porte bourse" href="bourse.html">
-      <div class="ico">📈</div>
-      <h2>Bourse</h2>
-      <p>Vos actions et ETF, leurs graphiques, données clés, signaux, agenda et la carte du CAC 40.</p>
-      <div class="liste" id="l-bourse"></div><div class="astuce">survolez : signal technique du jour</div>
-      <div class="go">Ouvrir la bourse →</div>
-    </a>
-    <a class="porte crypto" href="crypto.html">
-      <div class="ico">🪙</div>
-      <h2>Cryptomonnaies</h2>
-      <p>Bitcoin, Ethereum et les autres : cours, graphiques, sentiment du marché crypto et actualités.</p>
-      <div class="liste" id="l-crypto"></div><div class="astuce">survolez : signal technique du jour</div>
-      <div class="go">Ouvrir les cryptos →</div>
+    <a class="porte marches" href="#marches" id="porte-marches" role="button" aria-haspopup="dialog">
+      <div class="ico">📈 🪙</div>
+      <h2>Bourse &amp; crypto</h2>
+      <p>Actions, ETF et cryptomonnaies : cours, graphiques, signaux, agenda, carte du CAC 40 et sentiment du marché.</p>
+      <div class="liste"><div class="sous-t b">Bourse</div><div id="l-bourse"></div><div class="sous-t c">Crypto</div><div id="l-crypto"></div></div><div class="astuce">survolez : signal technique du jour</div>
+      <div class="go">Choisir : bourse ou crypto →</div>
     </a>
     <a class="porte pf" href="portefeuille.html">
       <div class="ico">💼</div>
@@ -144,6 +156,13 @@
     </a>
   </div>
 </main>
+<div class="fen-choix" id="fen-choix" role="dialog" aria-modal="true" aria-labelledby="fc-titre">
+  <div class="fc-boite">
+    <div class="fc-haut"><b id="fc-titre">Que voulez-vous ouvrir ?</b><button type="button" class="fc-x" id="fc-x" aria-label="Fermer">×</button></div>
+    <a class="fc-opt b" href="bourse.html"><span class="fc-ico">📈</span><span><b>Bourse</b><small>Actions et ETF, graphiques, données clés, agenda, carte du CAC 40</small></span><span class="fc-go">→</span></a>
+    <a class="fc-opt c" href="crypto.html"><span class="fc-ico">🪙</span><span><b>Cryptomonnaies</b><small>Bitcoin, Ethereum et les autres, sentiment du marché crypto</small></span><span class="fc-go">→</span></a>
+  </div>
+</div>
 <footer>Page personnelle, à titre d'information uniquement, ne constitue pas un conseil d'investissement.</footer>
 <script>
 const n = new Date();
@@ -176,13 +195,13 @@ function ligne(nom, logoid, prix, dev, chg, rec) {
 const BOURSE = [["S&P 500 (ETF)", "AMEX:SPY"], ["MSCI World", "EURONEXT:CW8"], ["Apple", "NASDAQ:AAPL"], ["Microsoft", "NASDAQ:MSFT"], ["Nvidia", "NASDAQ:NVDA"], ["Amazon", "NASDAQ:AMZN"]];
 async function bourse() {
   const d = await scan("global", BOURSE.map(x => x[1]), ["close", "change", "currency", "logoid", "Recommend.All"]);
-  document.getElementById("l-bourse").innerHTML = BOURSE.map(([nom, s]) => { const x = d[s]; return x ? ligne(nom, x[3], x[0], DEV[x[2]] || x[2], x[1], x[4]) : ""; }).join("") || '<div class="vide">Cours indisponibles</div>';
+  document.getElementById("l-bourse").innerHTML = BOURSE.slice(0, 3).map(([nom, s]) => { const x = d[s]; return x ? ligne(nom, x[3], x[0], DEV[x[2]] || x[2], x[1], x[4]) : ""; }).join("") || '<div class="vide">Cours indisponibles</div>';
 }
 // 2. Crypto
 const CRYPTO = [["Bitcoin", "KRAKEN:BTCEUR"], ["Ethereum", "BITSTAMP:ETHEUR"], ["Solana", "COINBASE:SOLEUR"], ["XRP", "BITSTAMP:XRPEUR"], ["BNB", "BINANCE:BNBEUR"], ["Cardano", "KRAKEN:ADAEUR"]];
 async function crypto() {
   const d = await scan("crypto", CRYPTO.map(x => x[1]), ["close", "change", "currency", "base_currency_logoid", "Recommend.All"]);
-  document.getElementById("l-crypto").innerHTML = CRYPTO.map(([nom, s]) => { const x = d[s]; return x ? ligne(nom, x[3], x[0], "€", x[1], x[4]) : ""; }).join("") || '<div class="vide">Cours indisponibles</div>';
+  document.getElementById("l-crypto").innerHTML = CRYPTO.slice(0, 3).map(([nom, s]) => { const x = d[s]; return x ? ligne(nom, x[3], x[0], "€", x[1], x[4]) : ""; }).join("") || '<div class="vide">Cours indisponibles</div>';
 }
 // 3. Portefeuille : les logos de vos lignes, leur variation du jour et la répartition par compte
 async function portefeuille() {
@@ -211,6 +230,14 @@ async function macro() {
 }
 function tout() { bourse(); crypto(); macro(); }
 tout(); portefeuille(); setInterval(tout, 60000);
+// Carte Bourse & crypto : fenêtre de choix
+const fc = document.getElementById("fen-choix");
+function ouvrirChoix(e) { if (e) e.preventDefault(); fc.classList.add("ouverte"); fc.querySelector(".fc-opt").focus(); }
+function fermerChoix() { fc.classList.remove("ouverte"); }
+document.getElementById("porte-marches").addEventListener("click", ouvrirChoix);
+fc.addEventListener("click", e => { if (e.target === fc || e.target.id === "fc-x") fermerChoix(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") fermerChoix(); });
+if (location.hash === "#marches") ouvrirChoix();
 </script>
 <script src="theme.js"></script>
 </body>

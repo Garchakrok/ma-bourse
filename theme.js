@@ -14,7 +14,7 @@
   // Page d'accueil : numéros et touches sur les cartes, ligne d'invite
   document.querySelectorAll(".porte").forEach(function (p, i) {
     var d = document.createElement("div"); d.className = "num";
-    d.innerHTML = "<span>0" + (i + 1) + " /</span><span class=\"k\">" + (i + 1) + "</span>";
+    d.innerHTML = "<span>0" + (i + 1) + " /</span>";
     p.insertBefore(d, p.firstChild);
   });
   var h1 = document.querySelector("main > h1");
