@@ -1,6 +1,6 @@
 // Thème « Terminal » : barre d'état des marchés, raccourcis clavier, flash des chiffres
 (function () {
-  var PAGES = [["index.html", "Accueil"], ["bourse.html", "Bourse"], ["crypto.html", "Crypto"], ["portefeuille.html", "Portefeuille"]];
+  var PAGES = [["index.html", "Accueil"], ["bourse.html", "Bourse"], ["crypto.html", "Crypto"], ["portefeuille.html", "Portefeuille"], ["macro.html", "Macro"]];
   var ici = (location.pathname.split("/").pop() || "index.html").toLowerCase() || "index.html";
 
   // Boutons du haut : on remplace les émojis par la touche de raccourci
@@ -49,7 +49,7 @@
     var html = MARCHES.map(function (mk) { var e = etatMarche(mk, t);
       return '<span class="m"><span class="pt ' + e.c + '"></span><b>' + mk.nom + "</b> " + e.txt + ' <span class="detail">· ' + e.det + "</span></span>"; }).join("");
     html += '<span class="m"><span class="pt ouvert"></span><b>CRYPTO</b> 24 h/24</span>';
-    html += '<span class="droite"><span class="raccourcis"><kbd>0</kbd> Accueil <kbd>1</kbd> Bourse <kbd>2</kbd> Crypto <kbd>3</kbd> Portefeuille</span><span class="horloge">PARIS ' + t.txt + "</span></span>";
+    html += '<span class="droite"><span class="raccourcis"><kbd>0</kbd> Accueil <kbd>1</kbd> Bourse <kbd>2</kbd> Crypto <kbd>3</kbd> Portefeuille <kbd>4</kbd> Macro</span><span class="horloge">PARIS ' + t.txt + "</span></span>";
     barre.innerHTML = html;
     if (inv) {
       var d = new Date().toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", timeZone: "Europe/Paris" });
@@ -58,11 +58,11 @@
   }
   majBarre(); setInterval(majBarre, 1000);
 
-  // Raccourcis clavier : 0 à 3 pour changer de page, / pour chercher une valeur
+  // Raccourcis clavier : 0 à 4 pour changer de page, / pour chercher une valeur
   document.addEventListener("keydown", function (e) {
     var el = document.activeElement, tag = el && el.tagName;
     if (e.metaKey || e.ctrlKey || e.altKey || tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA" || (el && el.isContentEditable)) return;
-    if (/^[0-3]$/.test(e.key)) { var p = PAGES[+e.key][0]; if (p !== ici) location.href = p; }
+    if (/^[0-4]$/.test(e.key)) { var p = PAGES[+e.key][0]; if (p !== ici) location.href = p; }
     else if (e.key === "/") { var b = document.getElementById("ouvrir-ajout"), a = document.getElementById("ajout");
       if (b) { e.preventDefault(); if (a && !a.classList.contains("ouvert")) b.click(); var c = document.getElementById("ajout-code"); if (c) c.focus(); } }
   });

@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Macro · Ma bourse</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#0a0a0b; --card:#111113; --card2:#111113; --text:#ededed; --muted:#9b9ba1; --faint:#6b6b72;
+    --accent:#f5a524; --accent2:#f5a524; --accent3:#f5a524; --border:rgba(255,255,255,.08); --border2:rgba(245,165,36,.45);
+    --pos:#22c55e; --neg:#ef4444; --radius:6px; --mono:"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--text); background:var(--bg); -webkit-font-smoothing:antialiased; }
+  .topbar { position:sticky; top:0; z-index:50; backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-bottom:1px solid var(--border); }
+  .topbar .in { max-width:1500px; margin:0 auto; padding:14px 32px; display:flex; align-items:center; gap:28px; }
+  .logo { display:flex; align-items:center; gap:10px; font-weight:800; font-size:18px; letter-spacing:-.02em; white-space:nowrap; color:var(--text); text-decoration:none; }
+  .logo i { width:30px; height:30px; display:grid; place-items:center; font-style:normal; }
+  nav { display:flex; gap:4px; flex:1; overflow-x:auto; }
+  nav a { color:var(--muted); text-decoration:none; font-weight:500; padding:7px 12px; white-space:nowrap; }
+  .switch { display:flex; padding:3px; white-space:nowrap; flex:none; }
+  .switch a { color:var(--muted); text-decoration:none; font-weight:600; padding:5px 11px; }
+  .date { color:var(--muted); white-space:nowrap; }
+
+  main { padding:6px 32px 40px; max-width:1500px; margin:0 auto; }
+  section { margin-top:22px; scroll-margin-top:80px; }
+  .tete { display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-bottom:10px; flex-wrap:wrap; }
+  h2 { margin:0; font-size:18px; font-weight:600; display:flex; align-items:center; gap:12px; }
+  .aide { color:var(--faint); font:500 11.5px var(--mono); margin:0; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); position:relative; overflow:hidden; }
+
+  /* Bandeau des chiffres clés */
+  .cles { display:grid; grid-template-columns:repeat(6, 1fr); gap:8px; margin-top:16px; }
+  .legende-tv { display:flex; align-items:center; gap:10px; margin:0 0 10px; padding:9px 12px; border:1px solid var(--border2); border-left:3px solid var(--accent); border-radius:5px;
+    background:rgba(245,165,36,.07); color:var(--text); font-size:13px; line-height:1.4; }
+  .legende-tv b { color:var(--accent); font-weight:600; }
+  .legende-tv .tvb { flex:none; width:18px; height:18px; font-size:11px; background:var(--accent); color:#0a0a0b; margin:0; }
+  .tvb, td[data-tv]::after, tr[data-tv] td:first-child::after, .k[data-tv] .t::after { content:"T"; display:inline-grid; place-items:center; width:13px; height:13px; margin-left:6px; border-radius:3px;
+    background:rgba(245,165,36,.22); color:var(--accent); font:700 9px var(--mono); vertical-align:1px; letter-spacing:0; }
+  .tvb { margin:0 2px 0 0; }
+  .k { padding:9px 12px 8px; min-width:0; }
+  .k .t { font:500 10.5px var(--mono); color:var(--faint); text-transform:uppercase; letter-spacing:.06em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .k .v { font:600 19px var(--mono); letter-spacing:-.02em; margin-top:3px; white-space:nowrap; }
+  .k .d { font:500 11px var(--mono); margin-top:1px; white-space:nowrap; color:var(--muted); }
+
+  .deux { display:grid; grid-template-columns:1.55fr 1fr; column-gap:14px; align-items:start;
+    grid-template-areas:"t1 t2" "leg leg" "c1 c2"; }
+  .deux .t1 { grid-area:t1; } .deux .t2 { grid-area:t2; scroll-margin-top:80px; } .deux .legende-tv { grid-area:leg; } .deux .c1 { grid-area:c1; } .deux .c2 { grid-area:c2; }
+  .trois { display:grid; grid-template-columns:repeat(3, 1fr); gap:14px; }
+  .deux > *, .trois > *, .cles > * { min-width:0; }
+  .bloc h3 { margin:0; padding:10px 14px 8px; font:600 11px var(--mono); color:var(--accent); text-transform:uppercase; letter-spacing:.07em; border-bottom:1px solid var(--border);
+    display:flex; justify-content:space-between; gap:8px; }
+  .bloc h3 span { color:var(--faint); font-weight:500; text-transform:none; letter-spacing:0; }
+  .defile { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th { font:500 10.5px var(--mono); color:var(--faint); text-transform:uppercase; letter-spacing:.05em; text-align:right; padding:7px 10px; white-space:nowrap; }
+  th:first-child, td:first-child { text-align:left; }
+  td { padding:6px 10px; border-top:1px solid var(--border); text-align:right; font-family:var(--mono); white-space:nowrap; }
+  td:first-child { font-family:"Inter", system-ui, sans-serif; font-weight:500; }
+  td .sous { color:var(--faint); font-size:11px; font-family:var(--mono); margin-left:6px; }
+  tr:hover td { background:rgba(255,255,255,.025); }
+  .pos { color:var(--pos); } .neg { color:var(--neg); } .att { color:var(--accent); } .gris { color:var(--faint); }
+  .pastille { display:inline-block; width:7px; height:7px; border-radius:50%; margin-right:6px; vertical-align:1px; }
+  .note { color:var(--faint); font-size:11.5px; padding:8px 14px 10px; border-top:1px solid var(--border); line-height:1.5; }
+  .note a { color:var(--muted); }
+
+  .pompe { display:grid; grid-template-columns:repeat(3, 1fr); }
+  .pompe > div { padding:12px 14px; border-right:1px solid var(--border); }
+  .pompe > div:last-child { border-right:0; }
+  .pompe .t { font:500 10.5px var(--mono); color:var(--faint); text-transform:uppercase; letter-spacing:.06em; }
+  .pompe .v { font:600 22px var(--mono); margin-top:4px; letter-spacing:-.02em; }
+  .pompe .v small { font-size:12px; color:var(--muted); font-weight:500; }
+
+  .agenda { display:grid; grid-template-columns:1.45fr 1fr; gap:14px; align-items:stretch; }
+  .agenda > * { min-width:0; }
+  .agenda .card { height:660px; display:flex; flex-direction:column; }
+  .agenda h3 { align-items:center; flex-wrap:wrap; }
+  .cal .zone { flex:1; min-height:0; }
+  .filtres-cal { display:flex; flex-wrap:wrap; gap:3px; border:1px solid var(--border); border-radius:5px; padding:2px; }
+  .filtres-cal button { background:none; border:0; color:var(--muted); font:600 11px var(--mono); padding:3px 9px; border-radius:3px; cursor:pointer; letter-spacing:0; text-transform:none; }
+  .filtres-cal button:hover { color:var(--text); }
+  .filtres-cal button.on { background:var(--accent); color:#0a0a0b; }
+  .lire { display:flex; flex-wrap:wrap; gap:4px 14px; padding:9px 14px; border-bottom:1px solid var(--border); font-size:12.5px; color:var(--muted); background:rgba(255,255,255,.02); }
+  .lire b { color:var(--text); font-weight:600; } .lire i { font-style:normal; color:var(--accent); font-weight:600; }
+  .lire .cle { flex-basis:100%; color:var(--text); }
+  .lire span { white-space:nowrap; }
+  .lire .cle { white-space:normal; }
+  .guide-liste { flex:1; min-height:0; overflow-y:auto; }
+  .g { border-bottom:1px solid var(--border); }
+  .g summary { list-style:none; cursor:pointer; padding:10px 14px; display:flex; flex-direction:column; gap:2px; position:relative; padding-right:34px; }
+  .g summary::-webkit-details-marker { display:none; }
+  .g summary::after { content:"+"; position:absolute; right:14px; top:10px; font:600 16px var(--mono); color:var(--accent); }
+  .g[open] summary::after { content:"−"; }
+  .g summary:hover { background:rgba(245,165,36,.05); }
+  .g-nom { font-weight:600; font-size:14px; }
+  .g-ex { font-size:12px; color:var(--muted); }
+  .g p { margin:0 14px 8px; font-size:13px; line-height:1.5; color:var(--text); }
+  .g .g-quand { color:var(--muted); font:500 12px var(--mono); }
+  .g-si { margin:0 14px 12px; display:flex; flex-wrap:wrap; gap:5px; align-items:center; font-size:12.5px; }
+  .g-si > span { width:100%; color:var(--muted); margin-bottom:1px; }
+  .g-si em { font-style:normal; font:500 12px var(--mono); padding:3px 7px; border-radius:4px; background:rgba(255,255,255,.05); border:1px solid var(--border); }
+  .pos-n { color:var(--pos); } .neg-n { color:var(--neg); }
+  .guide-liste[hidden] { display:none; }
+  table.lex td { white-space:normal; font-size:13px; padding:8px 14px; vertical-align:top; }
+  table.lex td:first-child { font:600 12.5px var(--mono); color:var(--accent); width:42%; }
+  table.lex td:last-child { text-align:left; font-family:"Inter",system-ui,sans-serif; color:var(--text); }
+  /* Fenêtre graphique */
+  [data-s] { cursor:pointer; }
+  .k[data-s]:hover, td[data-s]:hover, tr[data-s]:hover td { background:rgba(245,165,36,.07) !important; }
+  .fenetre { position:fixed; inset:0; z-index:200; background:rgba(0,0,0,.72); backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px); display:none; align-items:center; justify-content:center; padding:24px; }
+  .fenetre.ouverte { display:flex; }
+  .fenetre .boite { width:min(1100px, 100%); height:min(640px, 100%); display:flex; flex-direction:column; border-color:var(--border2) !important; }
+  .fenetre .haut { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 14px; border-bottom:1px solid var(--border); }
+  .fenetre .haut b { font:600 13px var(--mono); color:var(--accent); text-transform:uppercase; letter-spacing:.05em; }
+  .fenetre .haut span { color:var(--faint); font:500 11.5px var(--mono); margin-left:10px; }
+  .fenetre .fermer { background:none; border:1px solid var(--border); color:var(--text); width:30px; height:30px; border-radius:4px; font-size:18px; cursor:pointer; line-height:1; }
+  .fenetre .fermer:hover { border-color:var(--accent); color:var(--accent); }
+  .fenetre .graph { flex:1; min-height:0; }
+  .fenetre .sans { height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; padding:24px; text-align:center; color:var(--muted); }
+  .fenetre .sans .btn { display:inline-block; padding:9px 16px; text-decoration:none; font-size:14px; }
+  @media (max-width:700px){ .fenetre { padding:0; } .fenetre .boite { height:100%; border-radius:0 !important; } }
+
+  /* Écran de choix et vues */
+  .choix-macro { display:none; padding:34px 0 10px; }
+  .choix-macro h1 { margin:0; text-align:center; font-size:30px; letter-spacing:-.02em; }
+  .choix-macro .sous { text-align:center; color:var(--muted); margin:8px 0 26px; }
+  .cartes { display:flex; flex-direction:column; gap:10px; max-width:940px; margin:0 auto; }
+  .cm { --c:var(--accent); position:relative; display:grid; grid-template-columns:46px 1fr auto auto; align-items:center; gap:18px; padding:16px 20px 16px 18px;
+    background:var(--card); border:1px solid var(--border); border-left:4px solid var(--c); border-radius:6px; text-decoration:none; color:var(--text); transition:transform .15s, border-color .15s, background .15s; }
+  .cm:hover { transform:translateX(4px); border-color:var(--c); background:color-mix(in srgb, var(--c) 7%, var(--card)); }
+  .cm .n { font:700 15px var(--mono); color:var(--c); display:grid; place-items:center; width:42px; height:42px; border-radius:6px; background:color-mix(in srgb, var(--c) 14%, transparent); }
+  .cm .txt { display:flex; flex-direction:column; gap:3px; min-width:0; }
+  .cm b { font-size:17px; letter-spacing:-.01em; }
+  .cm .d { color:var(--muted); font-size:13px; line-height:1.45; }
+  .cm .apercu { font:600 15px var(--mono); color:var(--text); text-align:right; white-space:nowrap; }
+  .cm .apercu small { display:block; font:500 11px var(--mono); color:var(--faint); }
+  .cm .go { font:700 18px var(--mono); color:var(--c); }
+  .cm.tout { --c:#f5a524; } .cm.c-pays { --c:#22c55e; } .cm.c-taux { --c:#38bdf8; } .cm.c-marches { --c:#c084fc; } .cm.c-cal { --c:#f472b6; }
+  .retour { display:none; align-items:center; gap:8px; margin:16px 0 0; padding:7px 13px 7px 10px; border:1px solid var(--border); border-radius:5px; color:var(--text);
+    text-decoration:none; font:600 12.5px var(--mono); width:max-content; background:var(--card); }
+  .retour:hover { border-color:var(--accent); color:var(--accent); }
+  .retour span { font-size:16px; line-height:1; color:var(--accent); }
+  body:not([data-vue="choix"]) .retour { display:inline-flex; }
+  body[data-vue="choix"] .choix-macro { display:block; }
+  body[data-vue="choix"] main > :not(.choix-macro) { display:none; }
+  body:not([data-vue="choix"]):not([data-vue="tout"]) #cles { display:none; }
+  body[data-vue="pays"] #s-marches, body[data-vue="pays"] #s-calendrier,
+  body[data-vue="taux"] #s-marches, body[data-vue="taux"] #s-calendrier,
+  body[data-vue="marches"] #s-pays, body[data-vue="marches"] #s-calendrier,
+  body[data-vue="calendrier"] #s-pays, body[data-vue="calendrier"] #s-marches { display:none; }
+  body[data-vue="pays"] .deux { grid-template-columns:1fr; grid-template-areas:"t1" "leg" "c1"; }
+  body[data-vue="pays"] .deux .t2, body[data-vue="pays"] .deux .c2 { display:none; }
+  body[data-vue="taux"] .deux { grid-template-columns:1fr; grid-template-areas:"t2" "leg" "c2"; }
+  body[data-vue="taux"] .deux .t1, body[data-vue="taux"] .deux .c1 { display:none; }
+  body[data-vue="taux"] .deux .t2 { margin-top:0; }
+  nav a.on { color:var(--accent) !important; background:rgba(245,165,36,.1) !important; }
+  @media (max-width:700px){ .choix-macro { padding-top:18px; } .choix-macro h1 { font-size:23px; } .cm { grid-template-columns:38px 1fr auto; gap:12px; padding:13px 14px 13px 12px; } .cm .n { width:36px; height:36px; font-size:13px; } .cm .apercu { display:none; } .cm b { font-size:15.5px; } }
+  footer { color:var(--faint); font-size:12px; text-align:center; padding:30px 20px; border-top:1px solid var(--border); margin-top:40px; }
+
+  @media (max-width:1200px){ .cles { grid-template-columns:repeat(4, 1fr); } .deux { grid-template-columns:1fr; grid-template-areas:"t1" "leg" "c1" "t2" "c2"; } .deux .t2 { margin-top:22px; } .trois { grid-template-columns:1fr 1fr; } .date { display:none; } }
+  @media (max-width:700px){
+    .topbar .in { padding:10px 16px; gap:12px; flex-wrap:wrap; }
+    nav { order:3; width:100%; flex:none; margin:0 -4px; }
+    nav a { font-size:13px; padding:6px 10px; }
+    main { padding:4px 16px 30px; }
+    section { margin-top:18px; scroll-margin-top:110px; }
+    .cles { grid-template-columns:repeat(2, 1fr); gap:6px; }
+    .k .v { font-size:17px; }
+    .trois, .agenda { grid-template-columns:1fr; }
+    .agenda .card { height:auto; } .cal .zone { height:560px; flex:none; } .guide-liste { overflow:visible; }
+    table { font-size:12.5px; } td, th { padding:6px 8px; }
+    .pompe .v { font-size:18px; }
+    #t-taux th:nth-child(4), #t-taux td:nth-child(4) { display:none; }
+    #t-pays td:first-child, #t-pays th:first-child { position:sticky; left:0; background:var(--card); z-index:1; }
+    .defile { -webkit-overflow-scrolling:touch; }
+  }
+</style>
+<script src="compte-config.js"></script>
+<script src="compte.js"></script>
+<link rel="stylesheet" href="theme.css">
+<style>
+  /* Page Macro : textes gris éclaircis pour être plus lisibles */
+  :root { --muted:#d2d2d7; --faint:#a9a9b1; }
+  td .sous, .note, .aide, th { color:var(--faint) !important; }
+</style>
+</head>
+<body>
+<div class="topbar"><div class="in">
+  <a class="logo" href="index.html" title="Retour à l'accueil"><i>◆</i>Ma bourse</a>
+  <nav>
+    <a href="#tout" data-v="tout">Tout</a>
+    <a href="#pays" data-v="pays">Pays</a>
+    <a href="#taux" data-v="taux">Taux</a>
+    <a href="#marches" data-v="marches">Marchés</a>
+    <a href="#calendrier" data-v="calendrier">Agenda</a>
+  </nav>
+  <div class="switch"><a href="index.html">Accueil</a><a href="bourse.html">Bourse</a><a href="crypto.html">Crypto</a><a href="portefeuille.html">Portefeuille</a><a class="on" href="macro.html" aria-current="page">Macro</a></div>
+  <div class="date" id="date"></div>
+</div></div>
+
+<main>
+  <div class="choix-macro" id="choix">
+    <h1>Que voulez-vous regarder ?</h1>
+    <p class="sous">Choisissez une partie, ou affichez tout d'un coup.</p>
+    <div class="cartes">
+      <a class="cm tout" href="#tout"><span class="n">00</span><span class="txt"><b>Tout voir</b><span class="d">La page complète : chiffres clés, pays, taux, énergie, devises et calendrier.</span></span><span class="apercu" id="ap-tout"></span><span class="go">→</span></a>
+      <a class="cm c-pays" href="#pays"><span class="n">01</span><span class="txt"><b>Santé des pays</b><span class="d">Taux directeurs, inflation, croissance, chômage et dette de 9 grandes économies.</span></span><span class="apercu" id="ap-pays"></span><span class="go">→</span></a>
+      <a class="cm c-taux" href="#taux"><span class="n">02</span><span class="txt"><b>Taux obligataires</b><span class="d">Ce que coûte l'emprunt aux États, de 2 à 30 ans, et les écarts entre pays.</span></span><span class="apercu" id="ap-taux"></span><span class="go">→</span></a>
+      <a class="cm c-marches" href="#marches"><span class="n">03</span><span class="txt"><b>Énergie, matières premières, devises</b><span class="d">Pétrole, gaz, gazole, métaux, agricole, devises, volatilité et prix à la pompe.</span></span><span class="apercu" id="ap-marches"></span><span class="go">→</span></a>
+      <a class="cm c-cal" href="#calendrier"><span class="n">04</span><span class="txt"><b>Calendrier économique</b><span class="d">Les prochaines annonces et ce que chacune peut faire bouger.</span></span><span class="apercu" id="ap-cal"><small>à suivre</small>Inflation, emploi…</span><span class="go">→</span></a>
+    </div>
+  </div>
+  <a class="retour" href="#" title="Revenir à l'écran de choix"><span>←</span> Retour aux choix</a>
+  <div class="cles" id="cles"></div>
+
+  <section id="s-pays">
+    <div class="deux">
+      <div class="tete t1"><h2>Santé des pays</h2><p class="aide" id="maj-pays">Dernières publications officielles</p></div>
+      <div class="tete t2"><h2>Taux obligataires</h2><p class="aide">Emprunts d'État</p></div>
+      <p class="legende-tv"><span class="tvb">T</span><span>Les chiffres marqués de ce logo s'ouvrent <b>sur le site TradingView</b>, dans un nouvel onglet. Tous les autres s'ouvrent directement ici, dans une fenêtre.</span></p>
+      <div class="card bloc c1"><div class="defile"><table id="t-pays"></table></div>
+        <div class="note">Inflation : <span class="pos">●</span> proche de 2 % (l'objectif des banques centrales) · <span class="att">●</span> entre 3 et 5 % · <span class="neg">●</span> au-delà. Croissance : sur un an. Dette publique : en % du PIB.</div></div>
+      <div class="card bloc c2"><div class="defile"><table id="t-taux"></table></div>
+        <div class="note" id="ecarts"></div></div>
+    </div>
+  </section>
+
+  <section id="s-marches">
+    <div class="tete"><h2>Énergie, matières premières, devises</h2><p class="aide" id="maj-marches"></p></div>
+    <div class="trois">
+      <div class="card bloc"><h3>Énergie</h3><table id="t-energie"></table></div>
+      <div class="card bloc"><h3>Métaux &amp; agricole</h3><table id="t-metaux"></table></div>
+      <div class="card bloc"><h3>Devises &amp; risque</h3><table id="t-devises"></table></div>
+    </div>
+    <div class="card bloc" style="margin-top:14px"><h3>Prix à la pompe en France <span id="pompe-src">moyenne des stations</span></h3>
+      <div class="pompe" id="pompe"><div><div class="t">Gazole</div><div class="v">…</div></div><div><div class="t">SP95-E10</div><div class="v">…</div></div><div><div class="t">SP95</div><div class="v">…</div></div></div></div>
+  </section>
+
+  <section id="s-calendrier">
+    <div class="tete"><h2>Calendrier économique</h2><p class="aide">Heures de Paris · annonces d'importance moyenne et forte</p></div>
+    <div class="agenda">
+      <div class="card bloc cal">
+        <h3>Prochaines annonces <span class="filtres-cal" id="filtres-cal">
+          <button type="button" data-c="fr,eu,de,it,es,gb,us,jp,cn" class="on">Tous</button><button type="button" data-c="fr,eu,de,it,es">Europe</button><button type="button" data-c="us">États-Unis</button><button type="button" data-c="gb,jp,cn">Royaume-Uni &amp; Asie</button></span></h3>
+        <div class="lire"><b>Comment lire :</b> les 3 colonnes de chiffres sont, de gauche à droite, <span><i>Actuel</i> (chiffre publié)</span>·<span><i>Prévision</i> (attendu par les économistes)</span>·<span><i>Précédent</i></span>
+          <span class="cle">Ce qui fait bouger les marchés, c'est l'<b>écart entre Actuel et Prévision</b>. Les noms sont en anglais : voir l'onglet <b>Lexique</b> à droite.</span></div>
+        <div class="zone" id="calendrier"></div>
+      </div>
+      <div class="card bloc guide">
+        <h3>Comprendre les annonces <span class="filtres-cal" id="onglets-guide"><button type="button" data-g="guide" class="on">Ce que ça fait bouger</button><button type="button" data-g="lexique">Lexique</button></span></h3>
+        <div class="guide-liste" id="guide"></div>
+        <div class="guide-liste" id="lexique" hidden></div>
+        <div class="note">Ce sont les réactions les plus fréquentes, pas des règles : le marché peut réagir autrement s'il s'attendait déjà au chiffre. Information générale, pas un conseil d'investissement.</div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>Données TradingView et prix-carburants (gouvernement français) · Page personnelle, à titre d'information uniquement, ne constitue pas un conseil d'investissement.</footer>
+<div class="fenetre" id="fenetre" role="dialog" aria-modal="true"><div class="card boite"><div class="haut"><div><b id="f-titre"></b><span id="f-code"></span></div><button class="fermer" id="f-fermer" type="button" aria-label="Fermer">×</button></div><div class="graph" id="f-graph"></div></div></div>
+<script>
+document.getElementById("date").textContent = new Date().toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" }).replace(/^./, c => c.toUpperCase());
+
+// ---------- Données ----------
+// Certaines données ne peuvent pas être affichées en graphique hors du site TradingView :
+// on utilise alors une source équivalente (FRED = banque fédérale de Saint-Louis, Capital.com, OANDA).
+const GRAPHE = {
+  "TVC:US02Y": ["FRED:DGS2"], "TVC:US10Y": ["FRED:DGS10"], "TVC:US30Y": ["FRED:DGS30"],
+  "TVC:FR10Y": ["FRED:IRLTLT01FRM156N", "moyenne mensuelle"], "TVC:DE10Y": ["FRED:IRLTLT01DEM156N", "moyenne mensuelle"],
+  "TVC:IT10Y": ["FRED:IRLTLT01ITM156N", "moyenne mensuelle"], "TVC:ES10Y": ["FRED:IRLTLT01ESM156N", "moyenne mensuelle"],
+  "TVC:GB10Y": ["FRED:IRLTLT01GBM156N", "moyenne mensuelle"], "TVC:JP10Y": ["FRED:IRLTLT01JPM156N", "moyenne mensuelle"],
+  "ECONOMICS:USINTR": ["FRED:DFEDTARU"], "ECONOMICS:USUR": ["FRED:UNRATE"],
+  "ECONOMICS:FRUR": ["FRED:LRHUTTTTFRM156S", "mensuel, OCDE"], "ECONOMICS:EUUR": ["FRED:LRHUTTTTEZM156S", "mensuel, OCDE"],
+  "ECONOMICS:JPUR": ["FRED:LRUN64TTJPM156S", "mensuel, OCDE"],
+  // Croissance : on montre le PIB en volume (la pente de la courbe = la croissance)
+  "ECONOMICS:FRGDPYY": ["FRED:CLVMNACSCAB1GQFR", "PIB en volume, trimestriel : la pente = la croissance"],
+  "ECONOMICS:DEGDPYY": ["FRED:CLVMNACSCAB1GQDE", "PIB en volume, trimestriel : la pente = la croissance"],
+  "ECONOMICS:ITGDPYY": ["FRED:CLVMNACSCAB1GQIT", "PIB en volume, trimestriel : la pente = la croissance"],
+  "ECONOMICS:ESGDPYY": ["FRED:CLVMNACSCAB1GQES", "PIB en volume, trimestriel : la pente = la croissance"],
+  "ECONOMICS:EUGDPYY": ["FRED:CLVMEURSCAB1GQEA19", "PIB en volume, trimestriel : la pente = la croissance"],
+  "ECONOMICS:USGDPYY": ["FRED:GDPC1", "PIB en volume, trimestriel : la pente = la croissance"],
+  "ECONOMICS:JPGDPYY": ["FRED:JPNRGDPEXP", "PIB en volume, trimestriel : la pente = la croissance"],
+  "ECONOMICS:USGDG": ["FRED:GFDEGDQ188S", "dette fédérale, trimestriel"],
+  "ICEEUR:BRN1!": ["TVC:UKOIL"], "NYMEX:CL1!": ["TVC:USOIL"], "ICEEUR:ULS1!": ["CAPITALCOM:GASOIL"],
+  "NYMEX:NG1!": ["CAPITALCOM:NATURALGAS"], "COMEX:HG1!": ["CAPITALCOM:COPPER"], "CBOT:ZC1!": ["CAPITALCOM:CORN"],
+  "ICEUS:KC1!": ["CAPITALCOM:COFFEE"], "TVC:DXY": ["CAPITALCOM:DXY"], "TVC:VIX": ["CAPITALCOM:VIX"]
+};
+const SANS_GRAPHE = /^ECONOMICS:|^TVC:FR02Y$|^TVC:CN10Y$|^ICEENDEX:/;
+const seulementTV = sym => !GRAPHE[sym] && SANS_GRAPHE.test(sym);
+const tv = sym => seulementTV(sym) ? " data-tv" : "";
+const lienTV = sym => "https://fr.tradingview.com/symbols/" + sym.replace(":", "-") + "/";
+const PAYS = [
+  { c: "FR", nom: "France", dr: "🇫🇷", taux10: "TVC:FR10Y", banque: "EU" },
+  { c: "DE", nom: "Allemagne", dr: "🇩🇪", taux10: "TVC:DE10Y", banque: "EU" },
+  { c: "EU", nom: "Zone euro", dr: "🇪🇺", taux10: null },
+  { c: "IT", nom: "Italie", dr: "🇮🇹", taux10: "TVC:IT10Y", banque: "EU" },
+  { c: "ES", nom: "Espagne", dr: "🇪🇸", taux10: "TVC:ES10Y", banque: "EU" },
+  { c: "GB", nom: "Royaume-Uni", dr: "🇬🇧", taux10: "TVC:GB10Y" },
+  { c: "US", nom: "États-Unis", dr: "🇺🇸", taux10: "TVC:US10Y" },
+  { c: "JP", nom: "Japon", dr: "🇯🇵", taux10: "TVC:JP10Y" },
+  { c: "CN", nom: "Chine", dr: "🇨🇳", taux10: "TVC:CN10Y" }
+];
+const INDIC = [
+  { k: "INTR", nom: "Taux directeur" },
+  { k: "IRYY", nom: "Inflation" },
+  { k: "GDPYY", nom: "Croissance" },
+  { k: "UR", nom: "Chômage" },
+  { k: "GDG", nom: "Dette / PIB" }
+];
+const TAUX = [
+  ["États-Unis 2 ans", "TVC:US02Y"], ["États-Unis 10 ans", "TVC:US10Y"], ["États-Unis 30 ans", "TVC:US30Y"],
+  ["France 2 ans", "TVC:FR02Y"], ["France 10 ans", "TVC:FR10Y"], ["Allemagne 10 ans", "TVC:DE10Y"],
+  ["Italie 10 ans", "TVC:IT10Y"], ["Royaume-Uni 10 ans", "TVC:GB10Y"], ["Japon 10 ans", "TVC:JP10Y"]
+];
+const ENERGIE = [
+  ["Pétrole Brent", "ICEEUR:BRN1!", "$/baril"], ["Pétrole WTI", "NYMEX:CL1!", "$/baril"],
+  ["Gazole (Londres, gros)", "ICEEUR:ULS1!", "$/tonne"],
+  ["Gaz européen TTF", "ICEENDEX:TFM1!", "€/MWh"], ["Gaz américain", "NYMEX:NG1!", "$/MMBtu"]
+];
+const METAUX = [
+  ["Or", "TVC:GOLD", "$/once"], ["Argent", "TVC:SILVER", "$/once"], ["Cuivre", "COMEX:HG1!", "$/livre"],
+  ["Blé (Paris)", "EURONEXT:EBM1!", "€/tonne"], ["Maïs (Chicago)", "CBOT:ZC1!", "¢/boisseau"], ["Café", "ICEUS:KC1!", "¢/livre"]
+];
+const DEVISES = [
+  ["Euro / dollar", "FX_IDC:EURUSD"], ["Euro / livre", "FX_IDC:EURGBP"], ["Euro / franc suisse", "FX_IDC:EURCHF"],
+  ["Dollar / yen", "FX_IDC:USDJPY"], ["Indice dollar (DXY)", "TVC:DXY"], ["Volatilité US (VIX)", "TVC:VIX"]
+];
+const CLES = [
+  ["Taux BCE", "ECONOMICS:EUINTR", "taux"], ["Taux Fed", "ECONOMICS:USINTR", "taux"],
+  ["Inflation zone €", "ECONOMICS:EUIRYY", "taux"], ["OAT 10 ans", "TVC:FR10Y", "taux"],
+  ["Brent", "ICEEUR:BRN1!", "prix", "$"], ["Euro / dollar", "FX_IDC:EURUSD", "fx"]
+];
+
+const DATA = {}; // symbole -> { close, change, chg1m }
+const ECO = PAYS.flatMap(p => INDIC.map(i => "ECONOMICS:" + p.c + i.k));
+const MARCHES = [...new Set([...TAUX, ...ENERGIE, ...METAUX, ...DEVISES].map(x => x[1]).concat(PAYS.map(p => p.taux10).filter(Boolean)))];
+
+// Le service de cotation est découpé en "marchés" : on interroge plusieurs d'entre eux et on garde ce qui répond.
+const ENDPOINTS = ["global", "cfd", "futures", "bond", "forex", "economics2"];
+async function scan(endpoint, tickers, columns) {
+  try {
+    const r = await fetch("https://scanner.tradingview.com/" + endpoint + "/scan", { method: "POST", body: JSON.stringify({ symbols: { tickers }, columns }) });
+    if (!r.ok) return [];
+    const j = await r.json(); return j.data || [];
+  } catch (e) { return []; }
+}
+async function charger(tickers) {
+  const manque = () => tickers.filter(t => !DATA[t]);
+  for (const cols of [["close", "change", "Perf.1M"], ["close", "change"], ["close"]]) {
+    const res = await Promise.all(ENDPOINTS.map(e => manque().length ? scan(e, manque(), cols) : []));
+    res.flat().forEach(x => { if (x && x.d && x.d[0] != null && !DATA[x.s]) DATA[x.s] = { close: x.d[0], change: x.d[1], m1: x.d[2] }; });
+    if (!manque().length) break;
+  }
+}
+
+// ---------- Mise en forme ----------
+const nf = (v, d = 2) => v == null || isNaN(v) ? "—" : Number(v).toLocaleString("fr-FR", { minimumFractionDigits: d, maximumFractionDigits: d });
+const signe = (v, d = 2, suf = " %") => v == null || isNaN(v) ? '<span class="gris">—</span>' : `<span class="${v > 0 ? "pos" : v < 0 ? "neg" : "gris"}">${v > 0 ? "+" : ""}${nf(v, d)}${suf}</span>`;
+function decimales(v) { const a = Math.abs(v); return a >= 1000 ? 0 : a >= 100 ? 1 : a >= 10 ? 2 : a >= 1 ? 3 : 4; }
+// Pour un taux, la "variation" utile est l'écart en points de base, pas le pourcentage
+function pdb(d) { if (!d || d.change == null || !d.close) return null; const avant = d.close / (1 + d.change / 100); return (d.close - avant) * 100; }
+const valPdb = v => v == null ? '<span class="gris">—</span>' : `<span class="${v > 0 ? "neg" : v < 0 ? "pos" : "gris"}">${v > 0 ? "+" : ""}${nf(v, 1)} pb</span>`;
+
+function cles() {
+  document.getElementById("cles").innerHTML = CLES.map(([t, s, type, dev]) => {
+    const d = DATA[s];
+    let v = "—", sous = '<span class="gris">—</span>';
+    if (d) {
+      if (type === "taux") { v = nf(d.close, 2) + " %"; sous = s.startsWith("ECONOMICS") ? '<span class="gris">dernière publication</span>' : valPdb(pdb(d)) + ' <span class="gris">jour</span>'; }
+      else { v = (dev || "") + nf(d.close, decimales(d.close)); sous = signe(d.change) + ' <span class="gris">jour</span>'; }
+    }
+    return `<div class="card k" data-s="${s}" data-n="${t}"${tv(s)}><div class="t">${t}</div><div class="v">${v}</div><div class="d">${sous}</div></div>`;
+  }).join("");
+}
+
+function couleurInflation(v) { if (v == null) return ""; const a = Math.abs(v - 2); return v > 5 || v < -0.5 ? "neg" : v >= 3 ? "att" : a <= 1 ? "pos" : ""; }
+function pays() {
+  const cell = (s, cls, n) => { const d = DATA[s]; return d ? `<td class="${cls || ""}" data-s="${s}" data-n="${n || ""}"${tv(s)}>${nf(d.close, Math.abs(d.close) >= 100 ? 0 : 1)} %</td>` : '<td class="gris">—</td>'; };
+  let h = "<tr><th>Pays</th>" + INDIC.map(i => `<th>${i.nom}</th>`).join("") + "<th>Taux 10 ans</th></tr>";
+  PAYS.forEach(p => {
+    h += `<tr><td>${p.dr} ${p.nom}</td>`;
+    INDIC.forEach(i => {
+      const s = "ECONOMICS:" + p.c + i.k, d = DATA[s];
+      // Les pays de la zone euro partagent le taux de la BCE
+      const n = p.nom + " · " + i.nom;
+      if (i.k === "INTR" && p.banque === "EU" && !d) { h += cell("ECONOMICS:EUINTR", "gris", "Zone euro · Taux directeur"); return; }
+      if (i.k === "IRYY") { const c = d ? couleurInflation(d.close) : ""; h += d ? `<td class="${c}" data-s="${s}" data-n="${n}"${tv(s)}><span class="pastille" style="background:currentColor"></span>${nf(d.close, 1)} %</td>` : '<td class="gris">—</td>'; return; }
+      if (i.k === "GDPYY") { h += d ? `<td data-s="${s}" data-n="${n}"${tv(s)}>${signe(d.close, 1)}</td>` : '<td class="gris">—</td>'; return; }
+      h += cell(s, "", n);
+    });
+    const t = p.taux10 && DATA[p.taux10];
+    h += t ? `<td data-s="${p.taux10}" data-n="${p.nom} · Taux à 10 ans"${tv(p.taux10)}>${nf(t.close, 2)} %</td>` : '<td class="gris">—</td>';
+    h += "</tr>";
+  });
+  document.getElementById("t-pays").innerHTML = h;
+}
+
+function taux() {
+  let h = "<tr><th>Échéance</th><th>Rendement</th><th>Jour</th><th>1 mois</th></tr>";
+  TAUX.forEach(([nom, s]) => {
+    const d = DATA[s];
+    const m1 = d && d.m1 != null ? (d.close - d.close / (1 + d.m1 / 100)) * 100 : null;
+    h += `<tr data-s="${s}" data-n="${nom}"${tv(s)}><td>${nom}</td><td>${d ? nf(d.close, 2) + " %" : "—"}</td><td>${valPdb(pdb(d))}</td><td>${valPdb(m1)}</td></tr>`;
+  });
+  document.getElementById("t-taux").innerHTML = h;
+  const v = s => DATA[s] ? DATA[s].close : null;
+  const ecart = (a, b) => v(a) != null && v(b) != null ? Math.round((v(a) - v(b)) * 100) : null;
+  const e1 = ecart("TVC:FR10Y", "TVC:DE10Y"), e2 = ecart("TVC:IT10Y", "TVC:DE10Y"), e3 = ecart("TVC:US10Y", "TVC:US02Y");
+  const f = x => x == null ? "—" : (x > 0 ? "+" : "") + x + " pb";
+  document.getElementById("ecarts").innerHTML =
+    `Écart France − Allemagne : <b class="att">${f(e1)}</b> · Italie − Allemagne : <b class="att">${f(e2)}</b> · Courbe US 10 ans − 2 ans : <b class="att">${f(e3)}</b>` +
+    `<br>Plus l'écart avec l'Allemagne est grand, plus les marchés jugent le pays risqué. Une courbe US négative (2 ans au-dessus du 10 ans) a souvent précédé les récessions. pb = point de base = 0,01 %.`;
+}
+
+function tableau(id, lignes, unites) {
+  let h = "<tr><th></th><th>Cours</th><th>Jour</th><th>1 mois</th></tr>";
+  lignes.forEach(([nom, s, u]) => {
+    const d = DATA[s];
+    h += `<tr data-s="${s}" data-n="${nom}"${tv(s)}><td>${nom}${u ? `<span class="sous">${u}</span>` : ""}</td><td>${d ? nf(d.close, decimales(d.close)) : "—"}</td><td>${signe(d && d.change)}</td><td>${signe(d && d.m1, 1)}</td></tr>`;
+  });
+  document.getElementById(id).innerHTML = h;
+}
+
+// ---------- Vues : écran de choix, tout, ou une seule partie ----------
+const VUES = ["tout", "pays", "taux", "marches", "calendrier"];
+function vue() {
+  const h = location.hash.slice(1), v = VUES.includes(h) ? h : "choix";
+  document.body.dataset.vue = v;
+  document.querySelectorAll("nav a[data-v]").forEach(a => a.classList.toggle("on", a.dataset.v === v));
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", vue); vue();
+function apercus() {
+  const v = s => DATA[s] ? DATA[s].close : null, f = (x, d) => x == null ? "…" : nf(x, d);
+  const set = (id, h) => { const e = document.getElementById(id); if (e) e.innerHTML = h; };
+  set("ap-tout", `<small>Taux directeurs</small>BCE ${f(v("ECONOMICS:EUINTR"), 2)} % · Fed ${f(v("ECONOMICS:USINTR"), 2)} %`);
+  set("ap-pays", `<small>Inflation France</small>${f(v("ECONOMICS:FRIRYY"), 1)} %`);
+  set("ap-taux", `<small>France 10 ans</small>${f(v("TVC:FR10Y"), 2)} %`);
+  set("ap-marches", `<small>Brent</small>${f(v("ICEEUR:BRN1!"), 2)} $`);
+}
+
+function tout() {
+  apercus();
+  cles(); pays(); taux();
+  tableau("t-energie", ENERGIE); tableau("t-metaux", METAUX); tableau("t-devises", DEVISES);
+  document.getElementById("maj-marches").textContent = "Mis à jour à " + new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+}
+
+async function majMarches() { MARCHES.concat(CLES.map(c => c[1])).forEach(s => { if (!s.startsWith("ECONOMICS")) delete DATA[s]; }); await charger([...new Set(MARCHES.concat(CLES.map(c => c[1])))]); tout(); }
+tout();
+Promise.all([charger(ECO.concat(["ECONOMICS:EUINTR", "ECONOMICS:USINTR", "ECONOMICS:EUIRYY"])), charger(MARCHES.concat(CLES.map(c => c[1])))]).then(tout);
+setInterval(majMarches, 60000);
+
+// ---------- Prix à la pompe (données publiques du gouvernement) ----------
+(async function pompe() {
+  const url = "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/prix-des-carburants-en-france-flux-instantane-v2/records?select=" +
+    encodeURIComponent("avg(gazole_prix) as gazole, avg(e10_prix) as e10, avg(sp95_prix) as sp95, count(gazole_prix) as n");
+  const z = document.getElementById("pompe");
+  try {
+    const r = await fetch(url); const j = await r.json(); const x = (j.results || [])[0];
+    if (!x || !x.gazole) throw 0;
+    const v = p => p ? `${nf(p, 3)} <small>€/L</small>` : "—";
+    z.innerHTML = `<div><div class="t">Gazole</div><div class="v">${v(x.gazole)}</div></div><div><div class="t">SP95-E10</div><div class="v">${v(x.e10)}</div></div><div><div class="t">SP95</div><div class="v">${v(x.sp95)}</div></div>`;
+    document.getElementById("pompe-src").textContent = "moyenne de " + Number(x.n).toLocaleString("fr-FR") + " stations, en direct";
+  } catch (e) {
+    z.querySelectorAll(".v").forEach(v => v.textContent = "—");
+    document.getElementById("pompe-src").innerHTML = 'indisponible pour le moment · <a href="https://www.prix-carburants.gouv.fr/" target="_blank" rel="noopener" style="color:inherit">prix-carburants.gouv.fr</a>';
+  }
+})();
+
+// ---------- Widgets TradingView ----------
+function widget(cible, nom, config) {
+  const box = document.createElement("div"); box.className = "tradingview-widget-container"; box.style.height = "100%";
+  const inner = document.createElement("div"); inner.className = "tradingview-widget-container__widget"; inner.style.height = "100%"; box.appendChild(inner);
+  const s = document.createElement("script"); s.src = "https://s3.tradingview.com/external-embedding/embed-widget-" + nom + ".js"; s.async = true;
+  s.innerHTML = JSON.stringify(Object.assign({ locale: "fr", colorTheme: "dark", isTransparent: true }, config));
+  box.appendChild(s); document.getElementById(cible).appendChild(box);
+}
+// ---------- Calendrier : filtres par zone ----------
+function calendrier(pays) {
+  document.getElementById("calendrier").innerHTML = "";
+  widget("calendrier", "events", { width: "100%", height: "100%", importanceFilter: "0,1", countryFilter: pays });
+}
+document.querySelectorAll("#filtres-cal button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("#filtres-cal button").forEach(x => x.classList.toggle("on", x === b));
+  calendrier(b.dataset.c);
+});
+calendrier("fr,eu,de,it,es,gb,us,jp,cn");
+
+// ---------- Guide : ce que chaque annonce peut faire bouger ----------
+// h = monte, b = baisse ; "si" = ce qui se passe le plus souvent quand le chiffre est PLUS FORT que prévu
+const GUIDE = [
+  { nom: "Décision de taux", ex: "Fed, BCE, Banque d'Angleterre, Banque du Japon", quand: "BCE : jeudi 14 h 15 · Fed : mercredi 20 h (8 fois par an)",
+    quoi: "La banque centrale fixe le prix de l'argent. C'est l'annonce la plus importante du calendrier. La conférence de presse qui suit compte autant que la décision.",
+    si: "Hausse de taux ou ton plus sévère que prévu", effets: [["Taux d'État", "h"], ["Devise du pays", "h"], ["Actions", "b"], ["Immobilier, tech", "b"], ["Or", "b"]] },
+  { nom: "Inflation", ex: "CPI américain, IPCH zone euro, IPC France", quand: "CPI US : vers le 10-15 du mois, 14 h 30",
+    quoi: "La hausse des prix sur un an. Les banques centrales visent 2 %. Le CPI américain est l'un des chiffres qui font le plus bouger les marchés mondiaux.",
+    si: "Inflation plus forte que prévu", effets: [["Taux d'État", "h"], ["Devise du pays", "h"], ["Actions", "b"], ["Or", "b"]] },
+  { nom: "Emploi américain", ex: "Non Farm Payrolls, taux de chômage", quand: "1er vendredi du mois, 14 h 30",
+    quoi: "Le nombre d'emplois créés aux États-Unis le mois précédent. Un marché du travail solide pousse les salaires et donc l'inflation.",
+    si: "Plus d'emplois que prévu", effets: [["Dollar", "h"], ["Taux US", "h"], ["Or", "b"], ["Actions", "neutre"]] },
+  { nom: "Croissance (PIB)", ex: "PIB trimestriel France, zone euro, États-Unis, Chine", quand: "Fin de mois suivant chaque trimestre",
+    quoi: "La richesse produite par le pays. Deux trimestres de baisse d'affilée = récession.",
+    si: "Croissance plus forte que prévu", effets: [["Actions cycliques", "h"], ["Devise du pays", "h"], ["Taux d'État", "h"], ["Or", "b"]] },
+  { nom: "Indices d'activité (PMI, ISM)", ex: "PMI manufacturier et services, ISM américain", quand: "Début de mois (PMI flash : vers le 23)",
+    quoi: "Sondage auprès des directeurs d'achat. Au-dessus de 50, l'activité progresse ; en dessous, elle recule. C'est le premier signal du mois sur la santé de l'économie.",
+    si: "Indice plus haut que prévu", effets: [["Actions", "h"], ["Devise du pays", "h"], ["Pétrole, cuivre", "h"]] },
+  { nom: "Consommation", ex: "Ventes au détail, confiance des ménages", quand: "Mi-mois",
+    quoi: "Les dépenses des ménages, environ deux tiers de l'économie américaine. Regardée de près pour la distribution, le luxe et l'automobile.",
+    si: "Ventes plus fortes que prévu", effets: [["Distribution, luxe", "h"], ["Devise du pays", "h"], ["Taux d'État", "h"]] },
+  { nom: "Moral des entreprises", ex: "Ifo et ZEW (Allemagne), climat des affaires Insee", quand: "Ifo : vers le 25 du mois, 10 h",
+    quoi: "Le moral des chefs d'entreprise. L'Allemagne étant la première économie européenne, l'Ifo fait souvent bouger le CAC 40 et le DAX.",
+    si: "Moral meilleur que prévu", effets: [["Actions européennes", "h"], ["Euro", "h"]] },
+  { nom: "Stocks de pétrole", ex: "Rapport EIA (États-Unis), réunions de l'OPEP+", quand: "EIA : chaque mercredi, 16 h 30",
+    quoi: "Les réserves de brut américaines. L'OPEP+ décide, elle, des quotas de production de ses membres.",
+    si: "Stocks en hausse plus forte que prévu, ou OPEP+ qui produit plus", effets: [["Pétrole", "b"], ["Prix à la pompe", "b"], ["Pétrolières", "b"], ["Compagnies aériennes", "h"]] },
+  { nom: "Notation de la dette", ex: "S&P, Moody's, Fitch sur la France", quand: "Souvent le vendredi soir, après la clôture",
+    quoi: "Les agences jugent la capacité d'un État à rembourser. Une dégradation rend l'emprunt plus cher pour ce pays.",
+    si: "Note dégradée", effets: [["Taux OAT", "h"], ["Écart avec l'Allemagne", "h"], ["Banques françaises", "b"], ["CAC 40", "b"]] },
+  { nom: "Discours des banquiers centraux", ex: "Powell (Fed), Lagarde (BCE), compte rendu du FOMC", quand: "Variable",
+    quoi: "Ils donnent des indices sur leurs prochaines décisions. Un seul mot inattendu peut faire bouger les taux.",
+    si: "Ton plus sévère sur l'inflation que prévu", effets: [["Taux d'État", "h"], ["Devise", "h"], ["Actions", "b"]] }
+];
+const FLECHE = { h: ["▲", "pos-n"], b: ["▼", "neg-n"], neutre: ["≈", "gris"] };
+document.getElementById("guide").innerHTML = GUIDE.map(g => `
+  <details class="g">
+    <summary><span class="g-nom">${g.nom}</span><span class="g-ex">${g.ex}</span></summary>
+    <p>${g.quoi}</p>
+    <p class="g-quand">🕒 ${g.quand}</p>
+    <div class="g-si"><span>${g.si} :</span>${g.effets.map(([n, d]) => `<em class="${FLECHE[d][1]}">${FLECHE[d][0]} ${n}</em>`).join("")}</div>
+  </details>`).join("");
+const premier = document.querySelector("#guide details"); if (premier) premier.open = true;
+// Lexique : les noms anglais du calendrier
+const LEXIQUE = [
+  ["Interest Rate Decision", "Décision de taux d'une banque centrale"],
+  ["Fed / FOMC", "Banque centrale américaine / son comité qui fixe les taux"],
+  ["ECB", "Banque centrale européenne (BCE)"],
+  ["CPI", "Inflation (indice des prix à la consommation)"],
+  ["Core CPI / Core", "Inflation hors énergie et alimentation (plus stable)"],
+  ["HICP", "Inflation harmonisée européenne (IPCH)"],
+  ["PCE", "Mesure d'inflation préférée de la Fed"],
+  ["PPI", "Prix à la production (annonce souvent l'inflation future)"],
+  ["MM / QQ / YY", "Variation sur un mois / un trimestre / un an"],
+  ["SA / NSA", "Corrigé / non corrigé des variations saisonnières"],
+  ["Non-Farm Payrolls (NFP)", "Emplois créés aux États-Unis hors agriculture"],
+  ["ADP National Employment", "Emplois privés US, publié 2 jours avant le NFP"],
+  ["Unemployment Rate", "Taux de chômage"],
+  ["Initial Jobless Clm", "Nouvelles inscriptions au chômage de la semaine (US)"],
+  ["JOLTS Job Openings", "Offres d'emploi non pourvues (US)"],
+  ["GDP", "PIB (croissance)"],
+  ["PMI / ISM", "Moral des directeurs d'achat : > 50 = activité en hausse"],
+  ["Mfg / N-Mfg / Services", "Industrie / hors industrie / services"],
+  ["Flash / Final", "Première estimation / chiffre définitif"],
+  ["Retail Sales", "Ventes au détail (consommation des ménages)"],
+  ["Consumer Confidence / Sentiment", "Confiance des ménages"],
+  ["Ifo / ZEW", "Moral des entreprises / des investisseurs allemands"],
+  ["Industrial Production", "Production industrielle"],
+  ["Building Permits / Housing Starts", "Permis de construire / mises en chantier"],
+  ["Trade Balance", "Balance commerciale (exportations − importations)"],
+  ["Crude Oil Inventories (EIA)", "Stocks de pétrole américains"],
+  ["Speech", "Discours (d'un banquier central)"]
+];
+document.getElementById("lexique").innerHTML = '<table class="lex">' + LEXIQUE.map(([en, fr]) => `<tr><td>${en}</td><td>${fr}</td></tr>`).join("") + "</table>";
+document.querySelectorAll("#onglets-guide button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("#onglets-guide button").forEach(x => x.classList.toggle("on", x === b));
+  document.getElementById("guide").hidden = b.dataset.g !== "guide";
+  document.getElementById("lexique").hidden = b.dataset.g !== "lexique";
+});
+
+// ---------- Fenêtre graphique au clic ----------
+const fen = document.getElementById("fenetre");
+function ouvrir(sym, nom) {
+  const alt = GRAPHE[sym], cible = alt ? alt[0] : sym;
+  document.getElementById("f-titre").textContent = nom || sym;
+  document.getElementById("f-code").textContent = alt ? "source : " + cible + (alt[1] ? " · " + alt[1] : "") : sym;
+  const g = document.getElementById("f-graph"); g.innerHTML = "";
+  fen.classList.add("ouverte"); document.body.style.overflow = "hidden";
+  if (!alt && SANS_GRAPHE.test(sym)) {
+    const lien = "https://fr.tradingview.com/symbols/" + sym.replace(":", "-") + "/";
+    g.innerHTML = `<div class="sans"><p>Pour cet indicateur, TradingView réserve le graphique à son propre site, et je n'ai pas trouvé d'autre source à jour qui puisse s'afficher ici.</p><a class="btn" href="${lien}" target="_blank" rel="noopener">Voir le graphique sur TradingView ↗</a></div>`;
+    return;
+  }
+  sym = cible;
+  widget("f-graph", "advanced-chart", { autosize: true, symbol: sym, interval: "D", range: "12M", timezone: "Europe/Paris",
+    theme: "dark", backgroundColor: "#111113", style: "2", allow_symbol_change: false });
+}
+function fermer() { fen.classList.remove("ouverte"); document.getElementById("f-graph").innerHTML = ""; document.body.style.overflow = ""; }
+document.addEventListener("click", e => {
+  if (e.target === fen || e.target.id === "f-fermer") return fermer();
+  const el = e.target.closest("[data-s]"); if (!el || fen.contains(el)) return;
+  if (seulementTV(el.dataset.s)) { window.open(lienTV(el.dataset.s), "_blank", "noopener"); return; }
+  ouvrir(el.dataset.s, el.dataset.n);
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape" && fen.classList.contains("ouverte")) fermer(); });
+</script>
+<script src="theme.js"></script>
+</body>
+</html>

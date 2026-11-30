@@ -109,7 +109,9 @@
       var localMaj = +(ls.getItem(CLE_MAJ) || 0);
       if (doc.exists && doc.data() && doc.data().donnees) {
         var d = doc.data(), distant = +(d.maj || 0);
-        if (distant > localMaj || !localMaj) {
+        var vide = function (o) { return !o || CLES.every(function (k) { var v = o[k.replace("ma-bourse-", "")]; return v == null || v === "[]" || v === "{}" || v === "" || v === "0"; }); };
+        if (vide(d.donnees) && !vide(donneesLocales())) envoyer(); // en ligne vide : on garde ce qui est sur l'appareil
+        else if (vide(donneesLocales()) && !vide(d.donnees) || distant > localMaj || !localMaj) {
           var avant = JSON.stringify(donneesLocales());
           appliquer(d.donnees, distant || Date.now());
           derniereSync = new Date(); etat("ok");

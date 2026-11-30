@@ -27,7 +27,7 @@
   h1 { font-size:clamp(30px, 5vw, 52px); font-weight:800; letter-spacing:-.03em; margin:0; text-align:center; }
   h1 span { background:linear-gradient(90deg,var(--accent),var(--accent3),var(--accent2)); -webkit-background-clip:text; background-clip:text; color:transparent; }
   .sous { color:var(--muted); font-size:17px; margin:12px 0 44px; text-align:center; }
-  .choix { display:grid; grid-template-columns:repeat(3, minmax(0, 380px)); gap:28px; width:100%; justify-content:center; }
+  .choix { display:grid; grid-template-columns:repeat(4, minmax(0, 330px)); gap:22px; width:100%; justify-content:center; }
   .porte { position:relative; display:flex; flex-direction:column; text-decoration:none; color:var(--text); border-radius:26px; padding:28px 28px 20px;
     background:linear-gradient(180deg,var(--card2),var(--card)); border:1px solid var(--border); overflow:hidden;
     box-shadow:0 20px 50px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.06); transition:transform .2s, box-shadow .2s, border-color .2s; }
@@ -47,7 +47,7 @@
   .porte .go { margin-top:auto; padding-top:10px; font-weight:700; font-size:15px; color:var(--accent); }
   .porte.crypto .go { color:var(--accent2); }
   footer { color:var(--faint); font-size:12px; text-align:center; padding:20px; }
-  @media (max-width:1180px){ .choix { grid-template-columns:repeat(2, minmax(0, 420px)); } }
+  @media (max-width:1400px){ .choix { grid-template-columns:repeat(2, minmax(0, 420px)); } }
   @media (max-width:760px){
     header { padding:16px; } main { padding:10px 16px 40px; justify-content:flex-start; }
     .sous { margin-bottom:28px; } .choix { grid-template-columns:1fr; gap:18px; }
@@ -57,6 +57,53 @@
 <script src="compte-config.js"></script>
 <script src="compte.js"></script>
 <link rel="stylesheet" href="theme.css">
+<style>
+  /* Accueil : cartes colorées et listes en direct */
+  .choix { grid-template-columns:repeat(4, minmax(0, 340px)) !important; gap:18px !important; }
+  .porte { --c:#f5a524; border-top:3px solid var(--c) !important; padding:24px 22px 18px !important;
+    background:linear-gradient(180deg, color-mix(in srgb, var(--c) 9%, var(--card)) 0%, var(--card) 45%) !important; }
+  .porte.bourse { --c:#f5a524; } .porte.crypto { --c:#38bdf8; } .porte.pf { --c:#22c55e; } .porte.macro { --c:#c084fc; }
+  .porte:hover { border-color:var(--c) !important; box-shadow:0 18px 50px color-mix(in srgb, var(--c) 14%, transparent) !important; transform:translateY(-5px) !important; }
+  .porte .num { color:var(--c) !important; }
+  .porte .num .k { color:var(--c) !important; }
+  .porte::after { background-image:
+    linear-gradient(var(--c),var(--c)), linear-gradient(var(--c),var(--c)), linear-gradient(var(--c),var(--c)), linear-gradient(var(--c),var(--c)),
+    linear-gradient(var(--c),var(--c)), linear-gradient(var(--c),var(--c)), linear-gradient(var(--c),var(--c)), linear-gradient(var(--c),var(--c)) !important; }
+  .choix .porte .go, .choix .porte.crypto .go, .choix .porte.pf .go { color:var(--c) !important; }
+  .porte p { min-height:66px; }
+  .liste { margin:16px 0 10px; min-height:178px; display:flex; flex-direction:column; gap:2px; }
+  .liste .l { display:grid; grid-template-columns:22px 1fr auto auto; align-items:center; gap:8px; padding:4px 6px; border-radius:4px; font-size:13px; }
+  .liste .l:has(.sig) { grid-template-columns:22px 1fr auto auto; }
+  .liste .l:hover { background:rgba(255,255,255,.04); }
+  .lg { width:22px; height:22px; border-radius:50%; background:#1d1d22; object-fit:cover; }
+  .lg.ini { display:grid; place-items:center; font:700 11px var(--mono); color:var(--c); background:color-mix(in srgb, var(--c) 16%, #1a1a1e); }
+  .lg.m { border-radius:5px; font-size:11px; }
+  .liste .nm { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:var(--text); }
+  .liste .px { font:500 12.5px var(--mono); color:var(--text); text-align:right; white-space:nowrap; }
+  .liste .ch { font:600 12px var(--mono); text-align:right; min-width:58px; white-space:nowrap; color:var(--muted); }
+  .liste .sig { display:none; }
+  .pos { color:var(--pos) !important; } .neg { color:var(--neg) !important; } .neu { color:var(--muted) !important; }
+  .liste .vide { margin:auto 0; color:var(--muted); font-size:14px; line-height:1.6; } .liste .vide span { font-size:12.5px; color:var(--faint); }
+  /* signal technique en petite pastille, affiché au survol de la carte */
+  .porte.bourse .liste .l, .porte.crypto .liste .l { grid-template-columns:22px 1fr auto auto; }
+  .porte:hover .liste .sig { display:inline; }
+  .porte:hover .liste .ch { display:none; }
+  .sig { font:600 10.5px var(--mono); text-align:right; min-width:58px; white-space:nowrap; }
+  .astuce { font:500 10.5px var(--mono); color:var(--faint); margin-top:-4px; margin-bottom:6px; }
+  .pf-haut { display:flex; align-items:baseline; justify-content:space-between; gap:8px; }
+  .pf-haut .gros { font:600 22px var(--mono); color:var(--c); }
+  .pf-haut .inv { font:500 12px var(--mono); color:var(--muted); }
+  .puces { display:grid; grid-template-columns:repeat(4, 1fr); gap:8px 6px; margin:12px 0 10px; }
+  .puce { display:flex; flex-direction:column; align-items:center; gap:3px; min-width:0; }
+  .puce .lg { width:30px; height:30px; } .puce .lg.ini { font-size:13px; }
+  .puce .pn { font-size:11px; color:var(--muted); max-width:100%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .puce .pc { font:600 10.5px var(--mono); color:var(--faint); min-height:13px; }
+  .cpts { display:flex; gap:6px; flex-wrap:wrap; margin-top:auto; }
+  .cp { font:600 11px var(--mono); padding:3px 8px; border-radius:4px; border:1px solid var(--border); }
+  .cp.pea { color:#22c55e; } .cp.cto { color:#38bdf8; } .cp.cr { color:#c084fc; }
+  @media (max-width:1400px){ .choix { grid-template-columns:repeat(2, minmax(0, 440px)) !important; } }
+  @media (max-width:760px){ .choix { grid-template-columns:1fr !important; } .liste { min-height:0; } .porte p { min-height:0; } }
+</style>
 </head>
 <body>
 <header>
@@ -71,22 +118,29 @@
       <div class="ico">📈</div>
       <h2>Bourse</h2>
       <p>Vos actions et ETF, leurs graphiques, données clés, signaux, agenda et la carte du CAC 40.</p>
-      <div class="mini" id="mini-bourse"></div>
+      <div class="liste" id="l-bourse"></div><div class="astuce">survolez : signal technique du jour</div>
       <div class="go">Ouvrir la bourse →</div>
     </a>
     <a class="porte crypto" href="crypto.html">
       <div class="ico">🪙</div>
       <h2>Cryptomonnaies</h2>
       <p>Bitcoin, Ethereum et les autres : cours, graphiques, sentiment du marché crypto et actualités.</p>
-      <div class="mini" id="mini-crypto"></div>
+      <div class="liste" id="l-crypto"></div><div class="astuce">survolez : signal technique du jour</div>
       <div class="go">Ouvrir les cryptos →</div>
     </a>
     <a class="porte pf" href="portefeuille.html">
       <div class="ico">💼</div>
       <h2>Mon portefeuille</h2>
       <p>Vos positions réelles : valeur totale, plus ou moins-values, variation du jour et répartition.</p>
-      <div class="resume"><div class="gros" id="pf-gros">Pas encore rempli</div><div class="petit" id="pf-petit">Ajoutez vos lignes en quelques clics.</div></div>
+      <div class="liste pf-zone" id="l-pf"><div class="vide">Pas encore rempli<br><span>Ajoutez vos lignes en quelques clics.</span></div></div>
       <div class="go">Ouvrir mon portefeuille →</div>
+    </a>
+    <a class="porte macro" href="macro.html">
+      <div class="ico">🌍</div>
+      <h2>Macroéconomie</h2>
+      <p>Santé des pays, taux obligataires, énergie et matières premières, prix à la pompe et grands événements mondiaux.</p>
+      <div class="liste" id="l-macro"></div>
+      <div class="go">Ouvrir la macro →</div>
     </a>
   </div>
 </main>
@@ -94,18 +148,69 @@
 <script>
 const n = new Date();
 document.getElementById("date").textContent = n.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" }).replace(/^./, c => c.toUpperCase());
-function widget(cible, nom, config) {
-  const box = document.createElement("div"); box.className = "tradingview-widget-container"; box.style.height = "100%";
-  const inner = document.createElement("div"); inner.className = "tradingview-widget-container__widget"; inner.style.height = "100%"; box.appendChild(inner);
-  const s = document.createElement("script"); s.src = "https://s3.tradingview.com/external-embedding/embed-widget-" + nom + ".js"; s.async = true;
-  s.innerHTML = JSON.stringify(Object.assign({ locale: "fr", colorTheme: "dark", isTransparent: true }, config));
-  box.appendChild(s); document.getElementById(cible).appendChild(box);
+const nf = (v, d) => v == null || isNaN(v) ? "—" : Number(v).toLocaleString("fr-FR", { minimumFractionDigits: d, maximumFractionDigits: d });
+const dec = v => Math.abs(v) >= 1000 ? 0 : Math.abs(v) >= 10 ? 2 : 3;
+const DEV = { EUR: "€", USD: "$", GBP: "£", GBX: "p", CHF: "CHF" };
+const LOGO = id => id ? `https://s3-symbol-logo.tradingview.com/${id}.svg` : "";
+const esc = t => String(t || "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+function logo(id, nom) {
+  const l = (nom || "?").trim()[0] || "?";
+  return id ? `<img class="lg" src="${LOGO(id)}" alt="" loading="lazy" onerror="this.outerHTML='<span class=&quot;lg ini&quot;>${esc(l)}</span>'">` : `<span class="lg ini">${esc(l)}</span>`;
 }
-widget("mini-bourse", "mini-symbol-overview", { symbol: "EURONEXT:PX1", width: "100%", height: "100%", dateRange: "1M", noTimeScale: true });
-try { const pf = JSON.parse(localStorage.getItem("ma-bourse-portefeuille")) || [];
-  if (pf.length) { document.getElementById("pf-gros").textContent = pf.length + (pf.length > 1 ? " lignes" : " ligne");
-    document.getElementById("pf-petit").textContent = pf.slice(0, 4).map(l => l.nom).join(", ") + (pf.length > 4 ? "…" : ""); } } catch (e) {}
-widget("mini-crypto", "mini-symbol-overview", { symbol: "BITSTAMP:BTCUSD", width: "100%", height: "100%", dateRange: "1M", noTimeScale: true });
+// Signal technique TradingView (moyennes mobiles + oscillateurs), de -1 à +1
+function signal(r) {
+  if (r == null || r === "") return "";
+  const [t, c] = r >= .5 ? ["Achat fort", "pos"] : r >= .1 ? ["Achat", "pos"] : r > -.1 ? ["Neutre", "neu"] : r > -.5 ? ["Vente", "neg"] : ["Vente forte", "neg"];
+  return `<span class="sig ${c}">${t}</span>`;
+}
+async function scan(marche, tickers, cols) {
+  try { const r = await fetch("https://scanner.tradingview.com/" + marche + "/scan", { method: "POST", body: JSON.stringify({ symbols: { tickers }, columns: cols }) });
+    const j = await r.json(); const m = {}; (j.data || []).forEach(x => m[x.s] = x.d); return m; } catch (e) { return {}; }
+}
+function ligne(nom, logoid, prix, dev, chg, rec) {
+  return `<div class="l">${logo(logoid, nom)}<span class="nm">${esc(nom)}</span><span class="px">${nf(prix, dec(prix || 0))}${dev ? " " + dev : ""}</span>` +
+    `<span class="ch ${chg > 0 ? "pos" : chg < 0 ? "neg" : ""}">${chg == null ? "—" : (chg > 0 ? "+" : "") + nf(chg, 2) + " %"}</span>${rec !== undefined ? signal(rec) : ""}</div>`;
+}
+
+// 1. Bourse : grands ETF et GAFAM, avec le signal technique du jour
+const BOURSE = [["S&P 500 (ETF)", "AMEX:SPY"], ["MSCI World", "EURONEXT:CW8"], ["Apple", "NASDAQ:AAPL"], ["Microsoft", "NASDAQ:MSFT"], ["Nvidia", "NASDAQ:NVDA"], ["Amazon", "NASDAQ:AMZN"]];
+async function bourse() {
+  const d = await scan("global", BOURSE.map(x => x[1]), ["close", "change", "currency", "logoid", "Recommend.All"]);
+  document.getElementById("l-bourse").innerHTML = BOURSE.map(([nom, s]) => { const x = d[s]; return x ? ligne(nom, x[3], x[0], DEV[x[2]] || x[2], x[1], x[4]) : ""; }).join("") || '<div class="vide">Cours indisponibles</div>';
+}
+// 2. Crypto
+const CRYPTO = [["Bitcoin", "KRAKEN:BTCEUR"], ["Ethereum", "BITSTAMP:ETHEUR"], ["Solana", "COINBASE:SOLEUR"], ["XRP", "BITSTAMP:XRPEUR"], ["BNB", "BINANCE:BNBEUR"], ["Cardano", "KRAKEN:ADAEUR"]];
+async function crypto() {
+  const d = await scan("crypto", CRYPTO.map(x => x[1]), ["close", "change", "currency", "base_currency_logoid", "Recommend.All"]);
+  document.getElementById("l-crypto").innerHTML = CRYPTO.map(([nom, s]) => { const x = d[s]; return x ? ligne(nom, x[3], x[0], "€", x[1], x[4]) : ""; }).join("") || '<div class="vide">Cours indisponibles</div>';
+}
+// 3. Portefeuille : les logos de vos lignes, leur variation du jour et la répartition par compte
+async function portefeuille() {
+  let pf = []; try { pf = JSON.parse(localStorage.getItem("ma-bourse-portefeuille")) || []; } catch (e) {}
+  if (!pf.length) return;
+  const z = document.getElementById("l-pf");
+  const cpt = l => l.compte || (l.type === "crypto" ? "crypto" : "cto");
+  const nb = { pea: 0, cto: 0, crypto: 0 }; pf.forEach(l => nb[cpt(l)] = (nb[cpt(l)] || 0) + 1);
+  const investi = pf.reduce((t, l) => t + (+l.qte || 0) * (+l.pru || 0), 0);
+  const tv = pf.map(l => l.tv).filter(Boolean);
+  const [a, b] = await Promise.all([scan("global", tv, ["change", "logoid"]), scan("crypto", tv.filter(t => pf.find(l => l.tv === t && l.type === "crypto")), ["change", "base_currency_logoid"])]);
+  const d = Object.assign({}, a, b);
+  const puces = pf.slice(0, 8).map(l => { const x = d[l.tv] || [];
+    const c = x[0]; return `<div class="puce" title="${esc(l.nom)}">${logo(x[1], l.nom)}<span class="pn">${esc(l.nom)}</span><span class="pc ${c > 0 ? "pos" : c < 0 ? "neg" : ""}">${c == null ? "" : (c > 0 ? "+" : "") + nf(c, 1) + " %"}</span></div>`; }).join("");
+  z.innerHTML = `<div class="pf-haut"><span class="gros">${pf.length} ligne${pf.length > 1 ? "s" : ""}</span><span class="inv">investi ${nf(investi, 0)} €</span></div>` +
+    `<div class="puces">${puces}</div>` +
+    `<div class="cpts">${nb.pea ? `<span class="cp pea">PEA ${nb.pea}</span>` : ""}${nb.cto ? `<span class="cp cto">CTO ${nb.cto}</span>` : ""}${nb.crypto ? `<span class="cp cr">Crypto ${nb.crypto}</span>` : ""}</div>`;
+}
+// 4. Macro : quelques repères
+const MACRO = [["Taux BCE", "ECONOMICS:EUINTR", "%"], ["OAT 10 ans", "TVC:FR10Y", "%"], ["Brent", "ICEEUR:BRN1!", "$"], ["Euro / dollar", "FX_IDC:EURUSD", ""]];
+async function macro() {
+  const d = await scan("global", MACRO.map(x => x[1]), ["close", "change", "logoid"]);
+  document.getElementById("l-macro").innerHTML = MACRO.map(([nom, s, u]) => { const x = d[s]; if (!x) return "";
+    const chg = s.startsWith("ECONOMICS") ? null : x[1];
+    return `<div class="l"><span class="lg ini m">${u === "%" ? "%" : u === "$" ? "⛽" : "€"}</span><span class="nm">${nom}</span><span class="px">${nf(x[0], s.includes("EURUSD") ? 4 : 2)}${u === "%" ? " %" : u ? " " + u : ""}</span><span class="ch ${chg > 0 ? "pos" : chg < 0 ? "neg" : ""}">${chg == null ? "" : (chg > 0 ? "+" : "") + nf(chg, 2) + " %"}</span></div>`; }).join("") || '<div class="vide">Données indisponibles</div>';
+}
+function tout() { bourse(); crypto(); macro(); }
+tout(); portefeuille(); setInterval(tout, 60000);
 </script>
 <script src="theme.js"></script>
 </body>
