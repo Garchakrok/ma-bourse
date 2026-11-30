@@ -10,6 +10,9 @@
     if (n === 0) texte = "Accueil";
     a.innerHTML = (n >= 0 ? '<span class="k">' + n + "</span>" : "") + texte;
   });
+  // Sur téléphone, la barre défile : on montre l'onglet de la page en cours
+  var actif = document.querySelector(".switch a.on");
+  if (actif && actif.parentNode.scrollWidth > actif.parentNode.clientWidth) actif.parentNode.scrollLeft = actif.offsetLeft - actif.parentNode.offsetLeft - 40;
 
   // Page d'accueil : numéros et touches sur les cartes, ligne d'invite
   document.querySelectorAll(".porte").forEach(function (p, i) {
