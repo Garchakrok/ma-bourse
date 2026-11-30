@@ -156,7 +156,33 @@
   body[data-vue="taux"] .deux .t1, body[data-vue="taux"] .deux .c1 { display:none; }
   body[data-vue="taux"] .deux .t2 { margin-top:0; }
   nav a.on { color:var(--accent) !important; background:rgba(245,165,36,.1) !important; }
+  @media (min-width:701px){ .topbar .in { gap:18px; } nav a { padding:7px 9px !important; } }
   @media (max-width:700px){ .choix-macro { padding-top:18px; } .choix-macro h1 { font-size:23px; } .cm { grid-template-columns:38px 1fr auto; gap:12px; padding:13px 14px 13px 12px; } .cm .n { width:36px; height:36px; font-size:13px; } .cm .apercu { display:none; } .cm b { font-size:15.5px; } }
+  .cm.c-guide { --c:#2dd4bf; }
+  .cm .n.ampoule { font-size:21px; } @media (max-width:700px){ .cm .n.ampoule { font-size:18px; } }
+  #s-guide { display:none; }
+  body[data-vue="guide"] #s-guide { display:block; }
+  body[data-vue="guide"] #s-pays, body[data-vue="guide"] #s-marches, body[data-vue="guide"] #s-calendrier { display:none; }
+  .sommaire { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
+  .sommaire a { display:flex; align-items:center; gap:8px; padding:7px 12px 7px 8px; border:1px solid var(--border); border-radius:5px; background:var(--card); color:var(--text); text-decoration:none; font-size:13px; }
+  .sommaire a span { display:grid; place-items:center; width:20px; height:20px; border-radius:4px; font:700 11px var(--mono); color:#0a0a0b; background:var(--c); }
+  .sommaire a:hover { border-color:var(--c); }
+  .chapitres { display:grid; grid-template-columns:1fr 1fr; gap:14px; align-items:start; }
+  .chap { border-top:3px solid var(--c) !important; scroll-margin-top:90px; }
+  .chap header { display:flex; gap:14px; align-items:flex-start; padding:16px 18px 12px; border-bottom:1px solid var(--border); }
+  .chap header .n { flex:none; display:grid; place-items:center; width:34px; height:34px; border-radius:6px; font:700 15px var(--mono); color:var(--c); background:color-mix(in srgb, var(--c) 15%, transparent); }
+  .chap h3 { margin:0; font-size:18px; }
+  .chap header p { margin:3px 0 0; color:var(--muted); font-size:13px; }
+  .chap dl { margin:0; padding:6px 18px 14px; }
+  .def { padding:10px 0; border-bottom:1px solid var(--border); }
+  .def:last-child { border-bottom:0; }
+  .def dt { font-weight:600; font-size:14.5px; color:var(--c); margin-bottom:3px; }
+  .def dd { margin:0; font-size:13.5px; line-height:1.6; color:var(--text); }
+  .def .rep { display:block; margin-top:5px; font:500 12px var(--mono); color:var(--muted); }
+  .chaine { margin:10px 0 6px; padding-left:22px; font-size:14px; line-height:1.6; }
+  .chaine li { padding:5px 0; } .chaine li::marker { color:var(--c); font-weight:700; }
+  .chap .nb { font-size:13px; color:var(--muted); line-height:1.6; margin:8px 0 0; }
+  @media (max-width:1000px){ .chapitres { grid-template-columns:1fr; } }
   footer { color:var(--faint); font-size:12px; text-align:center; padding:30px 20px; border-top:1px solid var(--border); margin-top:40px; }
 
   @media (max-width:1200px){ .cles { grid-template-columns:repeat(4, 1fr); } .deux { grid-template-columns:1fr; grid-template-areas:"t1" "leg" "c1" "t2" "c2"; } .deux .t2 { margin-top:22px; } .trois { grid-template-columns:1fr 1fr; } .date { display:none; } }
@@ -176,6 +202,39 @@
     #t-pays td:first-child, #t-pays th:first-child { position:sticky; left:0; background:var(--card); z-index:1; }
     .defile { -webkit-overflow-scrolling:touch; }
   }
+  .def.cliquable { cursor:pointer; padding:10px 10px; margin:0 -10px; border-radius:6px; transition:background .15s; }
+  .def.cliquable:hover, .def.cliquable:focus-visible { background:color-mix(in srgb, var(--c) 9%, transparent); outline:none; }
+  .def .mc { font:600 10.5px var(--mono); color:var(--c); border:1px solid color-mix(in srgb, var(--c) 45%, transparent); border-radius:999px; padding:1px 7px; margin-left:6px; white-space:nowrap; vertical-align:2px; opacity:.85; }
+  .def.cliquable:hover .mc { opacity:1; background:color-mix(in srgb, var(--c) 15%, transparent); }
+  .btn-cours { margin-top:12px; width:100%; text-align:left; background:color-mix(in srgb, var(--c) 10%, transparent); border:1px solid color-mix(in srgb, var(--c) 50%, transparent); color:var(--c); font-family:inherit; font-size:13.5px; font-weight:600; padding:11px 14px; border-radius:6px; cursor:pointer; }
+  .btn-cours:hover { background:color-mix(in srgb, var(--c) 18%, transparent); }
+  .cours-fen .boite { width:min(760px, 100%); height:auto; max-height:88vh; border-top:3px solid var(--c) !important; }
+  .cours-fen .haut b { color:var(--c); text-transform:none; letter-spacing:0; font-size:15px; }
+  .cours-corps { overflow-y:auto; padding:0 22px 20px; font-size:14.5px; line-height:1.65; color:var(--text); }
+  .cours-corps h4 { margin:18px 0 6px; font:600 12px var(--mono); text-transform:uppercase; letter-spacing:.06em; color:var(--c); }
+  .cours-corps p { margin:0; }
+  .cours-corps .retenir { margin-top:18px; padding:4px 16px 12px; border-left:3px solid var(--c); background:color-mix(in srgb, var(--c) 8%, transparent); border-radius:0 6px 6px 0; }
+  .cours-corps .retenir ul { margin:4px 0 0; padding-left:18px; } .cours-corps .retenir li { margin:3px 0; }
+  .cours-corps .avert { margin-top:16px; font-size:12px; color:var(--faint); }
+  @media (max-width:700px){ .cours-fen .boite { max-height:100%; height:100%; } .cours-corps { padding:0 16px 24px; } }
+  .niv { display:flex; gap:6px; margin:0 0 4px; position:sticky; top:0; background:var(--card); padding:12px 0 8px; z-index:1; }
+  .niv button { flex:1; background:none; border:1px solid var(--border); color:var(--muted); font:600 12.5px var(--mono); padding:8px 10px; border-radius:5px; cursor:pointer; text-transform:uppercase; letter-spacing:.05em; }
+  .niv button.on { border-color:var(--c); color:var(--c); background:color-mix(in srgb, var(--c) 12%, transparent); }
+  .vers-avance { margin-top:16px; width:100%; background:none; border:1px dashed color-mix(in srgb, var(--c) 60%, transparent); color:var(--c); font-family:inherit; font-size:13.5px; font-weight:600; padding:10px; border-radius:6px; cursor:pointer; }
+  .vers-avance:hover { background:color-mix(in srgb, var(--c) 10%, transparent); }
+  .gfig { margin:20px 0 6px; padding:12px 12px 8px; border:1px solid var(--border); border-radius:8px; background:color-mix(in srgb, var(--c) 4%, transparent); }
+  .gfig figcaption { font-weight:600; font-size:13.5px; margin-bottom:6px; } .gfig figcaption small { color:var(--faint); font-weight:500; }
+  .gfig svg { width:100%; height:auto; display:block; overflow:visible; }
+  .gfig .gl { stroke:var(--border); stroke-width:1; } .gfig .gl.zero { stroke:var(--faint); }
+  .gfig .ax { fill:var(--faint); font:500 11px var(--mono); } .gfig .val { fill:var(--text); font:600 11px var(--mono); }
+  .gfig .bp { fill:var(--c); opacity:.85; } .gfig .bn { fill:#ef4444; opacity:.85; }
+  .gfig .ln { stroke-width:2.5; stroke-linejoin:round; stroke-linecap:round; } .gfig .ln0 { stroke:var(--c); } .gfig .ln1 { stroke:var(--text); stroke-dasharray:6 4; }
+  .gfig .pt0 { fill:var(--c); } .gfig .pt1 { fill:var(--text); }
+  .gfig .cible { stroke:var(--faint); stroke-dasharray:4 4; } .gfig .cible-t { fill:var(--muted); }
+  .gfig .gsrc { font:500 11px var(--mono); color:var(--faint); margin-top:4px; }
+  .live { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:16px; } .live span { font-size:13px; color:var(--muted); }
+  .live button { background:none; border:1px solid color-mix(in srgb, var(--c) 50%, transparent); color:var(--text); font-family:inherit; font-size:12.5px; font-weight:500; padding:6px 10px; border-radius:999px; cursor:pointer; }
+  .live button:hover { border-color:var(--c); color:var(--c); }
 </style>
 <script src="compte-config.js"></script>
 <script src="compte.js"></script>
@@ -195,6 +254,7 @@
     <a href="#taux" data-v="taux">Taux</a>
     <a href="#marches" data-v="marches">Marchés</a>
     <a href="#calendrier" data-v="calendrier">Agenda</a>
+    <a href="#guide" data-v="guide">Guide</a>
   </nav>
   <div class="switch"><a href="index.html">Accueil</a><a href="bourse.html">Bourse</a><a href="crypto.html">Crypto</a><a href="portefeuille.html">Portefeuille</a><a class="on" href="macro.html" aria-current="page">Macro</a></div>
   <div class="date" id="date"></div>
@@ -205,6 +265,7 @@
     <h1>Que voulez-vous regarder ?</h1>
     <p class="sous">Choisissez une partie, ou affichez tout d'un coup.</p>
     <div class="cartes">
+      <a class="cm c-guide" href="#guide"><span class="n ampoule" aria-hidden="true">💡</span><span class="txt"><b>Comprendre la macro</b><span class="d">Chaque chiffre de la page expliqué simplement, et comment tout s'enchaîne.</span></span><span class="apercu"><small>guide</small>6 chapitres</span><span class="go">→</span></a>
       <a class="cm tout" href="#tout"><span class="n">00</span><span class="txt"><b>Tout voir</b><span class="d">La page complète : chiffres clés, pays, taux, énergie, devises et calendrier.</span></span><span class="apercu" id="ap-tout"></span><span class="go">→</span></a>
       <a class="cm c-pays" href="#pays"><span class="n">01</span><span class="txt"><b>Santé des pays</b><span class="d">Taux directeurs, inflation, croissance, chômage et dette de 9 grandes économies.</span></span><span class="apercu" id="ap-pays"></span><span class="go">→</span></a>
       <a class="cm c-taux" href="#taux"><span class="n">02</span><span class="txt"><b>Taux obligataires</b><span class="d">Ce que coûte l'emprunt aux États, de 2 à 30 ans, et les écarts entre pays.</span></span><span class="apercu" id="ap-taux"></span><span class="go">→</span></a>
@@ -256,8 +317,21 @@
       </div>
     </div>
   </section>
+  <section id="s-guide">
+    <div class="tete"><h2>Comprendre la macro</h2><p class="aide">Tout ce qui est affiché sur cette page, expliqué simplement</p></div>
+    <div class="sommaire"><a href="#g-c1" style="--c:#22c55e"><span>1</span>Les grands chiffres d'un pays</a><a href="#g-c2" style="--c:#38bdf8"><span>2</span>Les taux obligataires</a><a href="#g-c3" style="--c:#c084fc"><span>3</span>Énergie et matières premières</a><a href="#g-c4" style="--c:#f5a524"><span>4</span>Devises et risque</a><a href="#g-c5" style="--c:#f472b6"><span>5</span>Comment tout s'enchaîne</a><a href="#g-c6" style="--c:#9b9ba1"><span>6</span>Lire cette page</a></div>
+    <div class="chapitres">
+      <article class="card chap" id="g-c1" style="--c:#22c55e"><header><span class="n">1</span><div><h3>Les grands chiffres d'un pays</h3><p>Ce que montre le tableau « Santé des pays ».</p></div></header><dl><div class="def"><dt>Taux directeur</dt><dd>Le taux auquel la banque centrale (BCE pour la zone euro, Fed aux États-Unis) prête aux banques. Il fixe le « prix de l'argent » dans tout le pays : crédits immobiliers, prêts aux entreprises, rémunération du livret… Elle le monte pour freiner l'inflation, le baisse pour soutenir l'économie.<span class="rep">Repère : la France, l'Allemagne, l'Italie et l'Espagne partagent le taux de la BCE.</span></dd></div><div class="def"><dt>Inflation</dt><dd>La hausse des prix sur un an. Un peu d'inflation est normal ; trop fait perdre du pouvoir d'achat et pousse la banque centrale à monter ses taux.<span class="rep">Repère : les banques centrales visent 2 %. Pastille verte = proche de 2 %, orange = 3 à 5 %, rouge = au-delà.</span></dd></div><div class="def"><dt>Croissance (PIB)</dt><dd>L'évolution de la richesse produite par le pays sur un an. Positive = l'économie grandit, négative = elle recule.<span class="rep">Repère : deux trimestres de baisse d'affilée = récession. Les pays riches tournent souvent autour de 1 à 2 % par an.</span></dd></div><div class="def"><dt>Chômage</dt><dd>La part des personnes qui cherchent un emploi sans en trouver. Un chômage bas soutient la consommation, mais peut pousser les salaires et donc l'inflation.<span class="rep">Repère : France autour de 7 à 8 %, Allemagne et États-Unis plus bas.</span></dd></div><div class="def"><dt>Dette / PIB</dt><dd>La dette de l'État comparée à ce que le pays produit en un an. Plus elle est haute, plus les marchés surveillent la capacité du pays à rembourser.<span class="rep">Repère : l'Europe fixe en principe une limite de 60 %. Le Japon dépasse 200 %, la France plus de 110 %.</span></dd></div></dl></article>
+      <article class="card chap" id="g-c2" style="--c:#38bdf8"><header><span class="n">2</span><div><h3>Les taux obligataires</h3><p>Ce que montre le tableau « Taux obligataires ».</p></div></header><dl><div class="def"><dt>Obligation d'État</dt><dd>Quand un État a besoin d'argent, il l'emprunte aux investisseurs en émettant des obligations (OAT en France, Bund en Allemagne, Treasuries aux États-Unis).</dd></div><div class="def"><dt>Rendement (le taux)</dt><dd>Ce que l'État paie chaque année pour emprunter. Un rendement qui monte = emprunter coûte plus cher, pour l'État, mais aussi pour les ménages et les entreprises, car les crédits suivent.</dd></div><div class="def"><dt>Prix et taux vont en sens inverse</dt><dd>Quand les taux montent, les anciennes obligations (qui rapportent moins) perdent de la valeur. C'est pour ça qu'une hausse des taux fait souvent baisser les marchés.</dd></div><div class="def"><dt>2 ans, 10 ans, 30 ans</dt><dd>La durée de l'emprunt. Le 2 ans réagit surtout aux décisions de la banque centrale ; le 10 ans reflète la confiance à long terme et sert de référence pour les crédits immobiliers.</dd></div><div class="def"><dt>Point de base (pb)</dt><dd>Un centième de point : +10 pb = +0,10 point (par exemple de 3,00 % à 3,10 %). On l'utilise parce que les taux bougent par petites touches.</dd></div><div class="def"><dt>Écart avec l'Allemagne</dt><dd>La différence entre le taux d'un pays et celui de l'Allemagne, jugée la plus solide d'Europe. Plus l'écart grandit, plus les marchés jugent le pays risqué.<span class="rep">Repère : France − Allemagne autour de 40 à 60 pb avant 2024, plutôt 70 à 85 pb depuis ; un saut rapide signale une inquiétude.</span></dd></div><div class="def"><dt>Courbe des taux</dt><dd>On compare le taux long (10 ans) au taux court (2 ans). Normalement le long est plus haut. Quand le 2 ans dépasse le 10 ans (courbe « inversée »), c'est un signal qui a souvent précédé les récessions aux États-Unis.</dd></div></dl></article>
+      <article class="card chap" id="g-c3" style="--c:#c084fc"><header><span class="n">3</span><div><h3>Énergie et matières premières</h3><p>Ce que montrent les tableaux Énergie et Métaux & agricole.</p></div></header><dl><div class="def"><dt>Brent et WTI</dt><dd>Les deux pétroles de référence : le Brent (mer du Nord) pour l'Europe, le WTI pour les États-Unis. Prix en dollars par baril (159 litres).</dd></div><div class="def"><dt>Gazole de gros (Londres)</dt><dd>Le prix du gazole entre professionnels, en dollars par tonne. Il annonce avec quelques jours ou semaines de décalage le prix à la pompe.</dd></div><div class="def"><dt>Prix à la pompe</dt><dd>La moyenne en direct des stations françaises (données du gouvernement). Plus de la moitié du prix, ce sont des taxes : il bouge donc moins vite que le pétrole.</dd></div><div class="def"><dt>Gaz TTF et gaz américain</dt><dd>Le TTF (Pays-Bas) est la référence du gaz en Europe, en € par MWh. Il pèse sur les factures d'énergie et l'industrie européenne.</dd></div><div class="def"><dt>Or</dt><dd>Valeur refuge : il monte souvent quand l'inquiétude grandit ou quand les taux baissent. Prix en dollars par once (31 g).</dd></div><div class="def"><dt>Cuivre</dt><dd>Utilisé partout (bâtiment, électricité, voitures). Surnommé « docteur cuivre » car son prix reflète la santé de l'industrie mondiale, surtout chinoise.</dd></div><div class="def"><dt>Blé, maïs, café</dt><dd>Les prix agricoles. Ils dépendent de la météo, des récoltes et des conflits (Ukraine pour le blé), et finissent dans le prix de l'alimentation.</dd></div></dl></article>
+      <article class="card chap" id="g-c4" style="--c:#f5a524"><header><span class="n">4</span><div><h3>Devises et risque</h3><p>Ce que montre le tableau Devises & risque.</p></div></header><dl><div class="def"><dt>Euro / dollar</dt><dd>Combien de dollars vaut 1 euro. Un euro fort rend les voyages et produits américains moins chers pour nous, mais pénalise les exportateurs européens. Il compte aussi pour vos actions américaines : si le dollar baisse, leur valeur en euros baisse.</dd></div><div class="def"><dt>Euro / livre, euro / franc suisse</dt><dd>Le franc suisse est une valeur refuge : il monte souvent en période de crise.</dd></div><div class="def"><dt>Dollar / yen</dt><dd>Combien de yens pour 1 dollar. Le yen est lui aussi recherché en cas de stress.</dd></div><div class="def"><dt>Indice dollar (DXY)</dt><dd>La force du dollar face à un panier de grandes devises. Un dollar fort pèse souvent sur l'or, le pétrole, les pays émergents et les cryptomonnaies.</dd></div><div class="def"><dt>Volatilité (VIX)</dt><dd>Appelé « indice de la peur » : il mesure l'agitation attendue sur la Bourse américaine.<span class="rep">Repère : sous 15 = marché calme, au-dessus de 30 = forte inquiétude.</span></dd></div></dl></article>
+      <article class="card chap" id="g-c5" style="--c:#f472b6"><header><span class="n">5</span><div><h3>Comment tout s'enchaîne</h3><p>Un exemple type, pour relier les chiffres entre eux.</p></div></header><dl><ol class="chaine"><li><b>L'inflation monte</b> (prix de l'énergie, salaires…)</li><li>La <b>banque centrale monte son taux directeur</b> pour la freiner</li><li>Les <b>taux obligataires montent</b>, les crédits coûtent plus cher</li><li>Ménages et entreprises <b>dépensent et investissent moins</b> : la croissance ralentit, le chômage peut remonter</li><li>Les <b>actions baissent</b> souvent (surtout la tech et l'immobilier), la <b>devise du pays monte</b>, l'or recule</li><li>Une fois l'inflation calmée, la banque centrale <b>baisse ses taux</b>, et le cycle repart dans l'autre sens</li></ol><p class="nb">Ce sont des tendances, pas des règles : les marchés anticipent souvent les décisions, et réagissent surtout à la <b>surprise</b> par rapport à ce qui était attendu.</p></dl></article>
+      <article class="card chap" id="g-c6" style="--c:#9b9ba1"><header><span class="n">6</span><div><h3>Lire cette page</h3><p>Les petits codes utilisés.</p></div></header><dl><div class="def"><dt>Couleurs</dt><dd>Vert = en hausse, rouge = en baisse. Pour les taux, une hausse est en rouge, car elle rend l'emprunt plus cher.</dd></div><div class="def"><dt>Jour, 1 mois</dt><dd>La variation depuis la veille et depuis un mois.</dd></div><div class="def"><dt>Logo T</dt><dd>Le graphique s'ouvre sur le site TradingView, car il ne peut pas s'afficher ici.</dd></div><div class="def"><dt>Dernière publication</dt><dd>Les chiffres des pays (inflation, chômage…) sont publiés une fois par mois ou par trimestre : ils ne bougent pas chaque jour.</dd></div><div class="def"><dt>Sources</dt><dd>Cours : TradingView. Graphiques de remplacement : FRED (banque fédérale de Saint-Louis), Capital.com. Prix à la pompe : gouvernement français. Information générale, pas un conseil d'investissement.</dd></div></dl></article>
+    </div>
+  </section>
 </main>
 <footer>Données TradingView et prix-carburants (gouvernement français) · Page personnelle, à titre d'information uniquement, ne constitue pas un conseil d'investissement.</footer>
+<div class="fenetre cours-fen" id="cours" role="dialog" aria-modal="true"><div class="card boite"><div class="haut"><div><b id="cours-titre"></b><span>Micro-cours</span></div><button class="fermer" id="cours-fermer" type="button" aria-label="Fermer">×</button></div><div class="cours-corps" id="cours-corps"></div></div></div>
 <div class="fenetre" id="fenetre" role="dialog" aria-modal="true"><div class="card boite"><div class="haut"><div><b id="f-titre"></b><span id="f-code"></span></div><button class="fermer" id="f-fermer" type="button" aria-label="Fermer">×</button></div><div class="graph" id="f-graph"></div></div></div>
 <script>
 document.getElementById("date").textContent = new Date().toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" }).replace(/^./, c => c.toUpperCase());
@@ -423,9 +497,11 @@ function tableau(id, lignes, unites) {
 }
 
 // ---------- Vues : écran de choix, tout, ou une seule partie ----------
-const VUES = ["tout", "pays", "taux", "marches", "calendrier"];
+const VUES = ["tout", "pays", "taux", "marches", "calendrier", "guide"];
 function vue() {
-  const h = location.hash.slice(1), v = VUES.includes(h) ? h : "choix";
+  const h = location.hash.slice(1);
+  if (h.startsWith("g-")) { document.body.dataset.vue = "guide"; const e = document.getElementById(h); if (e) e.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+  const v = VUES.includes(h) ? h : "choix";
   document.body.dataset.vue = v;
   document.querySelectorAll("nav a[data-v]").forEach(a => a.classList.toggle("on", a.dataset.v === v));
   window.scrollTo(0, 0);
@@ -585,14 +661,507 @@ function ouvrir(sym, nom) {
   widget("f-graph", "advanced-chart", { autosize: true, symbol: sym, interval: "D", range: "12M", timezone: "Europe/Paris",
     theme: "dark", backgroundColor: "#111113", style: "2", allow_symbol_change: false });
 }
-function fermer() { fen.classList.remove("ouverte"); document.getElementById("f-graph").innerHTML = ""; document.body.style.overflow = ""; }
+function fermer() { fen.classList.remove("ouverte"); document.getElementById("f-graph").innerHTML = ""; document.body.style.overflow = document.getElementById("cours").classList.contains("ouverte") ? "hidden" : ""; }
 document.addEventListener("click", e => {
   if (e.target === fen || e.target.id === "f-fermer") return fermer();
   const el = e.target.closest("[data-s]"); if (!el || fen.contains(el)) return;
   if (seulementTV(el.dataset.s)) { window.open(lienTV(el.dataset.s), "_blank", "noopener"); return; }
   ouvrir(el.dataset.s, el.dataset.n);
 });
-document.addEventListener("keydown", e => { if (e.key === "Escape" && fen.classList.contains("ouverte")) fermer(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && fen.classList.contains("ouverte")) { fermer(); e.stopImmediatePropagation(); } });
+// ---------- Niveau avancé des micro-cours ----------
+// s = sections [titre, texte], g = graphique, live = courbes en direct [symbole, nom]
+const ANS = (a, b, v) => { const r = []; for (let i = a; i <= b; i++) r.push([i, v[i - a]]); return r; };
+const AVANCE = {
+  "Taux directeur": {
+    s: [
+      ["Trois taux, pas un seul", "La BCE fixe en réalité trois taux : le taux de dépôt (ce que les banques touchent sur l'argent laissé à la BCE), le taux de refinancement (ce qu'elles paient pour emprunter chaque semaine) et le taux de prêt marginal (pour un besoin urgent sur une nuit). Comme les banques ont aujourd'hui beaucoup d'argent en trop, c'est le taux de dépôt qui guide vraiment les marchés. Aux États-Unis, la Fed fixe une fourchette de 0,25 point (par exemple 4,25 % – 4,50 %)."],
+      ["Comment la décision se propage", "Le taux directeur fixe d'abord le prix de l'argent entre banques au jour le jour (l'€STR en zone euro). Ensuite, les taux sur 3 mois, 1 an, puis les crédits suivent, en fonction de ce que les marchés attendent pour les prochaines réunions. Il faut en général 12 à 24 mois pour qu'une hausse de taux produise tout son effet sur l'économie réelle."],
+      ["Les autres outils", "<b>Les annonces</b> : la banque centrale indique souvent la direction qu'elle compte prendre, et cela compte presque autant que la décision. <b>Les achats d'obligations</b> (« QE ») : en achetant massivement des obligations, elle fait baisser les taux longs ; à l'inverse, en les laissant arriver à échéance sans les remplacer (« QT »), elle les laisse remonter."],
+      ["Taux réel et « règle de Taylor »", "Ce qui compte vraiment, c'est le taux réel : taux directeur moins inflation. Un taux de 4 % avec 5 % d'inflation reste en réalité un taux négatif (−1 %), donc encore favorable à l'économie. Les économistes comparent aussi le taux à une formule de référence, la règle de Taylor, qui augmente le taux quand l'inflation dépasse 2 % et le baisse quand l'économie tourne en dessous de son potentiel."]
+    ],
+    g: { t: "ligne", escalier: true, titre: "Taux de dépôt de la BCE", unite: "%", source: "BCE, jusqu'à mi-2025",
+      series: [{ pts: [[2019, -0.5], [2022.57, -0.5], [2022.57, 0], [2022.7, 0], [2022.7, 0.75], [2022.84, 0.75], [2022.84, 1.5], [2022.97, 1.5], [2022.97, 2], [2023.1, 2], [2023.1, 2.5], [2023.22, 2.5], [2023.22, 3], [2023.36, 3], [2023.36, 3.25], [2023.47, 3.25], [2023.47, 3.5], [2023.59, 3.5], [2023.59, 3.75], [2023.72, 3.75], [2023.72, 4], [2024.45, 4], [2024.45, 3.75], [2024.71, 3.75], [2024.71, 3.5], [2024.81, 3.5], [2024.81, 3.25], [2024.97, 3.25], [2024.97, 3], [2025.1, 3], [2025.1, 2.75], [2025.19, 2.75], [2025.19, 2.5], [2025.31, 2.5], [2025.31, 2.25], [2025.44, 2.25], [2025.44, 2], [2025.6, 2]] }],
+      xt: [2019, 2020, 2021, 2022, 2023, 2024, 2025] },
+    live: [["ECONOMICS:USINTR", "Taux directeur de la Fed"]]
+  },
+  "Inflation": {
+    s: [
+      ["IPC ou IPCH ?", "L'Insee publie deux indices. L'IPC sert aux calculs français (Livret A, pensions). L'IPCH est « harmonisé » pour pouvoir comparer les pays européens : c'est celui que regarde la BCE. Ils diffèrent un peu, surtout parce que la santé n'y est pas comptée de la même façon."],
+      ["Totale ou « sous-jacente »", "L'énergie et l'alimentation fraîche bougent beaucoup avec la météo et la géopolitique. Les banques centrales regardent donc aussi l'inflation sans ces éléments, plus lente mais plus fiable pour juger la tendance. Elles surveillent de près les services, car ils dépendent surtout des salaires : une inflation des services qui reste haute est le signe que la hausse des prix s'installe."],
+      ["L'effet de base", "L'inflation compare les prix à ceux d'il y a un an. Si l'énergie a flambé l'an dernier, le même mois cette année affichera une inflation plus faible même si les prix ne baissent pas : c'est un « effet de base ». C'est ce qui a fait reculer rapidement l'inflation en 2023, une fois passés les records de 2022."],
+      ["La boucle prix-salaires", "Quand les prix montent, les salariés demandent des hausses de salaires ; les entreprises répercutent ces hausses dans leurs prix, et ainsi de suite. C'est le scénario que redoutent le plus les banques centrales. Elles suivent aussi les « anticipations d'inflation » des ménages et des marchés : si tout le monde s'attend à des prix plus hauts, la hausse a tendance à se réaliser."]
+    ],
+    g: { t: "barres", titre: "Inflation dans la zone euro (moyenne annuelle)", unite: "%", source: "Eurostat, IPCH", barres: [["2019", 1.2], ["2020", 0.3], ["2021", 2.6], ["2022", 8.4], ["2023", 5.4], ["2024", 2.4]], ligne: [2, "objectif de 2 % de la BCE"] },
+    live: []
+  },
+  "Croissance (PIB)": {
+    s: [
+      ["Nominal ou « en volume »", "Le PIB en euros courants grossit aussi parce que les prix augmentent. Pour mesurer la vraie croissance, on retire l'inflation : on parle de PIB « en volume » ou « réel ». Une économie qui affiche +5 % en euros avec 4 % d'inflation n'a réellement progressé que d'environ 1 %."],
+      ["Attention aux méthodes de calcul", "La France et l'Europe annoncent la croissance d'un trimestre par rapport au trimestre précédent (par exemple +0,3 %). Les États-Unis la convertissent en rythme annuel, en multipliant à peu près par quatre : un « +2 % » américain correspond à environ +0,5 % sur le trimestre. Comparer les deux tels quels est une erreur fréquente."],
+      ["Les chiffres sont révisés", "La première estimation est publiée vite, avec des données incomplètes. Elle est corrigée plusieurs fois les mois et années suivants, parfois de plusieurs dixièmes de point. Les économistes parlent aussi d'« acquis de croissance » : la croissance de l'année si le PIB restait stable jusqu'en décembre."],
+      ["Anticiper avec les PMI", "Comme le PIB arrive tard, les marchés suivent des enquêtes mensuelles auprès des directeurs d'achat (les indices PMI). Au-dessus de 50, l'activité progresse ; en dessous, elle recule. Ils sont publiés dès la fin du mois et donnent une idée de la tendance avant les chiffres officiels."]
+    ],
+    g: { t: "barres", titre: "Croissance de la France (PIB en volume, par an)", unite: "%", source: "Insee, arrondi (chiffres révisés régulièrement)", barres: [["2019", 2.0], ["2020", -7.4], ["2021", 6.9], ["2022", 2.6], ["2023", 1.1], ["2024", 1.1]] },
+    live: [["ECONOMICS:FRGDPYY", "PIB de la France (en volume)"]]
+  },
+  "Chômage": {
+    s: [
+      ["Ce que le taux ne dit pas", "Le taux de chômage ignore les personnes découragées qui ont arrêté de chercher, et celles qui travaillent à temps partiel faute de mieux. Les économistes regardent donc aussi le taux d'emploi (la part des 15-64 ans qui travaillent) et le taux d'activité. En France, les chiffres de France Travail (ex-Pôle emploi) mesurent autre chose : les inscrits, pas les chômeurs au sens international."],
+      ["Le rapport américain sur l'emploi", "Le premier vendredi du mois, les États-Unis publient le nombre d'emplois créés hors agriculture (les « payrolls »), le taux de chômage et l'évolution des salaires horaires. C'est l'un des chiffres qui fait le plus bouger les marchés, car la Fed a une double mission : stabilité des prix et plein emploi."],
+      ["La « règle de Sahm »", "Un signal suivi de près : quand la moyenne du chômage américain sur trois mois remonte d'au moins 0,5 point au-dessus de son plus bas des douze derniers mois, une récession a jusqu'ici presque toujours été en cours. Il s'est déclenché brièvement à l'été 2024, sans récession à la clé, ce qui rappelle qu'aucun indicateur n'est parfait."],
+      ["Chômage et inflation", "Quand le chômage est très bas, les entreprises se disputent les salariés et les salaires montent, ce qui alimente l'inflation. Les banques centrales cherchent donc un chômage « ni trop haut ni trop bas ». Ce lien, appelé courbe de Phillips, existe mais varie beaucoup selon les époques."]
+    ],
+    g: { t: "barres", titre: "Chômage aux États-Unis (moyenne annuelle)", unite: "%", source: "BLS. Pic mensuel : 14,8 % en avril 2020", barres: [["2019", 3.7], ["2020", 8.1], ["2021", 5.3], ["2022", 3.6], ["2023", 3.6], ["2024", 4.0]] },
+    live: [["ECONOMICS:USUR", "Chômage aux États-Unis"]]
+  },
+  "Dette / PIB": {
+    s: [
+      ["La formule clé : r contre g", "La dette rapportée au PIB évolue surtout selon deux chiffres : r, le taux d'intérêt moyen payé sur la dette, et g, la croissance du PIB en euros courants. Si g est plus grand que r, le ratio peut baisser même avec un petit déficit. Si r dépasse g, il faut un excédent avant intérêts (le « solde primaire ») pour simplement le stabiliser."],
+      ["Pourquoi la hausse des taux change tout", "Un État ne refinance pas toute sa dette d'un coup : chaque année, il rembourse les emprunts qui arrivent à échéance et en émet de nouveaux au taux du jour. La durée moyenne de la dette française étant d'environ 8 ans, une hausse des taux met des années à peser pleinement, mais elle finit par alourdir nettement la charge d'intérêts."],
+      ["Ce que regardent les investisseurs", "Le niveau de la dette, mais surtout sa trajectoire : le déficit, la croissance attendue, la stabilité politique pour voter un budget, et qui détient la dette (les résidents du pays ou des étrangers). Les notes des agences (AAA, AA, A…) résument ce jugement ; une baisse de note peut obliger certains fonds à vendre."],
+      ["Les règles européennes", "Les règles budgétaires européennes ont été réformées en 2024 : les pays au-dessus des limites doivent suivre une trajectoire de réduction sur 4 à 7 ans, négociée avec Bruxelles. Un pays en « procédure de déficit excessif », comme la France depuis 2024, doit présenter un plan de correction."]
+    ],
+    g: { t: "barres", titre: "Dette publique en % du PIB (2024, environ)", unite: "%", source: "FMI / Eurostat, arrondi", barres: [["Japon", 235], ["Italie", 135], ["É.-Unis", 120], ["France", 113], ["Espagne", 102], ["R.-Uni", 100], ["Allem.", 63]], ligne: [60, "limite européenne de 60 %"], dec: 0 },
+    live: [["ECONOMICS:USGDG", "Dette fédérale américaine"]]
+  },
+  "Obligation d'État": {
+    s: [
+      ["Les caractéristiques d'une obligation", "Une obligation se définit par : sa valeur de remboursement (le « nominal », souvent 100), son coupon (l'intérêt annuel en % du nominal), sa date d'échéance, et l'émetteur. Le prix sur le marché s'exprime en % du nominal : une OAT « à 95 » se vend 95 € pour 100 € remboursés à l'échéance."],
+      ["Comment l'État emprunte", "L'Agence France Trésor organise des adjudications plusieurs fois par mois : des banques spécialisées achètent les nouvelles OAT puis les revendent aux investisseurs (assureurs, fonds, banques centrales, étrangers). La France emprunte ainsi environ 300 milliards d'euros par an, pour financer le déficit et rembourser les emprunts qui arrivent à échéance."],
+      ["Les obligations indexées sur l'inflation", "Il existe des OAT dont le capital et les coupons suivent l'inflation (OATi, OAT€i). L'écart entre le taux d'une OAT classique et celui d'une OAT indexée donne une idée de l'inflation attendue par les marchés : c'est le « point mort d'inflation »."],
+      ["État ou entreprise", "Les entreprises empruntent aussi par obligations. Elles paient un taux plus élevé que l'État : cet écart rémunère le risque de défaut. Les obligations les plus risquées sont dites « à haut rendement » (high yield). En période de crise, cet écart s'élargit fortement."]
+    ],
+    g: { t: "barres", titre: "Ce que verse une OAT 10 ans à 3 % pour 100 € prêtés", unite: "€", source: "calcul : 3 € par an, puis 103 € la dernière année", barres: [["an 1", 3], ["2", 3], ["3", 3], ["4", 3], ["5", 3], ["6", 3], ["7", 3], ["8", 3], ["9", 3], ["10", 103]], dec: 0 },
+    live: [["TVC:FR10Y", "Taux de la France à 10 ans"]]
+  },
+  "Rendement (le taux)": {
+    s: [
+      ["Rendement actuariel", "Le rendement affiché est le « rendement à l'échéance » : le taux unique qui rend égaux le prix payé aujourd'hui et la somme, actualisée, de tous les coupons et du remboursement final. C'est différent du coupon : une obligation à 2 % achetée 90 € rapporte en réalité plus de 2 % par an, car on récupère 100 € à la fin."],
+      ["Ce qu'il y a dans un taux à 10 ans", "On peut le découper en trois briques : (1) les taux courts attendus dans les dix prochaines années, (2) l'inflation attendue, (3) une « prime de terme » qui rémunère le risque de prêter longtemps. Une hausse du 10 ans peut venir de n'importe laquelle des trois, et les marchés n'y réagissent pas de la même façon."],
+      ["Rendement réel", "Rendement moins inflation attendue. C'est ce que gagne vraiment l'investisseur. En 2020-2021, les taux réels étaient très négatifs ; leur remontée en 2022 a pesé sur tous les placements dont la valeur dépend de gains lointains (technologie, immobilier, or)."],
+      ["Pourquoi il sert de référence", "Le taux sans risque de l'État sert de base pour évaluer presque tout : un crédit immobilier, une obligation d'entreprise, et même une action, dont on compare le rendement attendu à ce taux. Quand il monte, tout le reste doit offrir davantage pour rester intéressant."]
+    ],
+    g: { t: "barres", titre: "Taux de la France à 10 ans (fin d'année)", unite: "%", source: "marchés, arrondi", barres: [["2019", 0.12], ["2020", -0.34], ["2021", 0.2], ["2022", 3.12], ["2023", 2.56], ["2024", 3.19]], dec: 2 },
+    live: [["TVC:FR10Y", "Taux de la France à 10 ans"], ["TVC:DE10Y", "Taux de l'Allemagne à 10 ans"]]
+  },
+  "Prix et taux vont en sens inverse": {
+    s: [
+      ["Le calcul", "Le prix d'une obligation est la somme de tous ses paiements futurs, chacun « ramené à aujourd'hui » au taux du marché. Quand ce taux monte, chaque paiement futur vaut moins aujourd'hui, donc le prix baisse. Et plus le paiement est lointain, plus il est touché."],
+      ["La duration, la règle de pouce", "La « duration » mesure la sensibilité d'une obligation aux taux. Règle simple : variation du prix ≈ − duration × variation du taux. Une obligation de duration 8 perd environ 8 % si les taux montent d'un point, et gagne environ 8 % s'ils baissent d'un point. Une obligation à 30 ans peut avoir une duration de 20 ou plus."],
+      ["Une courbe, pas une droite", "La relation n'est pas tout à fait proportionnelle : les prix montent un peu plus quand les taux baissent qu'ils ne baissent quand les taux montent. C'est la « convexité ». Elle devient importante pour les très longues obligations et les grands mouvements de taux."],
+      ["2022, l'année noire des obligations", "Partis de niveaux très bas, les taux ont bondi de plus de 2 à 3 points en un an. Les indices d'obligations d'État de la zone euro ont perdu environ 18 % en 2022, leur pire année depuis leur création, et certaines obligations très longues ont perdu plus de la moitié de leur valeur."]
+    ],
+    g: { t: "ligne", titre: "Prix d'une obligation 10 ans à coupon 3 % selon le taux du marché", unite: "€", source: "calcul", series: [{ pts: [[1, 118.9], [2, 109.0], [3, 100.0], [4, 91.9], [5, 84.6], [6, 77.9]] }], xt: [[1, "1 %"], [2, "2 %"], [3, "3 %"], [4, "4 %"], [5, "5 %"], [6, "6 %"]], points: true, dec: 1 },
+    live: []
+  },
+  "2 ans, 10 ans, 30 ans": {
+    s: [
+      ["Pourquoi le 2 ans colle à la banque centrale", "Sur deux ans, l'essentiel de ce que rapporte un placement dépend des taux directeurs à venir. Le 2 ans est donc un bon résumé de ce que les marchés attendent des prochaines réunions. Quand il chute brutalement, c'est que les marchés parient sur des baisses de taux, souvent à cause d'une mauvaise nouvelle économique."],
+      ["Pourquoi le long terme est plus volatil", "Plus l'échéance est lointaine, plus la duration est grande, donc plus le prix réagit au moindre mouvement de taux. Le 30 ans dépend aussi beaucoup de la confiance dans les finances publiques à très long terme, et de la demande des assureurs et caisses de retraite, qui en ont besoin pour couvrir leurs engagements."],
+      ["La « prime de terme »", "C'est le supplément exigé pour prêter longtemps plutôt que de replacer l'argent à court terme plusieurs fois. Elle était quasi nulle, voire négative, à l'époque des achats massifs des banques centrales. Elle est remontée depuis 2022 avec l'inflation et l'augmentation des dettes publiques."],
+      ["Comment lire un mouvement", "Si le 2 ans monte plus que le 10 ans, c'est la banque centrale qui inquiète (on parle d'aplatissement). Si le 10 ou le 30 ans montent plus que le 2 ans, ce sont plutôt l'inflation à long terme ou les finances publiques qui inquiètent (pentification)."]
+    ],
+    g: { t: "barres", titre: "Perte de prix si les taux passent de 3 % à 4 % (coupon 3 %)", unite: "%", source: "calcul", barres: [["2 ans", -1.9], ["10 ans", -8.1], ["30 ans", -17.3]], dec: 1 },
+    live: [["TVC:US02Y", "Taux américain à 2 ans"], ["TVC:US10Y", "Taux américain à 10 ans"], ["TVC:US30Y", "Taux américain à 30 ans"]]
+  },
+  "Point de base (pb)": {
+    s: [
+      ["Passer des pb à l'argent", "Pour une obligation, l'effet en prix d'une variation en pb se calcule avec la duration : pour une duration de 8, chaque pb vaut environ 0,08 % du prix. Une hausse de 25 pb fait donc perdre environ 2 %. Les professionnels parlent de « valeur d'un point de base » : combien gagne ou perd un portefeuille par pb."],
+      ["Sur un crédit", "Pour un crédit immobilier de 200 000 € sur 20 ans, 25 pb de plus (par exemple 3,50 % au lieu de 3,25 %) ajoutent environ 25 € par mois, soit environ 6 000 € sur la durée du prêt."],
+      ["Les ordres de grandeur", "Une décision de banque centrale : 25 pb en général, 50 pb quand elle veut agir vite, 75 pb quand elle est très pressée (comme en 2022). Une journée normale sur un 10 ans : quelques pb. Une journée agitée : 10 à 15 pb. Une crise : 30 pb ou plus en une séance."],
+      ["Le piège des pourcentages", "Un taux qui passe de 1 % à 2 % a « doublé » (+100 %) mais n'a monté que d'un point, soit 100 pb. Dans les articles, « hausse de 1 % » est souvent ambigu : les pb évitent toute confusion."]
+    ],
+    g: null, live: []
+  },
+  "Écart avec l'Allemagne": {
+    s: [
+      ["Ce qui fait monter l'écart", "Le doute sur la capacité ou la volonté d'un pays à maîtriser sa dette (budget contesté, instabilité politique, croissance faible), une baisse de note, ou un stress général qui pousse les investisseurs vers la sécurité du Bund allemand. Plus rarement, la peur qu'un pays quitte l'euro, comme pour la Grèce en 2012 ou l'Italie en 2018."],
+      ["Le filet de sécurité de la BCE", "Depuis 2012 (« quoi qu'il en coûte » de Mario Draghi) et surtout depuis 2022 avec son outil « TPI », la BCE peut acheter les obligations d'un pays dont les taux s'envolent sans raison justifiée par ses fondamentaux, à condition qu'il respecte les règles budgétaires. Cette menace suffit souvent à calmer les marchés."],
+      ["La contagion", "Un écart qui grimpe touche les banques du pays, qui détiennent beaucoup de dette nationale : leurs actions baissent et elles prêtent plus cher. C'est la « boucle État-banques », au cœur de la crise de 2011-2012."],
+      ["Comment le suivre", "On calcule l'écart à 10 ans en points de base. Pour la France, la comparaison avec l'Espagne ou le Portugal est aussi observée : depuis 2024, il est arrivé que la France emprunte presque au même taux qu'eux, voire plus cher, ce qui aurait été impensable quelques années plus tôt."]
+    ],
+    g: { t: "barres", titre: "Écart de taux à 10 ans avec l'Allemagne (environ)", unite: "pt", source: "ordres de grandeur, en points de %", barres: [["Italie 2011", 5.5], ["Italie 2018", 3.0], ["Italie fin 2024", 1.15], ["France 2023", 0.5], ["France fin 2024", 0.85]], dec: 2 },
+    live: [["TVC:FR10Y", "Taux de la France à 10 ans"], ["TVC:DE10Y", "Taux de l'Allemagne à 10 ans"], ["TVC:IT10Y", "Taux de l'Italie à 10 ans"]]
+  },
+  "Courbe des taux": {
+    s: [
+      ["Pourquoi l'inversion annonce un ralentissement", "Une courbe inversée veut dire que les marchés attendent des taux plus bas dans le futur, donc une banque centrale qui devra relancer l'économie. En plus, les banques empruntent à court terme et prêtent à long terme : quand le court rapporte plus que le long, prêter devient moins rentable, et le crédit se resserre."],
+      ["Quelle mesure regarder", "Les plus suivies : l'écart 10 ans − 2 ans, et l'écart 10 ans − 3 mois (préféré par la Fed de New York pour son modèle de probabilité de récession). Aux États-Unis, la courbe 10 ans − 2 ans a été inversée de juillet 2022 à fin août 2024, la plus longue inversion de l'histoire moderne."],
+      ["Le moment dangereux : le redressement", "Historiquement, la récession commence souvent non pas pendant l'inversion, mais quand la courbe se redresse, parce que la banque centrale baisse vite ses taux face à une économie qui se dégrade. Mais une courbe peut aussi se redresser « en douceur », sans récession."],
+      ["Les limites du signal", "Les achats massifs d'obligations par les banques centrales ont écrasé les taux longs pendant des années, ce qui a pu brouiller le signal. Après l'inversion de 2022, l'économie américaine a continué de croître pendant plusieurs années : le signal n'est pas une prévision infaillible."]
+    ],
+    g: { t: "ligne", titre: "Courbe normale et courbe inversée (schéma)", unite: "%", source: "illustration, taux de 3 mois à 30 ans", series: [{ nom: "normale", pts: [[0, 2.0], [1, 2.4], [2, 2.8], [3, 3.2], [4, 3.6]] }, { nom: "inversée", pts: [[0, 5.4], [1, 4.9], [2, 4.3], [3, 4.0], [4, 4.1]] }], xt: [[0, "3 mois"], [1, "2 ans"], [2, "5 ans"], [3, "10 ans"], [4, "30 ans"]], points: true, dec: 1, sansValeurs: true },
+    live: [["TVC:US02Y", "Taux américain à 2 ans"], ["TVC:US10Y", "Taux américain à 10 ans"]]
+  },
+  "Brent et WTI": {
+    s: [
+      ["Le marché à terme", "Le prix affiché est celui d'un contrat pour une livraison dans un ou deux mois (d'où le « 1! » dans le code). Quand les prix futurs sont plus bas que le prix immédiat (« déport »), le marché manque de pétrole aujourd'hui. Quand ils sont plus hauts (« report »), il y a trop de pétrole et il coûte de le stocker. En avril 2020, le WTI est même passé brièvement sous zéro, faute de place pour le stocker."],
+      ["Offre : l'OPEP+ et la « capacité inutilisée »", "L'OPEP+ (environ 40 % de la production mondiale) ajuste ses quotas pour tenir les prix. Ce qui compte, c'est la capacité qu'elle peut remettre en route vite (surtout l'Arabie saoudite et les Émirats) : plus elle est grande, moins les prix risquent de s'envoler en cas de choc. Les États-Unis, premier producteur mondial grâce au pétrole de schiste, pèsent aussi beaucoup."],
+      ["Demande : Chine, saisons, transition", "La Chine a porté l'essentiel de la hausse de la demande ces vingt dernières années. L'été américain (saison des routes) et l'hiver (chauffage) créent des saisons. À long terme, les voitures électriques ralentissent la demande d'essence."],
+      ["Ce que les marchés surveillent", "Les stocks américains (publiés chaque mercredi), les réunions de l'OPEP+, les conflits au Moyen-Orient et en Russie, et l'écart Brent − WTI, qui reflète les coûts de transport et les tensions régionales."]
+    ],
+    g: { t: "barres", titre: "Brent, prix moyen par an", unite: "$", source: "dollars par baril, arrondi", barres: [["2019", 64], ["2020", 42], ["2021", 71], ["2022", 99], ["2023", 82], ["2024", 80]], dec: 0 },
+    live: [["ICEEUR:BRN1!", "Brent"], ["NYMEX:CL1!", "WTI"]]
+  },
+  "Gazole de gros (Londres)": {
+    s: [
+      ["De la tonne au litre", "Une tonne de gazole, c'est environ 1 180 litres. À 700 $ la tonne et 1,08 $ pour un euro, le litre de gros vaut donc environ 0,55 €. C'est ce chiffre, et pas le prix du baril, qui sert de base au prix à la pompe (avant transport, marges et taxes)."],
+      ["La marge de raffinage", "L'écart entre le prix du gazole et celui du pétrole brut s'appelle la « marge de raffinage » (crack spread). Elle grimpe quand les raffineries manquent : grèves, pannes, fermetures. En 2022, avec la guerre en Ukraine et l'embargo européen annoncé sur le gazole russe, elle a atteint des records et le gazole a coûté plus cher que l'essence à la pompe."],
+      ["Pourquoi le gazole est particulier", "L'Europe consomme beaucoup de gazole (camions, voitures diesel, machines agricoles, chauffage au fioul) et en importe une partie. Elle est donc plus exposée aux tensions sur ce produit que les États-Unis, plus tournés vers l'essence."],
+      ["Le décalage avec la pompe", "Les distributeurs achètent leur carburant à l'avance et répercutent les variations avec quelques jours à quelques semaines de décalage. Les hausses ont souvent la réputation de passer plus vite que les baisses : c'est un sujet régulièrement étudié par les autorités de la concurrence."]
+    ],
+    g: null,
+    live: [["ICEEUR:ULS1!", "Gazole de gros (Londres)"]]
+  },
+  "Prix à la pompe": {
+    s: [
+      ["La décomposition d'un litre", "Pour un litre de gazole à 1,65 €, on trouve environ : 0,61 € de taxe sur l'énergie (la TICPE, montant fixe par litre), 0,28 € de TVA (20 % calculés sur le prix hors TVA, taxe sur l'énergie comprise), et 0,77 € pour le carburant raffiné, le transport, le stockage et les marges des distributeurs."],
+      ["Une taxe sur la taxe", "La TVA s'applique aussi sur la taxe sur l'énergie. Et comme la TICPE est fixe, la part des taxes augmente quand le prix du pétrole baisse, et diminue quand il monte. C'est pour cela que le prix à la pompe amortit les variations du pétrole."],
+      ["Les données en direct", "Depuis 2007, toutes les stations françaises doivent déclarer leurs prix, qui sont publiés en données ouvertes par l'État (prix-carburants.gouv.fr). La moyenne affichée sur cette page vient de ces relevés."],
+      ["Les écarts entre stations", "Les grandes surfaces vendent souvent moins cher que les stations d'autoroute, avec parfois 20 à 30 centimes d'écart par litre. Les prix varient aussi selon les régions et selon la concurrence locale."]
+    ],
+    g: { t: "barres", titre: "Que paie-t-on dans un litre de gazole à 1,65 € ?", unite: "€", source: "ordre de grandeur", barres: [["Carburant, transport, marges", 0.77], ["Taxe sur l'énergie", 0.61], ["TVA", 0.28]], dec: 2 },
+    live: []
+  },
+  "Gaz TTF et gaz américain": {
+    s: [
+      ["Les unités", "En Europe, le gaz se compte en euros par mégawattheure (MWh). Aux États-Unis, le prix de référence (Henry Hub) est en dollars par MMBtu, une unité qui vaut environ 0,29 MWh. Pour comparer : 3 $/MMBtu ≈ 9,5 €/MWh, quand le TTF tourne souvent entre 30 et 40 €/MWh depuis 2023."],
+      ["Les stocks, l'indicateur numéro 1", "L'Europe remplit ses stockages souterrains l'été et les vide l'hiver. Leur taux de remplissage (publié chaque jour) est suivi de très près : un hiver froid avec des stocks bas fait grimper les prix. L'Union européenne fixe des objectifs de remplissage avant chaque hiver."],
+      ["Le GNL et la concurrence avec l'Asie", "Le gaz liquéfié transporté par bateau peut aller là où il est le mieux payé. L'Europe est donc en concurrence avec l'Asie (Chine, Japon, Corée) pour les mêmes cargaisons. Une vague de froid en Asie ou une panne sur un terminal aux États-Unis peut faire bouger le prix européen."],
+      ["Gaz et électricité", "En Europe, le prix de l'électricité sur le marché de gros est souvent fixé par la dernière centrale nécessaire pour répondre à la demande, fréquemment une centrale au gaz. C'est pourquoi la flambée du gaz en 2022 a fait exploser les prix de l'électricité, même en France où l'essentiel vient du nucléaire."]
+    ],
+    g: { t: "barres", titre: "Gaz TTF, prix moyen par an", unite: "€", source: "€ par MWh, environ", barres: [["2019", 14], ["2020", 9], ["2021", 47], ["2022", 130], ["2023", 41], ["2024", 34]], dec: 0 },
+    live: [["NYMEX:NG1!", "Gaz naturel américain"]]
+  },
+  "Or": {
+    s: [
+      ["L'or et les taux réels", "Pendant des années, l'or a évolué à l'inverse des taux réels américains (taux moins inflation) : quand ils baissent, garder de l'or « coûte » moins cher. Depuis 2022, ce lien s'est affaibli : l'or a fortement monté malgré des taux réels élevés, porté par d'autres acheteurs."],
+      ["Les banques centrales, nouveaux grands acheteurs", "Depuis 2022, les banques centrales (Chine, Pologne, Turquie, Inde…) achètent plus de 1 000 tonnes d'or par an, un rythme record. Après le gel des réserves russes en 2022, plusieurs pays veulent dépendre moins du dollar. Cette demande soutient fortement les prix."],
+      ["Une valeur refuge… avec des limites", "L'or monte souvent dans les crises, mais pas toujours au début : en mars 2020, il a d'abord baissé, car les investisseurs vendaient tout ce qu'ils pouvaient pour récupérer des liquidités. Il ne rapporte aucun revenu, et son prix peut stagner pendant de longues périodes (par exemple entre 2013 et 2019)."],
+      ["Comment on en détient", "Pièces et lingots (avec des frais d'achat, de revente et de stockage), ETF adossés à de l'or physique, ou actions de sociétés minières, qui amplifient souvent les mouvements du métal. Le prix est en dollars : pour un investisseur en euros, le taux de change compte aussi."]
+    ],
+    g: { t: "barres", titre: "Or, prix moyen par an", unite: "$", source: "dollars par once. L'or a dépassé 3 000 $ en 2025", barres: [["2019", 1393], ["2020", 1770], ["2021", 1799], ["2022", 1800], ["2023", 1941], ["2024", 2386]], dec: 0 },
+    live: [["TVC:GOLD", "Or"]]
+  },
+  "Cuivre": {
+    s: [
+      ["Le ratio cuivre / or", "Les économistes comparent le prix du cuivre (métal de l'industrie) à celui de l'or (métal de la peur). Quand le ratio monte, les marchés sont plutôt optimistes sur la croissance mondiale ; quand il baisse, la prudence domine. Ce ratio évolue souvent dans le même sens que les taux longs américains."],
+      ["L'offre est lente", "Ouvrir une nouvelle mine de cuivre prend en général plus de dix ans entre la découverte et la production. Les teneurs des mines existantes baissent, et les grands producteurs (Chili, Pérou, Congo) connaissent régulièrement des grèves ou des problèmes politiques. L'offre réagit donc très lentement à la hausse de la demande."],
+      ["La demande liée à la transition", "Une voiture électrique contient environ trois à quatre fois plus de cuivre qu'une voiture thermique, et les réseaux électriques, éoliennes et panneaux solaires en consomment beaucoup. Beaucoup d'analystes anticipent un manque de cuivre à long terme, mais la Chine (immobilier, industrie) reste le moteur principal à court terme."],
+      ["Où il s'échange", "Le cuivre s'échange principalement à Londres (LME), New York (COMEX) et Shanghai. Les droits de douane américains ont parfois créé de gros écarts de prix entre New York et Londres, en 2025 notamment. Les stocks dans les entrepôts de ces marchés sont suivis comme indicateur de tension."]
+    ],
+    g: null,
+    live: [["COMEX:HG1!", "Cuivre"]]
+  },
+  "Blé, maïs, café": {
+    s: [
+      ["Le ratio stocks / consommation", "L'indicateur clé des marchés agricoles : combien de mois de consommation les stocks mondiaux peuvent couvrir. Quand ils sont bas, la moindre mauvaise récolte fait flamber les prix. Le ministère américain de l'agriculture (USDA) publie chaque mois un rapport mondial (WASDE) très attendu."],
+      ["Météo, saisons et climat", "Les prix réagissent aux semis, à la floraison et aux récoltes de chaque grande région. Les phénomènes El Niño et La Niña modifient les pluies en Amérique du Sud, en Asie et en Australie. Pour le café, une gelée au Brésil, premier producteur mondial, peut faire bondir les prix pendant des mois."],
+      ["Géopolitique et décisions des États", "La Russie et l'Ukraine pèsent environ un quart des exportations mondiales de blé. Les restrictions à l'export (Inde sur le riz, Russie sur le blé) ou les accords de corridor maritime font bouger les prix rapidement. Les biocarburants (maïs aux États-Unis) relient aussi les prix agricoles à ceux de l'énergie."],
+      ["Du marché au supermarché", "La matière première ne représente qu'une petite partie du prix final d'un produit (moins de 10 % pour une baguette), le reste étant la transformation, le transport, l'énergie et les salaires. Les hausses se répercutent donc avec retard et de façon atténuée, sauf pour les produits peu transformés comme le café."]
+    ],
+    g: { t: "barres", titre: "Blé à Paris (Euronext), ordre de grandeur", unite: "€", source: "€ par tonne, environ", barres: [["2020", 190], ["mai 2022", 430], ["2023", 250], ["2024", 220]], dec: 0 },
+    live: [["CBOT:ZC1!", "Maïs (Chicago)"], ["ICEUS:KC1!", "Café"]]
+  },
+  "Euro / dollar": {
+    s: [
+      ["Le moteur : l'écart de taux", "Les capitaux vont vers la monnaie qui rapporte le plus. On regarde surtout l'écart entre les taux à 2 ans américains et allemands : quand il se creuse en faveur des États-Unis, le dollar a tendance à monter. En 2022, la Fed a monté ses taux plus vite et plus tôt que la BCE, et l'euro est passé sous 1 dollar à l'été 2022, une première depuis 2002."],
+      ["Le « sourire du dollar »", "Une image utilisée par les analystes : le dollar monte quand l'économie américaine va nettement mieux que le reste du monde, mais aussi quand le monde va très mal (il sert alors de refuge). Il baisse plutôt dans les périodes intermédiaires, quand la croissance mondiale est bien répartie."],
+      ["Le risque de change dans un portefeuille", "Un placement en dollars expose au cours euro-dollar. Certains fonds et ETF proposent des versions « couvertes » (souvent notées « hedged » ou « EUR H »), qui neutralisent en grande partie cet effet, moyennant un coût qui dépend de l'écart de taux entre les deux zones."],
+      ["À long terme", "Sur longue période, les économistes comparent le taux de change à la « parité de pouvoir d'achat », c'est-à-dire le taux qui rendrait un même panier de produits aussi cher des deux côtés. Elle sert de repère, mais une monnaie peut s'en écarter pendant des années."]
+    ],
+    g: { t: "barres", titre: "Euro / dollar, moyenne annuelle", unite: "$", source: "BCE, arrondi", barres: [["2019", 1.12], ["2020", 1.14], ["2021", 1.18], ["2022", 1.05], ["2023", 1.08], ["2024", 1.08]], dec: 2, zoom: true },
+    live: [["FX_IDC:EURUSD", "Euro / dollar"]]
+  },
+  "Euro / livre, euro / franc suisse": {
+    s: [
+      ["L'histoire du plancher suisse", "En 2011, le franc suisse montait tellement que les exportateurs suisses étaient en danger. La Banque nationale suisse a alors fixé un plancher : 1 euro ne pourrait pas valoir moins de 1,20 franc, et elle a imprimé des francs sans limite pour le défendre. En janvier 2015, elle l'a abandonné par surprise : le franc a bondi de près de 20 % dans la journée."],
+      ["Pourquoi le franc est une valeur refuge", "La Suisse a une dette faible, une inflation basse, un excédent commercial et une longue tradition de stabilité politique. Le franc tend donc à monter sur le long terme face à l'euro, et plus vite encore en période de crise."],
+      ["La livre sterling", "Elle dépend surtout de l'écart de taux entre la Banque d'Angleterre et la BCE, de l'inflation britannique (souvent plus haute) et de la politique. Après le vote du Brexit en 2016, elle a perdu plus de 10 % face à l'euro. En septembre 2022, un budget mal reçu a provoqué un plongeon de la livre et une crise des obligations britanniques."],
+      ["Ce que ça signale", "Un franc qui grimpe vite contre l'euro signale souvent une inquiétude sur la zone euro. Une livre qui chute brutalement signale plutôt une perte de confiance dans la politique économique britannique."]
+    ],
+    g: { t: "ligne", titre: "Euro / franc suisse (fin d'année)", unite: "CHF", source: "arrondi. Plancher de 1,20 de 2011 à 2015", series: [{ pts: [[2010, 1.25], [2011, 1.21], [2012, 1.21], [2013, 1.23], [2014, 1.2], [2015, 1.09], [2016, 1.07], [2017, 1.17], [2018, 1.13], [2019, 1.09], [2020, 1.08], [2021, 1.04], [2022, 0.99], [2023, 0.93], [2024, 0.94]] }], xt: [2010, 2012, 2014, 2016, 2018, 2020, 2022, 2024], points: true, dec: 2, zoom: true, sansValeurs: true },
+    live: [["FX_IDC:EURCHF", "Euro / franc suisse"], ["FX_IDC:EURGBP", "Euro / livre"]]
+  },
+  "Dollar / yen": {
+    s: [
+      ["Le « carry trade » en chiffres", "Emprunter en yens à presque 0 % pour placer en dollars à 5 % rapporte environ 5 % par an, tant que le yen ne remonte pas. Mais si le yen gagne 5 % en quelques jours, tout le gain de l'année s'efface. Quand beaucoup d'investisseurs veulent sortir en même temps, le yen bondit et ils doivent vendre d'autres placements dans l'urgence."],
+      ["Le Japon change de cap", "Après des années de taux négatifs et de contrôle des taux longs, la Banque du Japon a relevé son taux en mars 2024, une première depuis 2007, puis à nouveau en juillet 2024 et en 2025. Chaque signe de hausse supplémentaire est scruté, car il réduit l'intérêt du carry trade."],
+      ["Les interventions de Tokyo", "Quand le yen baisse trop vite, le ministère des Finances japonais achète des yens en vendant des dollars de ses réserves. Il l'a fait en 2022 (vers 145-152 yens par dollar) et en 2024 (vers 160). Ces interventions provoquent des mouvements brusques de plusieurs yens en quelques minutes."],
+      ["Pourquoi ça compte pour tout le monde", "Le Japon est l'un des plus grands investisseurs à l'étranger, notamment en obligations américaines et européennes. Si les taux japonais montent, les investisseurs japonais peuvent rapatrier leur argent, ce qui peut faire monter les taux ailleurs dans le monde."]
+    ],
+    g: { t: "barres", titre: "Dollar / yen (fin d'année)", unite: "¥", source: "yens pour 1 dollar, arrondi. Pic vers 162 en juillet 2024", barres: [["2020", 103], ["2021", 115], ["2022", 131], ["2023", 141], ["2024", 157]], dec: 0 },
+    live: [["FX_IDC:USDJPY", "Dollar / yen"]]
+  },
+  "Indice dollar (DXY)": {
+    s: [
+      ["Un panier très européen", "Le DXY a été créé en 1973 et son panier n'a presque pas changé depuis 1999 : l'euro pèse 57,6 %, le yen 13,6 %, la livre 11,9 %, le dollar canadien 9,1 %, la couronne suédoise 4,2 % et le franc suisse 3,6 %. Il ignore donc la Chine et le Mexique, pourtant grands partenaires commerciaux des États-Unis. C'est surtout un « anti-euro »."],
+      ["Ce qui le fait bouger", "Les taux de la Fed comparés aux autres banques centrales, la croissance américaine relative, et le goût du risque : en cas de panique mondiale, les investisseurs achètent des dollars et des obligations américaines. Les déficits américains et les doutes sur l'indépendance de la Fed peuvent au contraire peser sur lui."],
+      ["Le dollar, monnaie du monde", "Environ 60 % des réserves des banques centrales sont en dollars, et la majorité du commerce de matières premières et de la dette des pays émergents est libellée en dollars. Un dollar fort rend donc la vie plus difficile à beaucoup de pays : leur dette et leurs importations coûtent plus cher."],
+      ["Effets en chaîne", "Un dollar fort tend à peser sur le prix en dollars des matières premières, sur l'or, sur les cryptomonnaies et sur les bénéfices des multinationales américaines (qui gagnent beaucoup à l'étranger). Un dollar faible a les effets inverses."]
+    ],
+    g: { t: "barres", titre: "Composition du DXY", unite: "%", source: "poids de chaque monnaie", barres: [["Euro", 57.6], ["Yen", 13.6], ["Livre", 11.9], ["Dollar canadien", 9.1], ["Couronne suédoise", 4.2], ["Franc suisse", 3.6]], dec: 1 },
+    live: [["TVC:DXY", "Indice dollar (DXY)"]]
+  },
+  "Volatilité (VIX)": {
+    s: [
+      ["Traduire le VIX en mouvement attendu", "Le VIX est une volatilité annuelle. Pour avoir l'ordre de grandeur du mouvement attendu sur un mois, on le divise par environ 3,5 (racine de 12). Un VIX à 20 correspond donc à des variations de l'ordre de ±6 % sur un mois, dans environ deux cas sur trois. Un VIX à 40, à ±12 %."],
+      ["Volatilité attendue ou constatée", "Le VIX mesure la volatilité attendue (tirée du prix des options). On peut la comparer à la volatilité réellement constatée ces dernières semaines. En temps normal, le VIX est un peu plus haut : les investisseurs paient une sorte de prime d'assurance."],
+      ["La structure par échéances", "Il existe des contrats sur le VIX à 1, 2, 3 mois et plus. En temps calme, les échéances lointaines sont plus chères que la proche. En crise, c'est l'inverse : la peur immédiate dépasse la peur à long terme. Ce basculement est un signal de stress aigu."],
+      ["Les pièges", "On ne peut pas acheter le VIX directement : les produits qui le suivent utilisent des contrats à terme, et perdent souvent de la valeur avec le temps en période calme. Le VIX concerne la Bourse américaine ; pour l'Europe, l'équivalent est le VSTOXX."]
+    ],
+    g: { t: "barres", titre: "Plus haut de clôture du VIX lors des grandes crises", unite: "", source: "Cboe", barres: [["2008", 80.9], ["2011", 48.0], ["2015", 40.7], ["2018", 37.3], ["2020", 82.7], ["2022", 36.5], ["2024", 38.6]], dec: 1, ligne: [30, "seuil de forte inquiétude (30)"] },
+    live: [["TVC:VIX", "Volatilité (VIX)"]]
+  },
+  "cycle": {
+    s: [
+      ["Les quatre phases", "<b>Reprise</b> : taux bas, l'activité repart. <b>Expansion</b> : croissance solide, chômage en baisse, l'inflation commence à monter. <b>Surchauffe</b> : la banque centrale monte ses taux, la croissance ralentit. <b>Ralentissement ou récession</b> : l'inflation retombe, la banque centrale baisse ses taux, et le cycle recommence. Chaque phase dure de quelques mois à plusieurs années."],
+      ["Atterrissage brutal ou en douceur", "Le but d'une banque centrale qui monte ses taux est de ralentir l'inflation sans provoquer de récession : c'est l'« atterrissage en douceur ». Il est rare historiquement. En 2023-2024, les États-Unis ont réussi à faire baisser l'inflation sans récession, ce que beaucoup d'économistes jugeaient peu probable."],
+      ["Les marchés vont plus vite que l'économie", "Les actions baissent souvent avant le début d'une récession, et remontent généralement avant qu'elle soit finie, quand les investisseurs commencent à voir la sortie. Les taux à 2 ans anticipent les décisions de la banque centrale de plusieurs mois. C'est pourquoi les « bonnes nouvelles » sont parfois mal accueillies : elles peuvent repousser les baisses de taux."],
+      ["Les chocs qui cassent le cycle", "Une pandémie, une guerre, une crise de l'énergie ou financière peuvent bouleverser ce schéma. 2020 en est l'exemple : une récession brutale et très courte, suivie d'une reprise rapide alimentée par des aides publiques massives, puis d'une inflation que personne n'avait vu venir avec cette ampleur."]
+    ],
+    g: { t: "ligne", titre: "Zone euro : inflation et taux de la BCE", unite: "%", source: "Eurostat (inflation moyenne), BCE (taux de dépôt en fin d'année)", series: [{ nom: "inflation", pts: ANS(2019, 2024, [1.2, 0.3, 2.6, 8.4, 5.4, 2.4]) }, { nom: "taux BCE", pts: ANS(2019, 2024, [-0.5, -0.5, -0.5, 2.0, 4.0, 3.0]) }], xt: [2019, 2020, 2021, 2022, 2023, 2024], points: true, dec: 1 },
+    live: [["ECONOMICS:USINTR", "Taux directeur de la Fed"]]
+  }
+};
+
+// ---------- Petit graphique SVG ----------
+function graphe(g) {
+  const W = innerWidth < 700 ? 400 : 640, H = innerWidth < 700 ? 250 : 230, L = 46, R = 14, T = 16, B = 40, cw = W - L - R, ch = H - T - B;
+  const vals = g.t === "barres" ? g.barres.map(b => b[1]) : g.series.flatMap(s => s.pts.map(p => p[1]));
+  if (g.ligne) vals.push(g.ligne[0]);
+  let lo = Math.min(...vals), hi = Math.max(...vals);
+  if (!g.zoom) { lo = Math.min(lo, 0); hi = Math.max(hi, 0); }
+  const pad = (hi - lo) * 0.12 || 1; if (lo < 0 || g.zoom) lo -= pad; hi += pad;
+  const pas = (() => { const r = (hi - lo) / 4, m = Math.pow(10, Math.floor(Math.log10(r))); return [1, 2, 2.5, 5, 10].map(k => k * m).find(k => k >= r); })();
+  lo = Math.floor(lo / pas) * pas; hi = Math.ceil(hi / pas) * pas;
+  const y = v => T + ch - (v - lo) / (hi - lo) * ch;
+  const fmt = (v, d) => v.toLocaleString("fr-FR", { minimumFractionDigits: d, maximumFractionDigits: d });
+  const dec = g.dec ?? 1, dAx = pas < 1 ? (pas < 0.1 ? 2 : 1) : 0;
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${g.titre}">`;
+  for (let v = lo; v <= hi + 1e-9; v += pas) s += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" class="gl${Math.abs(v) < 1e-9 ? " zero" : ""}"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end" class="ax">${fmt(v, dAx)}</text>`;
+  if (g.ligne) s += `<line x1="${L}" x2="${W - R}" y1="${y(g.ligne[0])}" y2="${y(g.ligne[0])}" class="cible"/>`;
+  if (g.t === "barres") {
+    const n = g.barres.length, bw = cw / n, w = Math.min(bw * 0.62, 70);
+    g.barres.forEach(([lab, v], i) => {
+      const cx = L + bw * (i + 0.5), y0 = y(g.zoom ? lo : 0), yv = y(v);
+      s += `<rect x="${cx - w / 2}" y="${Math.min(y0, yv)}" width="${w}" height="${Math.max(1, Math.abs(y0 - yv))}" rx="2" class="${v < 0 ? "bn" : "bp"}"/>`;
+      s += `<text x="${cx}" y="${v < 0 ? yv + 14 : yv - 5}" text-anchor="middle" class="val">${fmt(v, dec)}</text>`;
+      const i1 = lab.indexOf(" "); s += i1 > 0 && lab.length * 6.6 > bw ? `<text x="${cx}" y="${H - B + 15}" text-anchor="middle" class="ax">${lab.slice(0, i1)}<tspan x="${cx}" dy="13">${lab.slice(i1 + 1)}</tspan></text>` : `<text x="${cx}" y="${H - B + 16}" text-anchor="middle" class="ax">${lab}</text>`;
+    });
+  } else {
+    const xs = g.series.flatMap(se => se.pts.map(p => p[0])), x0 = Math.min(...xs), x1 = Math.max(...xs);
+    const x = v => L + 10 + (v - x0) / (x1 - x0) * (cw - 20);
+    (g.xt || []).forEach(t => { const [v, lab] = Array.isArray(t) ? t : [t, t]; s += `<text x="${x(v)}" y="${H - B + 16}" text-anchor="middle" class="ax">${lab}</text>`; });
+    g.series.forEach((se, k) => {
+      s += `<polyline fill="none" class="ln ln${k}" points="${se.pts.map(p => x(p[0]) + "," + y(p[1])).join(" ")}"/>`;
+      if (g.points) se.pts.forEach(p => { s += `<circle cx="${x(p[0])}" cy="${y(p[1])}" r="3.2" class="pt${k}"/>`; if (!g.sansValeurs) s += `<text x="${x(p[0])}" y="${y(p[1]) - 8}" text-anchor="middle" class="val">${fmt(p[1], dec)}</text>`; });
+    });
+    if (g.series.length > 1) g.series.forEach((se, k) => { s += `<line x1="${L + 12 + k * 130}" x2="${L + 32 + k * 130}" y1="${H - 8}" y2="${H - 8}" class="ln ln${k}"/><text x="${L + 38 + k * 130}" y="${H - 4}" class="ax">${se.nom}</text>`; });
+  }
+  s += `</svg>`;
+  return `<figure class="gfig"><figcaption>${g.titre}${g.unite ? ` <small>(${g.unite})</small>` : ""}</figcaption>${s}${g.ligne ? `<div class="gsrc">- - - pointillés : ${g.ligne[1]}</div>` : ""}<div class="gsrc">Source : ${g.source}</div></figure>`;
+}
+
+// ---------- Micro-cours (guide « Comprendre la macro ») ----------
+// Chaque cours : m = comment ça marche, ex = exemple concret, vous = pourquoi ça compte pour vous, ret = à retenir
+const COURS = {
+  "Taux directeur": {
+    m: "La banque centrale ne prête pas aux particuliers : elle prête aux banques et rémunère l'argent qu'elles laissent chez elle. Le taux qu'elle fixe sert de point de départ à tous les autres taux du pays. Pour la zone euro, c'est la BCE (on suit son « taux de dépôt ») ; aux États-Unis, c'est la Fed. Chacune se réunit environ toutes les six semaines.",
+    ex: "En 2022, les prix grimpaient de près de 10 % par an dans la zone euro. Pour freiner cette hausse, la BCE a fait passer son taux d'un peu moins de 0 % à 4 % en un peu plus d'un an. Résultat : le taux des crédits immobiliers en France a plus que triplé, et les ventes de logements ont nettement ralenti.",
+    vous: "Il fait varier ce que rapporte votre épargne (livrets, fonds euros), ce que coûtent vos crédits, et aussi la Bourse : quand les taux montent, l'épargne sans risque rapporte davantage, donc les actions attirent moins.",
+    ret: ["C'est l'arme principale contre l'inflation.", "Taux en hausse = argent plus cher = économie freinée.", "Les marchés écoutent autant ce que la banque centrale annonce pour la suite que la décision du jour."]
+  },
+  "Inflation": {
+    m: "Chaque mois, on relève les prix d'un grand panier de produits et services : courses, énergie, loyers, transports… L'inflation, c'est la hausse de ce panier en un an. On regarde aussi l'inflation « de fond », sans l'énergie ni l'alimentation, dont les prix font souvent le yo-yo.",
+    ex: "Avec 3 % d'inflation, ce qui coûtait 100 € il y a un an en coûte 103. Si votre livret rapporte 2 %, vous perdez donc environ 1 % de pouvoir d'achat par an.",
+    vous: "Elle fait fondre la valeur de l'argent qui dort. C'est aussi le chiffre que les banques centrales regardent en premier : une inflation trop forte annonce souvent des hausses de taux.",
+    ret: ["Les banques centrales visent 2 % par an.", "Les marchés réagissent surtout à l'écart entre le chiffre publié et ce qui était prévu.", "Des prix qui baissent (déflation), ce n'est pas bon non plus : les gens repoussent leurs achats."]
+  },
+  "Croissance (PIB)": {
+    m: "Le PIB, c'est la valeur de tout ce que le pays produit : ce que les ménages achètent, ce que les entreprises investissent, ce que l'État dépense, plus ce qu'on vend à l'étranger moins ce qu'on y achète. La croissance compare un trimestre au même trimestre de l'année d'avant. En France, l'Insee publie un premier chiffre environ un mois après la fin de chaque trimestre.",
+    ex: "En 2020, avec les confinements, le PIB français a reculé d'environ 7,5 % sur l'année, avant de rebondir nettement en 2021.",
+    vous: "Quand l'économie grandit, les entreprises vendent plus et gagnent plus, ce qui soutient les actions. Quand elle ralentit, la peur d'une récession s'installe et les taux ont plutôt tendance à baisser.",
+    ret: ["Récession = deux trimestres de baisse d'affilée.", "Les pays riches progressent souvent de 1 à 2 % par an.", "C'est une photo du passé : les marchés suivent aussi des enquêtes plus rapides auprès des entreprises (les indices PMI)."]
+  },
+  "Chômage": {
+    m: "Est compté comme chômeur quelqu'un qui n'a pas d'emploi, peut travailler tout de suite et cherche activement. Le taux de chômage, c'est leur part parmi toutes les personnes qui travaillent ou cherchent. Les États-Unis le publient chaque mois avec le nombre d'emplois créés ; la France chaque trimestre (Insee).",
+    ex: "Quand le chômage américain est très bas, les entreprises doivent augmenter les salaires pour recruter. Bon pour la consommation… mais cela peut aussi entretenir l'inflation, et pousser la Fed à attendre avant de baisser ses taux.",
+    vous: "Un emploi solide soutient la consommation et les bénéfices des entreprises. En revanche, un chômage qui remonte vite est l'un des signaux les plus sûrs qu'une récession approche.",
+    ret: ["Chômage bas = économie solide, mais salaires et prix peuvent s'emballer.", "Ce qui doit alerter, c'est une hausse rapide, plus que le niveau.", "Chiffres américains : en général le 1er vendredi du mois, à 14 h 30 (heure de Paris)."]
+  },
+  "Dette / PIB": {
+    m: "Chaque année où l'État dépense plus qu'il ne gagne (c'est le déficit), il emprunte la différence, et sa dette grossit. On la compare à ce que le pays produit en un an pour juger si elle reste supportable. Le vrai sujet, ce sont les intérêts à payer : avec des taux bas, une grosse dette coûte peu ; quand les taux montent, la facture s'alourdit.",
+    ex: "Les règles européennes fixent en principe deux limites : 60 % de dette et 3 % de déficit. La France dépasse nettement les deux. Le Japon a plus de 200 % de dette, mais elle est surtout prêtée par les Japonais eux-mêmes, ce qui la rend plus stable.",
+    vous: "Si les marchés jugent la dette trop lourde, la note du pays peut être abaissée par les agences de notation (S&P, Moody's, Fitch), ses taux d'emprunt montent, et ses banques peuvent en souffrir en Bourse.",
+    ret: ["La dette, c'est l'addition des déficits passés.", "Le danger : des taux qui montent sur une dette déjà élevée.", "Les agences de notation la surveillent de près."]
+  },
+  "Obligation d'État": {
+    m: "Une obligation, c'est un prêt. Vous prêtez par exemple 100 € à l'État ; en échange, il vous verse chaque année un intérêt fixé dès le départ (le « coupon »), puis vous rend vos 100 € à la date prévue. En France, ces obligations s'appellent des OAT. Une fois émises, elles s'achètent et se revendent tous les jours entre investisseurs, à un prix qui varie.",
+    ex: "Une OAT à 10 ans avec un coupon de 3 % rapporte 3 € par an pour 100 € prêtés, pendant 10 ans, puis rembourse les 100 €.",
+    vous: "Vous en détenez sans doute sans le savoir, à travers le fonds euros de l'assurance vie ou certains ETF. Et leur taux sert de repère aux banques pour fixer celui des crédits immobiliers.",
+    ret: ["Obligation = prêt à un État (ou à une entreprise).", "Coupon = intérêt versé chaque année, fixé au départ.", "Elles s'échangent ensuite tous les jours sur les marchés."]
+  },
+  "Rendement (le taux)": {
+    m: "Le rendement, c'est ce que rapporte vraiment une obligation par an si on l'achète au prix du jour et qu'on la garde jusqu'au bout. C'est le chiffre affiché dans le tableau. Il dépend de trois choses : les taux de la banque centrale, l'inflation attendue, et la confiance dans l'État qui emprunte.",
+    ex: "Si le taux à 10 ans de la France passe de 3 % à 3,5 %, chaque nouvel emprunt de l'État sur 10 ans lui coûte 0,5 point de plus par an. Sur les centaines de milliards qu'il emprunte, la facture grimpe vite.",
+    vous: "Quand il monte, les crédits immobiliers suivent, les obligations que vous détenez déjà perdent de la valeur, et les actions deviennent moins attirantes en comparaison.",
+    ret: ["Rendement en hausse = emprunter coûte plus cher.", "Il reflète l'inflation attendue et la confiance.", "Le 10 ans est le taux de référence le plus suivi."]
+  },
+  "Prix et taux vont en sens inverse": {
+    m: "Une obligation déjà émise verse un intérêt fixe. Si les nouvelles obligations rapportent plus, personne ne veut payer l'ancienne au même prix : son prix baisse jusqu'à ce qu'elle redevienne aussi intéressante que les nouvelles. Plus il lui reste d'années à courir, plus son prix bouge.",
+    ex: "Une obligation à 10 ans qui rapporte 3 % vaut 100 €. Les nouvelles rapportent maintenant 4 % : pour trouver preneur, l'ancienne doit se vendre autour de 92 €. En 2022, la forte hausse des taux a fait perdre plus de 15 % à de nombreux fonds d'obligations longues.",
+    vous: "C'est pour ça qu'une hausse des taux fait baisser les obligations, et souvent aussi les actions. À l'inverse, quand les taux baissent, les obligations déjà détenues prennent de la valeur.",
+    ret: ["Taux qui montent = prix des obligations qui baissent.", "Plus l'obligation est longue, plus elle réagit.", "Si on la garde jusqu'au bout, on récupère la somme prévue (sauf faillite de l'État, très rare pour les grands pays)."]
+  },
+  "2 ans, 10 ans, 30 ans": {
+    m: "Un État emprunte sur différentes durées. Le taux à 2 ans colle de près à ce que les marchés attendent de la banque centrale dans les prochains mois. Le 10 ans et le 30 ans dépendent en plus de l'inflation et de la croissance attendues sur longtemps, et d'un « bonus » demandé pour prêter si longtemps.",
+    ex: "Si les marchés pensent que la BCE va bientôt baisser ses taux, le 2 ans baisse vite. Le 10 ans, lui, peut rester stable si l'on craint que l'inflation dure.",
+    vous: "Le 10 ans sert de repère pour les crédits immobiliers à taux fixe. Le 2 ans, lui, montre ce que les marchés attendent des prochaines décisions de la banque centrale.",
+    ret: ["2 ans = ce qu'on attend de la banque centrale.", "10 ans = confiance et inflation sur le long terme.", "Comparer les deux donne la « courbe des taux »."]
+  },
+  "Point de base (pb)": {
+    m: "Les taux bougent souvent de quelques centièmes. Et dire « le taux monte de 1 % » prête à confusion : est-ce de 3 % à 4 %, ou de 3 % à 3,03 % ? Pour être clair, on compte en points de base : 1 pb = 0,01 point, et 100 pb = 1 point.",
+    ex: "Un taux qui passe de 3,20 % à 3,35 % a monté de 15 pb. Quand la BCE monte son taux de 2,00 % à 2,25 %, c'est une hausse de 25 pb.",
+    vous: "Dans le tableau des taux, la colonne « Jour » est en points de base : +5 pb dans la journée, c'est déjà un mouvement visible pour un taux d'État.",
+    ret: ["1 pb = 0,01 point.", "25 pb = la taille habituelle d'une décision de banque centrale.", "+10 pb en une journée sur un 10 ans = journée agitée."]
+  },
+  "Écart avec l'Allemagne": {
+    m: "Tous les pays de la zone euro empruntent en euros, mais pas au même taux. L'Allemagne, jugée la plus sûre, sert de repère. L'écart entre le taux d'un pays et celui de l'Allemagne (le « spread ») mesure le supplément que les investisseurs demandent pour lui prêter : plus le pays leur paraît risqué, plus l'écart est grand.",
+    ex: "Pendant la crise de la dette de 2011, l'écart Italie − Allemagne a dépassé 5 points. Plus récemment, les doutes sur le budget et la situation politique en France ont fait monter l'écart France − Allemagne.",
+    vous: "Un écart qui s'envole fait souffrir les banques du pays (qui détiennent beaucoup de sa dette) et sa Bourse, puis finit par rendre les crédits plus chers.",
+    ret: ["Écart = supplément payé pour le risque.", "Un bond soudain = inquiétude politique ou budgétaire.", "La BCE peut intervenir si l'écart s'emballe sans raison."]
+  },
+  "Courbe des taux": {
+    m: "On aligne les taux d'un pays, du plus court au plus long. Normalement, la courbe monte : prêter longtemps est plus risqué, donc mieux payé. Quand le 2 ans dépasse le 10 ans, on dit que la courbe est « inversée » : les marchés pensent que la banque centrale devra bientôt baisser ses taux, souvent parce qu'un ralentissement arrive.",
+    ex: "Aux États-Unis, la courbe s'est inversée mi-2022 et l'est restée environ deux ans. Par le passé, ce signal a précédé la plupart des récessions américaines, avec 6 à 24 mois d'avance, mais il s'est déjà trompé.",
+    vous: "C'est un signal d'alerte suivi par tous les économistes. Le moment où la courbe redevient normale après une inversion est lui aussi surveillé.",
+    ret: ["Courbe normale = 10 ans au-dessus du 2 ans.", "Courbe inversée = signal d'alerte de récession.", "Utile, mais le délai est long et variable."]
+  },
+  "Brent et WTI": {
+    m: "Le pétrole s'achète et se vend sur de grands marchés mondiaux. Le Brent (mer du Nord) sert de prix de référence pour la plupart des pétroles du monde, dont ceux de l'Europe ; le WTI est la référence américaine. Le prix dépend de la production (OPEP+, États-Unis, conflits) et de la demande (croissance mondiale, Chine). Il est en dollars par baril de 159 litres.",
+    ex: "Quand l'OPEP+ (Arabie saoudite, Russie et leurs alliés) annonce qu'elle va produire moins, le Brent peut gagner plusieurs dollars dans la journée.",
+    vous: "Il se retrouve dans le prix des carburants, du chauffage et des transports, donc dans l'inflation. En Bourse, les groupes pétroliers montent souvent avec lui, les compagnies aériennes ont plutôt tendance à baisser.",
+    ret: ["Brent = référence pour l'Europe.", "Prix en dollars : si l'euro baisse, le pétrole nous coûte plus cher.", "Le pétrole pèse lourd dans l'inflation."]
+  },
+  "Gazole de gros (Londres)": {
+    m: "Entre le pétrole brut et la pompe, il y a la raffinerie. Le gazole qui en sort s'échange entre professionnels sur un marché à Londres, en dollars par tonne (environ 1 180 litres). Son prix suit le pétrole, mais dépend aussi des raffineries et de la demande des transporteurs et du chauffage.",
+    ex: "Une grève dans les raffineries ou un hiver très froid peut faire monter le gazole de gros plus vite que le pétrole brut.",
+    vous: "C'est le meilleur indice de ce qui va se passer à la pompe : une hausse se retrouve en station avec quelques jours à quelques semaines de retard.",
+    ret: ["Gazole de gros ≠ prix à la pompe.", "Il annonce la tendance à la pompe.", "Prix en dollars par tonne."]
+  },
+  "Prix à la pompe": {
+    m: "Le prix en station additionne le carburant lui-même, les frais de transport et la marge des distributeurs, et surtout les taxes : la taxe sur l'énergie et la TVA font environ la moitié du prix, souvent un peu plus. Les stations françaises doivent déclarer leurs prix à l'État, ce qui permet d'afficher une moyenne en direct.",
+    ex: "Si le pétrole baisse de 10 %, le prix à la pompe baisse beaucoup moins, car la taxe sur l'énergie est un montant fixe par litre.",
+    vous: "C'est la partie de la macro qui touche le plus directement votre budget, et un bon thermomètre de l'inflation liée à l'énergie.",
+    ret: ["Environ la moitié du prix = taxes.", "Il bouge moins et plus lentement que le pétrole.", "Gazole et essence ne suivent pas toujours la même route."]
+  },
+  "Gaz TTF et gaz américain": {
+    m: "Le gaz européen s'échange surtout aux Pays-Bas, sur le marché TTF, en euros par mégawattheure (MWh). Depuis que le gaz russe arrive très peu par gazoduc, l'Europe achète davantage de gaz liquéfié livré par bateau, notamment des États-Unis. Ses prix réagissent donc plus aux événements dans le monde.",
+    ex: "À l'été 2022, le TTF a dépassé 300 € par MWh, plus de dix fois son niveau habituel. Les factures d'électricité ont flambé et une partie de l'industrie européenne a dû ralentir.",
+    vous: "Il pèse sur les factures d'énergie, sur les industriels (chimie, acier…) et sur l'inflation en Europe. Le gaz américain coûte bien moins cher, ce qui avantage les usines américaines.",
+    ret: ["TTF = référence du gaz en Europe.", "Très sensible à la météo et aux conflits.", "Il influence aussi le prix de l'électricité."]
+  },
+  "Or": {
+    m: "L'or ne verse ni intérêt ni dividende. On en garde pour se protéger : des crises, de l'inflation, ou d'une baisse des monnaies. Son prix est en dollars par once (31,1 g). Les banques centrales en achètent beaucoup ces dernières années pour moins dépendre du dollar.",
+    ex: "Quand les taux baissent, garder de l'or plutôt qu'un placement qui rapporte des intérêts « coûte » moins : il a tendance à monter. Les tensions dans le monde le font aussi grimper.",
+    vous: "Il joue souvent le rôle d'amortisseur : il monte fréquemment quand les actions souffrent, même si ce n'est pas automatique.",
+    ret: ["La valeur refuge par excellence.", "Il aime les taux bas et un dollar faible.", "Il ne rapporte rien : on gagne seulement si son prix monte."]
+  },
+  "Cuivre": {
+    m: "Le cuivre est partout : câbles électriques, bâtiments, voitures (surtout électriques), éoliennes. Comme on en a besoin dès que l'industrie tourne, son prix réagit vite aux nouvelles sur l'économie. La Chine utilise à elle seule environ la moitié du cuivre mondial.",
+    ex: "Quand la Chine relance ses chantiers, le cuivre monte souvent ; quand son économie ralentit, il baisse.",
+    vous: "C'est un thermomètre de l'économie mondiale, d'où son surnom de « docteur cuivre ». Il fait aussi bouger les entreprises minières.",
+    ret: ["Cuivre en hausse = optimisme sur l'industrie mondiale.", "Très lié à la Chine.", "L'électrification (voitures, réseaux) en demande de plus en plus."]
+  },
+  "Blé, maïs, café": {
+    m: "Les produits agricoles s'échangent sur des marchés spécialisés : le blé européen à Paris, le maïs à Chicago, le café à New York. Leurs prix dépendent des récoltes, de la météo, des stocks et de ce qui se passe chez les grands pays producteurs.",
+    ex: "La guerre en Ukraine, grand exportateur de blé, a fait flamber son prix en 2022. Des sécheresses au Brésil ont plusieurs fois fait bondir celui du café.",
+    vous: "Ces prix finissent dans votre caddie avec quelques mois de retard, et pèsent sur l'inflation alimentaire.",
+    ret: ["Très sensibles à la météo et aux conflits.", "Ils font monter ou baisser le prix des courses.", "Le blé de Paris est la référence européenne."]
+  },
+  "Euro / dollar": {
+    m: "Le taux de change dit combien de dollars vaut un euro. Il bouge surtout selon l'écart entre les taux de la BCE et ceux de la Fed : l'argent va là où il rapporte le plus. La santé des deux économies et le climat sur les marchés comptent aussi.",
+    ex: "Si la Fed garde des taux plus élevés que la BCE, placer en dollars rapporte plus : le dollar a tendance à monter, et l'euro à baisser.",
+    vous: "Si vous avez des actions américaines, leur valeur en euros dépend du dollar : une action qui gagne 5 % ne vous rapporte presque rien si le dollar perd 5 % dans le même temps. Un euro fort rend aussi les voyages aux États-Unis moins chers.",
+    ret: ["Écart de taux BCE / Fed = moteur principal.", "Il change la valeur en euros de ce que vous détenez en dollars.", "Euro fort = plus dur pour les entreprises européennes qui exportent."]
+  },
+  "Euro / livre, euro / franc suisse": {
+    m: "Quand les marchés ont peur, les investisseurs se réfugient dans quelques monnaies jugées très sûres, dont le franc suisse et le yen. La livre sterling, elle, dépend surtout de l'économie et de la politique britanniques.",
+    ex: "Pendant les crises (2008, 2011, 2020), le franc suisse a fortement monté, au point que la banque centrale suisse est intervenue pour le freiner.",
+    vous: "Un franc suisse qui grimpe vite face à l'euro est souvent le signe d'une inquiétude en Europe.",
+    ret: ["Franc suisse = valeur refuge.", "Livre = dépend surtout du Royaume-Uni.", "Un mouvement brutal signale souvent un stress."]
+  },
+  "Dollar / yen": {
+    m: "Le Japon a gardé des taux proches de zéro pendant des décennies. Beaucoup d'investisseurs en ont profité pour emprunter en yens, presque gratuitement, et placer cet argent ailleurs. Quand la Banque du Japon remonte ses taux, ou que la peur monte, ils remboursent en catastrophe : le yen remonte d'un coup.",
+    ex: "Début août 2024, juste après une hausse de taux au Japon, le yen a bondi et les Bourses mondiales ont fortement chuté en quelques jours, avant de se reprendre.",
+    vous: "Un yen qui monte très vite est souvent le signe d'une nervosité sur les marchés mondiaux.",
+    ret: ["Yen faible = taux japonais très bas.", "Yen qui bondit = stress ou changement de cap au Japon.", "Valeur refuge, comme le franc suisse."]
+  },
+  "Indice dollar (DXY)": {
+    m: "Le DXY mesure la force du dollar face à six grandes monnaies, dont l'euro qui compte pour plus de la moitié. Comme le dollar sert à payer la plupart des échanges et des matières premières, sa force se fait sentir dans le monde entier.",
+    ex: "Quand le dollar se renforce, le pétrole et l'or coûtent plus cher pour le reste du monde, et les pays qui ont emprunté en dollars ont plus de mal à rembourser.",
+    vous: "Un dollar fort pèse souvent sur l'or, les cryptomonnaies et les pays émergents ; un dollar faible les aide plutôt.",
+    ret: ["DXY en hausse = dollar fort.", "Très lié aux taux de la Fed.", "Dollar fort = vent contraire pour l'or et les cryptos."]
+  },
+  "Volatilité (VIX)": {
+    m: "Le VIX est calculé à partir des « assurances » que les investisseurs achètent contre les mouvements de la Bourse américaine (le S&P 500). Il mesure l'ampleur des variations qu'ils attendent dans les 30 prochains jours. Plus ils ont peur, plus ils se protègent, et plus le VIX monte.",
+    ex: "En période calme, il tourne autour de 12 à 20. Il a dépassé 80 au pire de la crise de 2008 et en mars 2020.",
+    vous: "Un VIX élevé veut dire des marchés nerveux, avec de fortes variations dans les deux sens. Ses pics ont souvent coïncidé avec les moments les plus bas des marchés, mais c'est impossible à savoir sur le moment.",
+    ret: ["Sous 15 = calme ; au-dessus de 30 = forte inquiétude.", "Il monte quand les actions chutent.", "Il mesure l'agitation attendue, pas la direction."]
+  }
+};
+COURS["cycle"] = {
+  titre: "Le cycle des taux, pas à pas",
+  m: "L'économie alterne les périodes où elle accélère et celles où elle ralentit. Les banques centrales essaient d'adoucir ces mouvements : elles freinent (taux en hausse) quand l'économie s'emballe et que les prix montent trop, et elles relancent (taux en baisse) quand elle ralentit trop. Les marchés, eux, essaient toujours de deviner le prochain virage.",
+  ex: "2020 : crise sanitaire, taux au plus bas et aides massives, les Bourses rebondissent vite. 2021-2022 : les prix s'envolent, les banques centrales montent leurs taux à toute vitesse, et en 2022 les actions comme les obligations baissent. 2023-2024 : l'inflation retombe, les marchés parient sur des baisses de taux, qui arrivent à partir de mi-2024.",
+  vous: "Savoir où on en est dans le cycle aide à comprendre pourquoi certains placements montent ou baissent. Par exemple, les entreprises technologiques profitent en général des baisses de taux, les banques plutôt de taux élevés, et les obligations de la fin d'une période de hausse.",
+  ret: ["Prix qui montent → taux en hausse → économie freinée.", "Prix calmés → taux en baisse → économie relancée.", "Les marchés anticipent : ils bougent souvent avant les décisions."]
+};
+const cfen = document.getElementById("cours");
+function ouvrirCours(cle, couleur, niveau) {
+  const c = COURS[cle]; if (!c) return;
+  const a = AVANCE[cle];
+  cfen.style.setProperty("--c", couleur || "var(--accent)");
+  document.getElementById("cours-titre").textContent = c.titre || cle;
+  const essentiel = `<h4>Comment ça marche</h4><p>${c.m}</p><h4>Un exemple concret</h4><p>${c.ex}</p><h4>Ce que ça change pour vous</h4><p>${c.vous}</p>` +
+    `<div class="retenir"><h4>À retenir</h4><ul>${c.ret.map(r => `<li>${r}</li>`).join("")}</ul></div>` +
+    (a ? `<button type="button" class="vers-avance" data-niv="a">Aller plus loin : niveau avancé →</button>` : "");
+  const avance = !a ? "" : a.s.map(([t, x]) => `<h4>${t}</h4><p>${x}</p>`).join("") +
+    (a.g ? graphe(a.g) : "") +
+    (a.live && a.live.length ? `<div class="live"><span>Voir la courbe en direct :</span>${a.live.map(([sym, nom]) => `<button type="button" data-s="${sym}" data-n="${nom}">${nom} ${seulementTV(sym) ? "↗" : "📈"}</button>`).join("")}</div>` : "");
+  document.getElementById("cours-corps").innerHTML =
+    (a ? `<div class="niv" role="tablist"><button type="button" data-niv="e" role="tab">Essentiel</button><button type="button" data-niv="a" role="tab">Avancé</button></div>` : "") +
+    `<div class="niv-e">${essentiel}</div>` + (a ? `<div class="niv-a">${avance}</div>` : "") +
+    `<p class="avert">Information générale et pédagogique, pas un conseil d'investissement. Chiffres arrondis.</p>`;
+  niveauCours(niveau || "e");
+  cfen.classList.add("ouverte"); document.body.style.overflow = "hidden";
+}
+function niveauCours(n) {
+  const corps = document.getElementById("cours-corps");
+  corps.querySelectorAll(".niv button").forEach(b => { const on = b.dataset.niv === n; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); });
+  const e = corps.querySelector(".niv-e"), a = corps.querySelector(".niv-a");
+  e.hidden = n === "a" && !!a; if (a) a.hidden = n !== "a";
+  corps.scrollTop = 0;
+}
+document.getElementById("cours-corps").addEventListener("click", e => { const b = e.target.closest("[data-niv]"); if (b) niveauCours(b.dataset.niv); });
+function fermerCours() { cfen.classList.remove("ouverte"); document.body.style.overflow = ""; }
+document.querySelectorAll("#s-guide .def").forEach(d => {
+  const cle = d.querySelector("dt").textContent.trim();
+  if (!COURS[cle]) return;
+  d.classList.add("cliquable"); d.tabIndex = 0; d.setAttribute("role", "button");
+  d.querySelector("dt").insertAdjacentHTML("beforeend", ' <span class="mc">Micro-cours →</span>');
+  const coul = getComputedStyle(d.closest(".chap")).getPropertyValue("--c");
+  d.onclick = () => ouvrirCours(cle, coul);
+  d.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); ouvrirCours(cle, coul); } };
+});
+const chaine = document.querySelector("#g-c5 dl");
+if (chaine) { chaine.insertAdjacentHTML("beforeend", '<button type="button" class="btn-cours" id="btn-cycle">Micro-cours : le cycle des taux, avec des exemples réels →</button>');
+  document.getElementById("btn-cycle").onclick = () => ouvrirCours("cycle", "#f472b6"); }
+cfen.addEventListener("click", e => { if (e.target === cfen || e.target.id === "cours-fermer") fermerCours(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && cfen.classList.contains("ouverte")) fermerCours(); });
+
 </script>
 <script src="theme.js"></script>
 </body>
