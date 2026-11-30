@@ -3,8 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ma bourse</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<title>Bourse en direct : actions, indices et sentiment du marché · Ma bourse</title>
+<!-- seo -->
+<meta name="description" content="Suivez vos actions et les grands indices en direct, l'indice Fear &amp; Greed, les signaux techniques et le calendrier des résultats, gratuitement et en français.">
+<link rel="canonical" href="https://ma-bourse-one.vercel.app/bourse.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Ma bourse"><meta property="og:title" content="Bourse en direct : actions, indices et sentiment du marché · Ma bourse"><meta property="og:description" content="Suivez vos actions et les grands indices en direct, l'indice Fear &amp; Greed, les signaux techniques et le calendrier des résultats, gratuitement et en français."><meta property="og:url" content="https://ma-bourse-one.vercel.app/bourse.html"><meta property="og:image" content="https://ma-bourse-one.vercel.app/apercu-partage.png"><meta property="og:locale" content="fr_FR"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="any"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#0a0a0b">
+<!-- /seo -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -187,6 +193,7 @@
 <link rel="stylesheet" href="theme.css">
 </head>
 <body>
+<h1 class="sr">Bourse en direct : mes actions, les indices et le sentiment du marché</h1>
 <div class="topbar"><div class="in">
   <a class="logo" href="index.html" title="Retour à l'accueil"><i>◆</i>Ma bourse</a>
   <nav>
@@ -260,6 +267,7 @@
 <footer>Données TradingView et CNN · Page personnelle, à titre d'information uniquement, ne constitue pas un conseil d'investissement.</footer>
 
 <script>
+const esc = t => String(t ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 // Date et heure
 function majDate(){ const n=new Date(); document.getElementById("date").innerHTML =
   n.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"}).replace(/^./, c => c.toUpperCase()) + " · <b>" + n.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}) + "</b>"; }
@@ -318,7 +326,7 @@ function demarrer(d, x, y){
   const r = d.c.getBoundingClientRect();
   d.dx = x - r.left; d.dy = y - r.top;
   d.clone = document.createElement("div"); d.clone.className = "card clone-glisse";
-  d.clone.innerHTML = `<div class="nom-clone">${d.c.querySelector(".nom").textContent}</div>`;
+  d.clone.innerHTML = `<div class="nom-clone">${esc(d.c.querySelector(".nom").textContent)}</div>`;
   Object.assign(d.clone.style, { width: r.width + "px", height: r.height + "px", left: r.left + "px", top: r.top + "px" });
   document.body.appendChild(d.clone);
   d.c.classList.add("fantome");
@@ -398,7 +406,7 @@ function actus(i){ const v = VALEURS[i];
     ["TradingView", "Fiche, graphiques et idées sur " + v.nom, `https://fr.tradingview.com/symbols/${place}-${code}/news/`]
   ].filter(Boolean);
   el.classList.add("liens");
-  el.innerHTML = `<div class="liens-in"><div><h3>Actualités de ${v.nom}</h3><p class="aide" style="margin-left:0">Le fil intégré ne couvre pas encore cette valeur. Ces liens ouvrent ses dernières nouvelles, en français, dans un nouvel onglet.</p>
+  el.innerHTML = `<div class="liens-in"><div><h3>Actualités de ${esc(v.nom)}</h3><p class="aide" style="margin-left:0">Le fil intégré ne couvre pas encore cette valeur. Ces liens ouvrent ses dernières nouvelles, en français, dans un nouvel onglet.</p>
     <div class="liens-l">${liens.map(([t, s, u]) => `<a href="${u}" target="_blank" rel="noopener"><b>${t}</b><span>${s}</span><i>↗</i></a>`).join("")}</div></div>
     <div class="general"><div class="g-titre">Fil général du marché</div><div id="fil-general"></div></div></div>`;
   widget(document.getElementById("fil-general"), "timeline", { feedMode: "all_symbols", displayMode: "compact", width: "100%", height: "100%" });
@@ -438,10 +446,10 @@ function dessinerCarte(){
   const groupes = Object.entries(parSecteur).map(([n, l]) => ({ nom: n, l: l.sort((a, b) => b.v - a.v), v: l.reduce((s, a) => s + a.v, 0) })).sort((a, b) => b.v - a.v);
   let html = "";
   squarify(groupes, 0, 0, W, H).forEach(g => {
-    html += `<div class="sect" style="left:${g.x}px;top:${g.y}px;width:${g.w}px;height:${g.h}px"><span>${g.nom}</span></div>`;
+    html += `<div class="sect" style="left:${g.x}px;top:${g.y}px;width:${g.w}px;height:${g.h}px"><span>${esc(g.nom)}</span></div>`;
     squarify(g.l, g.x + 1, g.y + 18, g.w - 2, g.h - 19).forEach(a => {
       const grand = a.w > 70 && a.h > 44, moyen = a.w > 40 && a.h > 26;
-      html += `<div class="bloc" title="${a.nom} · ${a.ch >= 0 ? "+" : ""}${a.ch.toFixed(2).replace(".", ",")} %" style="left:${a.x}px;top:${a.y}px;width:${a.w}px;height:${a.h}px;background:${couleur(a.ch)}">`
+      html += `<div class="bloc" title="${esc(a.nom)} · ${a.ch >= 0 ? "+" : ""}${a.ch.toFixed(2).replace(".", ",")} %" style="left:${a.x}px;top:${a.y}px;width:${a.w}px;height:${a.h}px;background:${couleur(a.ch)}">`
         + (moyen ? `<b style="font-size:${grand ? Math.min(20, 10 + a.w / 18) : 11}px">${a.code}</b>` : "")
         + (grand ? `<small>${a.ch >= 0 ? "+" : ""}${a.ch.toFixed(2).replace(".", ",")} %</small>` : "") + `</div>`;
     });
@@ -470,7 +478,7 @@ VALEURS.forEach(v => {
 function choisir(i) {
   const v = VALEURS[i];
   [...apercu.children].forEach(c => c.classList.toggle("on", c.dataset.tv === v.tv));
-  document.getElementById("titre-detail").innerHTML = "Détail · <span>" + v.nom + "</span> <span class=\"em\">🔍</span>";
+  document.getElementById("titre-detail").innerHTML = "Détail · <span>" + esc(v.nom) + "</span> <span class=\"em\">🔍</span>";
   widget(document.getElementById("info"), "symbol-info", { symbol: v.tv, width: "100%" });
   widget(document.getElementById("graph"), "advanced-chart", {
     autosize: true, symbol: v.tv, interval: "D", range: "12M", timezone: "Europe/Paris",
@@ -505,7 +513,7 @@ async function donneesCles(v) {
     const vsMM = mm => mm ? pct((prix / mm - 1) * 100) : "–";
     const rsi = d.RSI == null ? "–" : nb(d.RSI, 0) + (d.RSI > 70 ? " · suracheté" : d.RSI < 30 ? " · survendu" : " · neutre");
     const pos52 = (d.price_52_week_high && d.price_52_week_low) ? nb((prix - d.price_52_week_low) / (d.price_52_week_high - d.price_52_week_low) * 100, 0) + " % de la fourchette" : "–";
-    let html = `<div class="cles"><h3>Données clés : ${v.nom}</h3><div class="sous">Passez la souris sur un libellé pour son explication.</div>`;
+    let html = `<div class="cles"><h3>Données clés : ${esc(v.nom)}</h3><div class="sous">Passez la souris sur un libellé pour son explication.</div>`;
     if (v.type === "action") {
       const potentiel = d.price_target_average ? pct((d.price_target_average / prix - 1) * 100) : "–";
       html += `<h4>Valorisation</h4>`
@@ -579,8 +587,8 @@ function afficherSugg(){
     const b = document.createElement("button"); b.type = "button";
     b.className = (k === choix ? "sel " : "") + (deja ? "deja" : "");
     const sym = { EUR: "€", USD: "$", GBX: "p", GBP: "£", CHF: "CHF" }[r.devise] || r.devise || "";
-    b.innerHTML = `<span class="sn">${r.nom}<span class="badge ${r.type}">${r.type === "action" ? "Action" : "ETF"}</span></span>
-      <span class="sc">${r.code} · ${NOMS_PLACES[r.place] || r.place}${deja ? " · déjà sur votre page" : ""}</span>
+    b.innerHTML = `<span class="sn">${esc(r.nom)}<span class="badge ${r.type}">${r.type === "action" ? "Action" : "ETF"}</span></span>
+      <span class="sc">${esc(r.code)} · ${NOMS_PLACES[r.place] || r.place}${deja ? " · déjà sur votre page" : ""}</span>
       <span class="sp">${r.prix != null ? r.prix.toLocaleString("fr-FR", { maximumFractionDigits: 2 }) + " " + sym : ""}</span>`;
     b.onmouseenter = () => { choix = k; [...sugg.children].forEach((x, n) => x.classList.toggle("sel", n === k)); };
     b.onclick = () => ajouterValeur(r);
@@ -623,7 +631,7 @@ async function chargerAgenda(){
     const sans = VALEURS.filter(v => !ev.some(e => e.nom === v.nom)).map(v => v.nom);
     el.innerHTML = "<h3>Mes valeurs</h3>" + (ev.length ? ev.map(e => { const d = new Date(e.t * 1000);
       return `<div class="e"><div class="d"><b>${d.getDate()}</b><small>${d.toLocaleDateString("fr-FR", { month: "short" })}</small></div>
-        <div><div class="t">${e.nom}</div><div class="s">${e.quoi} · ${d.toLocaleDateString("fr-FR", { weekday: "long", year: "numeric" })}</div></div></div>`; }).join("") : "")
+        <div><div class="t">${esc(e.nom)}</div><div class="s">${e.quoi} · ${d.toLocaleDateString("fr-FR", { weekday: "long", year: "numeric" })}</div></div></div>`; }).join("") : "")
       + (sans.length ? `<div class="vide">Pas de date annoncée pour l'instant : ${sans.join(", ")}.</div>` : "");
   } catch (e) { el.innerHTML = "<h3>Mes valeurs</h3><div class='vide'>Agenda indisponible pour le moment.</div>"; }
 }

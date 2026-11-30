@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page introuvable · Ma bourse</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="any"><meta name="theme-color" content="#0a0a0b">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --text:#ededed; --muted:#9b9ba1; --accent:#f5a524; --border:rgba(255,255,255,.12); --card:#111113; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; font-family:"Inter", system-ui, sans-serif; color:var(--text); background:#0a0a0b; -webkit-font-smoothing:antialiased; padding:24px 16px; }
+  main { max-width:520px; text-align:center; }
+  .code { font:800 64px/1 "Inter", system-ui, sans-serif; color:var(--accent); letter-spacing:-.03em; margin-bottom:12px; }
+  h1 { font-size:26px; margin:0 0 10px; letter-spacing:-.02em; }
+  p { color:var(--muted); font-size:15px; line-height:1.6; margin:0 0 26px; }
+  .liens { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; }
+  .liens a { display:inline-block; padding:10px 16px; border-radius:10px; border:1px solid var(--border); background:var(--card); color:var(--text); text-decoration:none; font-weight:600; font-size:14px; }
+  .liens a.p { background:var(--accent); color:#0a0a0b; border-color:var(--accent); }
+  .liens a:hover { border-color:var(--accent); }
+</style>
+<link rel="stylesheet" href="/theme.css">
+<script>try { var t = localStorage.getItem("ma-bourse-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body class="page-texte">
+<main>
+  <div class="code">404</div>
+  <h1>Cette page n'existe pas</h1>
+  <p>Le lien est peut-être ancien ou mal recopié. Voici où aller :</p>
+  <div class="liens">
+    <a class="p" href="/">Accueil</a>
+    <a href="/cours/">📚 Les cours</a>
+    <a href="/macro.html">Macro</a>
+    <a href="/simulateur.html">🧮 Simulateur</a>
+  </div>
+</main>
+</body>
+</html>

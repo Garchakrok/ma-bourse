@@ -3,9 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Simulateur · Ma bourse</title>
-<meta name="description" content="Simulateur d'intérêts composés, d'objectif d'épargne et d'effet de l'inflation, gratuit et en français.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<title>Simulateur d'intérêts composés, d'épargne et d'inflation · Ma bourse</title>
+<!-- seo -->
+<meta name="description" content="Simulateur gratuit : intérêts composés avec frais et inflation, somme à placer chaque mois pour atteindre un objectif, et effet de l'inflation sur votre épargne.">
+<link rel="canonical" href="https://ma-bourse-one.vercel.app/simulateur.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Ma bourse"><meta property="og:title" content="Simulateur d'intérêts composés, d'épargne et d'inflation · Ma bourse"><meta property="og:description" content="Simulateur gratuit : intérêts composés avec frais et inflation, somme à placer chaque mois pour atteindre un objectif, et effet de l'inflation sur votre épargne."><meta property="og:url" content="https://ma-bourse-one.vercel.app/simulateur.html"><meta property="og:image" content="https://ma-bourse-one.vercel.app/apercu-partage.png"><meta property="og:locale" content="fr_FR"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="any"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#0a0a0b">
+<!-- /seo -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -188,11 +193,12 @@ const court = v => Math.abs(v) >= 1e6 ? (v / 1e6).toLocaleString("fr-FR", { maxi
 const val = {};
 document.querySelectorAll(".champ").forEach(c => {
   const id = c.dataset.id, d = c.dataset;
-  let v = +d.val; try { const m = localStorage.getItem("sim-" + id); if (m !== null && m !== "" && !isNaN(+m)) v = +m; } catch (e) {}
-  c.insertAdjacentHTML("beforeend", `<div class="saisie"><input type="range" min="${d.min}" max="${d.max}" step="${d.pas}" value="${v}" aria-label="${c.querySelector("label").firstChild.textContent.trim()}"><span class="nb"><input type="number" inputmode="decimal" min="0" step="${d.pas}" value="${v}"><span>${d.u}</span></span></div>`);
+  let v = +d.val; try { const m = localStorage.getItem("sim-" + id); if (m !== null && m !== "" && !isNaN(+m)) v = Math.min(d.u === "€" ? +d.max * 100 : +d.max, Math.max(+d.min, +m)); } catch (e) {}
+  c.insertAdjacentHTML("beforeend", `<div class="saisie"><input type="range" min="${d.min}" max="${d.max}" step="${d.pas}" value="${v}" aria-label="${c.querySelector("label").firstChild.textContent.trim()}"><span class="nb"><input type="number" inputmode="decimal" min="${d.min}" step="${d.pas}" value="${v}" aria-label="${c.querySelector("label").firstChild.textContent.trim()} (${d.u})"><span>${d.u}</span></span></div>`);
   const r = c.querySelector("input[type=range]"), n = c.querySelector("input[type=number]");
   val[id] = v;
-  const maj = (x, src) => { x = Math.max(0, +String(x).replace(",", ".") || 0); val[id] = x; if (src !== r) r.value = x; if (src !== n) n.value = x; try { localStorage.setItem("sim-" + id, x); } catch (e) {} calcule(); };
+  const plafond = d.u === "€" ? +d.max * 100 : +d.max;
+  const maj = (x, src) => { x = Math.min(plafond, Math.max(+d.min, +String(x).replace(",", ".") || 0)); val[id] = x; if (src !== r) r.value = x; if (src !== n) n.value = x; try { localStorage.setItem("sim-" + id, x); } catch (e) {} calcule(); };
   r.addEventListener("input", () => maj(r.value, r));
   n.addEventListener("input", () => maj(n.value, n));
 });
@@ -216,6 +222,7 @@ function svgGraphe({ xs, series, aires, y0 = 0, xl, yl, point }) {
 }
 
 // ---------- Calculs ----------
+const nAns = n => n + (n > 1 ? " ans" : " an");
 const tauxMois = a => Math.pow(1 + a / 100, 1 / 12) - 1;
 function composes() {
   const P = val["c-depart"], M = val["c-mois"], n = Math.round(val["c-ans"]), net = val["c-taux"] - val["c-frais"], r = tauxMois(net), inf = val["c-infl"] / 100;
@@ -233,7 +240,7 @@ function composes() {
   document.getElementById("r-gain").textContent = eur(gain);
   document.getElementById("r-gain-s").textContent = cap > 0 ? Math.round(gain / cap * 100) + " % du capital final" : "";
   const double = net > 0 ? Math.round(72 / net) : null;
-  document.getElementById("r-phrase").innerHTML = `En plaçant <b>${eur(P)}</b> puis <b>${eur(M)} par mois</b> pendant <b>${n} ans</b> à ${pct(net)} net par an, vous auriez environ <b>${eur(cap)}</b>, dont <b>${eur(gain)}</b> d'intérêts.` +
+  document.getElementById("r-phrase").innerHTML = `En plaçant <b>${eur(P)}</b> puis <b>${eur(M)} par mois</b> pendant <b>${nAns(n)}</b> à ${pct(net)} net par an, vous auriez environ <b>${eur(cap)}</b>, ${gain >= 0 ? `dont <b>${eur(gain)}</b> d'intérêts` : `soit une perte de <b>${eur(-gain)}</b> par rapport à vos versements`}.` +
     (fraisPerdus > 1 ? ` Les frais de ${pct(val["c-frais"])} par an vous coûtent environ <b>${eur(fraisPerdus)}</b> sur la période.` : "") +
     (double ? ` <span style="color:var(--muted)">Règle de 72 : à ${pct(net)}, une somme double environ tous les ${double} ans.</span>` : "");
   document.getElementById("g-composes").innerHTML = svgGraphe({ xs: ans, xl: a => a + " an" + (a > 1 ? "s" : ""), yl: court,
@@ -250,26 +257,26 @@ function objectif() {
   const C = val["o-cible"], P = val["o-depart"], t = val["o-taux"], n = Math.round(val["o-ans"]);
   const M = mensualite(C, P, t, n), verse = P + M * n * 12, gain = Math.max(0, C - verse);
   document.getElementById("o-mois").textContent = M ? eur(M) : "0 €";
-  document.getElementById("o-mois-s").textContent = M ? "pendant " + n + " ans" : "votre somme de départ suffit";
+  document.getElementById("o-mois-s").textContent = M ? "pendant " + nAns(n) : "votre somme de départ suffit";
   document.getElementById("o-verse").textContent = eur(verse);
   document.getElementById("o-gain").textContent = eur(gain);
   document.getElementById("o-gain-s").textContent = Math.round(gain / C * 100) + " % de l'objectif";
   const M5 = n > 5 ? mensualite(C, P, t, n - 5) : null;
-  document.getElementById("o-phrase").innerHTML = M ? `Pour réunir <b>${eur(C)}</b> en <b>${n} ans</b> à ${pct(t)} par an, il faudrait placer environ <b>${eur(M)} par mois</b>.` + (M5 ? ` Avec 5 ans de moins, il faudrait <b>${eur(M5)} par mois</b>.` : "")
-    : `Avec <b>${eur(P)}</b> déjà placés à ${pct(t)} par an, vous atteindriez <b>${eur(C)}</b> en ${n} ans sans rien ajouter.`;
+  document.getElementById("o-phrase").innerHTML = M ? `Pour réunir <b>${eur(C)}</b> en <b>${nAns(n)}</b> à ${pct(t)} par an, il faudrait placer environ <b>${eur(M)} par mois</b>.` + (M5 ? ` Avec 5 ans de moins, il faudrait <b>${eur(M5)} par mois</b>.` : "")
+    : `Avec <b>${eur(P)}</b> déjà placés à ${pct(t)} par an, vous atteindriez <b>${eur(C)}</b> en ${nAns(n)} sans rien ajouter.`;
   const xs = [], ys = []; for (let a = 1; a <= 40; a++) { xs.push(a); ys.push(mensualite(C, P, t, a)); }
-  document.getElementById("g-objectif").innerHTML = svgGraphe({ xs, xl: a => a + " ans", yl: court, series: [{ v: ys, c: "l-total" }], point: n <= 40 ? [n - 1, ys[n - 1]] : null });
+  document.getElementById("g-objectif").innerHTML = svgGraphe({ xs, xl: a => nAns(a), yl: court, series: [{ v: ys, c: "l-total" }], point: n <= 40 ? [n - 1, ys[n - 1]] : null });
 }
 function inflation() {
   const S = val["i-somme"], i = val["i-taux"] / 100, n = Math.round(val["i-ans"]), p = val["i-livret"] / 100;
   const reste = S / Math.pow(1 + i, n), prix = S * Math.pow(1 + i, n), place = S * Math.pow(1 + p, n) / Math.pow(1 + i, n);
   document.getElementById("i-reste").textContent = eur(reste);
-  document.getElementById("i-reste-s").textContent = "perte de " + Math.round((1 - reste / S) * 100) + " % en " + n + " ans";
+  document.getElementById("i-reste-s").textContent = "perte de " + Math.round((1 - reste / S) * 100) + " % en " + nAns(n);
   document.getElementById("i-prix").textContent = eur(prix);
   document.getElementById("i-place").textContent = eur(place);
   document.getElementById("i-place-s").textContent = place >= S ? "le pouvoir d'achat est préservé" : "le placement ne suit pas l'inflation";
   const reel = ((1 + p) / (1 + i) - 1) * 100;
-  document.getElementById("i-phrase").innerHTML = `Avec ${pct(val["i-taux"])} d'inflation par an, <b>${eur(S)}</b> n'achèteront plus dans ${n} ans que ce qu'achètent <b>${eur(reste)}</b> aujourd'hui. Placés à ${pct(val["i-livret"])}, le rendement réel est de <b>${reel.toLocaleString("fr-FR", { maximumFractionDigits: 1 })} % par an</b>.`;
+  document.getElementById("i-phrase").innerHTML = `Avec ${pct(val["i-taux"])} d'inflation par an, <b>${eur(S)}</b> n'achèteront plus dans ${nAns(n)} que ce qu'achètent <b>${eur(reste)}</b> aujourd'hui. Placés à ${pct(val["i-livret"])}, le rendement réel est de <b>${reel.toLocaleString("fr-FR", { maximumFractionDigits: 1 })} % par an</b>.`;
   const xs = [], a1 = [], a2 = []; for (let a = 0; a <= n; a++) { xs.push(a); a1.push(S / Math.pow(1 + i, a)); a2.push(S * Math.pow(1 + p, a) / Math.pow(1 + i, a)); }
   document.getElementById("g-inflation").innerHTML = svgGraphe({ xs, xl: a => a + " an" + (a > 1 ? "s" : ""), yl: court, series: [{ v: a1, st: "stroke:var(--neg);stroke-width:2.5;fill:none" }, { v: a2, c: "l-total" }] });
 }
