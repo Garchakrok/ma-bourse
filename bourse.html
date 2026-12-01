@@ -84,6 +84,8 @@
   .fg { display:grid; grid-template-columns:280px 1fr 1.5fr; gap:32px; align-items:center; padding:24px 28px; }
   .fg > div:first-child { max-width:280px; margin:0 auto; width:100%; }
   .fg .score { font-size:46px; font-weight:800; text-align:center; margin-top:-44px; letter-spacing:-.03em; }
+  .fg #fg-jauge { position:relative; z-index:2; display:block; } .fg .score { position:relative; z-index:1; margin-top:-8px !important; }
+  .fg #fg-histo { display:block; width:100%; height:auto; overflow:visible; } .fg #fg-histo text { font-family:inherit; }
   .fg .label { text-align:center; font-weight:600; margin-top:2px; font-size:15px; }
   .fg table { border-collapse:collapse; width:100%; font-size:14px; }
   .fg td { padding:10px 4px; border-bottom:1px solid var(--border); color:var(--muted); }
@@ -236,7 +238,7 @@
     <div class="card fg" id="fg">
       <div><svg id="fg-jauge" viewBox="0 0 200 120" width="100%"></svg><div class="score" id="fg-score">…</div><div class="label" id="fg-label">Chargement</div></div>
       <div><table id="fg-table"></table><div class="src"><a href="https://edition.cnn.com/markets/fear-and-greed" target="_blank" rel="noopener">Source : CNN</a></div></div>
-      <div><svg id="fg-histo" viewBox="0 0 400 150" width="100%" preserveAspectRatio="none"></svg><div class="src">Évolution sur 1 an</div></div>
+      <div><svg id="fg-histo" viewBox="0 0 440 190" width="100%"></svg><div class="src">Évolution sur 1 an (0 = peur extrême, 100 = avidité extrême)</div></div>
     </div>
   </section>
 
@@ -639,6 +641,31 @@ chargerAgenda();
 
 // Indice Fear & Greed (CNN)
 const FG_ZONES = [[0,25,"Peur extrême","#d9363e"],[25,45,"Peur","#f08c3a"],[45,55,"Neutre","#9aa0a6"],[55,75,"Avidité","#7cc46b"],[75,100,"Avidité extrême","#1fa35b"]];
+
+// Courbe du sentiment sur 1 an, avec ses axes (niveau à gauche, mois en bas). pts = [{ t: millisecondes, v: 0 à 100 }]
+function dessinerHistoFG(pts){
+  const W = 440, H = 190, gx = 34, dx = 432, hy = 10, by = 158;
+  const t0 = pts[0].t, t1 = pts[pts.length - 1].t, X = t => gx + (t - t0) / (t1 - t0 || 1) * (dx - gx), Y = v => by - v / 100 * (by - hy);
+  let g = `<defs><linearGradient id="fgd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5a524" stop-opacity=".35"/><stop offset="1" stop-color="#f5a524" stop-opacity="0"/></linearGradient></defs>`;
+  [0, 25, 50, 75, 100].forEach(v => { g += `<line x1="${gx}" x2="${dx}" y1="${Y(v)}" y2="${Y(v)}" style="stroke:var(--border)" stroke-dasharray="${v % 50 ? "3 3" : "0"}"/><text x="${gx - 7}" y="${Y(v) + 4}" text-anchor="end" font-size="11" style="fill:var(--faint)">${v}</text>`; });
+  // un repère par trimestre environ : début de mois
+  const d = new Date(t0); d.setDate(1); d.setHours(0, 0, 0, 0); d.setMonth(d.getMonth() + 1);
+  const mois = []; while (+d <= t1) { mois.push(new Date(d)); d.setMonth(d.getMonth() + 1); }
+  const pas = Math.max(1, Math.ceil(mois.length / 6));
+  mois.forEach((m, i) => { if (i % pas) return; const x = X(+m);
+    g += `<line x1="${x}" x2="${x}" y1="${by}" y2="${by + 4}" style="stroke:var(--faint)"/><text x="${x}" y="${by + 17}" text-anchor="middle" font-size="11" style="fill:var(--faint)">${m.toLocaleDateString("fr-FR", { month: "short" }).replace(".", "")}${m.getMonth() === 0 ? " " + String(m.getFullYear()).slice(2) : ""}</text>`; });
+  const ligneP = pts.map(p => X(p.t).toFixed(1) + "," + Y(p.v).toFixed(1)).join(" ");
+  g += `<polygon fill="url(#fgd)" points="${gx},${by} ${ligneP} ${dx},${by}"/><polyline fill="none" stroke="#f5a524" stroke-width="2" stroke-linejoin="round" points="${ligneP}"/>`;
+  const last = pts[pts.length - 1]; g += `<circle cx="${X(last.t)}" cy="${Y(last.v)}" r="4" fill="#f5a524" style="stroke:var(--card)" stroke-width="2"/>`;
+  const h = document.getElementById("fg-histo"); h.setAttribute("viewBox", `0 0 ${W} ${H}`); h.removeAttribute("preserveAspectRatio"); h.innerHTML = g;
+}
+// Aiguille de la jauge : couleur de la zone, bordée de la couleur du fond, dessinée devant le chiffre
+function aiguilleFG(v, coul){
+  const a = Math.PI * (1 - v / 100), x2 = 100 + 70 * Math.cos(a), y2 = 105 - 70 * Math.sin(a);
+  return `<line x1="100" y1="105" x2="${x2}" y2="${y2}" style="stroke:var(--card)" stroke-width="7" stroke-linecap="round"/>`
+    + `<line x1="100" y1="105" x2="${x2}" y2="${y2}" stroke="${coul}" stroke-width="3.5" stroke-linecap="round"/>`
+    + `<circle cx="100" cy="105" r="6.5" fill="${coul}" style="stroke:var(--card)" stroke-width="2.5"/>`;
+}
 function fgZone(v){ return FG_ZONES.find(z => v < z[1]) || FG_ZONES[4]; }
 function arc(a0, a1, r){ const p=a=>[100+r*Math.cos(Math.PI*(1-a/100)), 105-r*Math.sin(Math.PI*(1-a/100))];
   const [x0,y0]=p(a0),[x1,y1]=p(a1); return `M${x0},${y0} A${r},${r} 0 0 1 ${x1},${y1}`; }
@@ -649,20 +676,13 @@ async function chargerFG(){
     const j = document.getElementById("fg-jauge");
     let s = `<path d="${arc(0, 100, 80)}" stroke="rgba(255,255,255,.05)" stroke-width="22" fill="none"/>` + FG_ZONES.map(zz => `<path d="${arc(zz[0]+0.8, zz[1]-0.8, 80)}" stroke="${zz[3]}" stroke-width="16" stroke-linecap="butt" fill="none"/>`).join("");
     const a = Math.PI*(1-v/100);
-    s += `<line x1="100" y1="105" x2="${100+66*Math.cos(a)}" y2="${105-66*Math.sin(a)}" stroke="#e8eaed" stroke-width="3" stroke-linecap="round"/><circle cx="100" cy="105" r="5" fill="#e8eaed"/>`;
+    s += aiguilleFG(v, z[3]);
     j.innerHTML = s;
     document.getElementById("fg-score").textContent = Math.round(v);
     const lab = document.getElementById("fg-label"); lab.textContent = z[2]; lab.style.color = z[3];
     const lignes = [["Clôture précédente", f.previous_close],["Il y a 1 semaine", f.previous_1_week],["Il y a 1 mois", f.previous_1_month],["Il y a 1 an", f.previous_1_year]];
     document.getElementById("fg-table").innerHTML = lignes.map(([n,x]) => `<tr><td>${n}</td><td style="color:${fgZone(x)[3]}">${Math.round(x)} · ${fgZone(x)[2]}</td></tr>`).join("");
-    const pts = d.fear_and_greed_historical.data; const t0 = pts[0].x, t1 = pts[pts.length-1].x;
-    const X = t => (t-t0)/(t1-t0)*400, Y = y => 145 - y*1.4;
-    let g = [25,50,75].map(y => `<line x1="0" x2="400" y1="${Y(y)}" y2="${Y(y)}" stroke="rgba(255,255,255,.08)" stroke-dasharray="3 3"/>`).join("");
-    const ligneP = pts.map(p => X(p.x).toFixed(1)+","+Y(p.y).toFixed(1)).join(" ");
-    g = `<defs><linearGradient id="fgd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5a524" stop-opacity=".35"/><stop offset="1" stop-color="#f5a524" stop-opacity="0"/></linearGradient></defs>` + g
-      + `<polygon fill="url(#fgd)" points="0,145 ${ligneP} 400,145"/>`;
-    g += `<polyline fill="none" stroke="#f5a524" stroke-width="2" vector-effect="non-scaling-stroke" points="${pts.map(p => X(p.x).toFixed(1)+","+Y(p.y).toFixed(1)).join(" ")}"/>`;
-    document.getElementById("fg-histo").innerHTML = g;
+    dessinerHistoFG(d.fear_and_greed_historical.data.map(p => ({ t: p.x, v: p.y })));
   } catch (e) {
     document.getElementById("fg-label").textContent = "Indisponible pour le moment";
   }

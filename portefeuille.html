@@ -213,6 +213,25 @@
   .champs label { display:flex; flex-direction:column; gap:4px; color:var(--muted); font-size:12px; flex:1; min-width:140px; }
   .champs input { min-width:0; }
   .champs label { white-space:nowrap; }
+  .divers { padding:22px 24px; display:grid; grid-template-columns:auto 1fr; gap:18px 32px; align-items:center; }
+  .d-score { display:flex; align-items:center; gap:18px; }
+  .d-note { font-size:40px; font-weight:800; letter-spacing:-.03em; line-height:1; } .d-note small { font-size:16px; color:var(--muted); font-weight:600; }
+  .d-lab { font-weight:600; margin-top:6px; font-size:15px; max-width:240px; }
+  .d-crit { display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:10px; }
+  .d-crit > div { display:block; border:1px solid var(--border); border-radius:12px; padding:10px 12px; }
+  .d-crit b { display:block; font-size:13px; color:var(--muted); font-weight:600; }
+  .d-crit .barre { display:block; width:100%; height:6px; border-radius:99px; background:color-mix(in srgb, var(--muted) 18%, transparent); margin:8px 0 4px; overflow:hidden; }
+  .d-crit .barre i { display:block; height:100%; border-radius:99px; }
+  .d-crit span { display:block; font-size:12.5px; color:var(--muted); }
+  .d-pourquoi { grid-column:1 / -1; justify-self:start; }
+  .d-detail { grid-column:1 / -1; display:flex; flex-direction:column; gap:12px; }
+  .d-detail[hidden] { display:none; }
+  .d-detail .bloc-d { border-left:3px solid var(--c, var(--accent)); padding:4px 0 4px 14px; }
+  .d-detail h4 { margin:0 0 4px; font-size:15px; } .d-detail h4 em { font-style:normal; color:var(--muted); font-weight:600; margin-left:6px; }
+  .d-detail p { margin:0; color:var(--muted); font-size:14px; line-height:1.55; } .d-detail p b { color:var(--text); }
+  .d-detail .conseil { margin-top:4px; }
+  .d-detail .avert-d { font-size:12.5px; color:var(--faint); }
+  @media (max-width:1100px){ .divers { grid-template-columns:1fr; } .d-crit { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
   .repart { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
   .donut { display:grid; grid-template-columns:200px 1fr; gap:24px; align-items:center; padding:22px 24px; }
   .donut h3 { grid-column:1 / -1; margin:0; font-size:15px; color:var(--muted); font-weight:600; }
@@ -299,6 +318,7 @@
     <a href="#resume">Résumé</a>
     <a href="#lignes">Mes lignes</a>
     <a href="#repartition">Répartition</a>
+    <a href="#diversification">Diversification</a>
     <a href="#evolution">Évolution</a>
     <a href="#objectifs">Objectifs</a>
   </nav>
@@ -355,6 +375,16 @@
     <div class="repart">
       <div class="card donut"><h3>Par ligne</h3><svg id="d-lignes" viewBox="0 0 200 200" width="100%"></svg><div class="leg" id="l-lignes"></div></div>
       <div class="card donut"><h3>Par compte</h3><svg id="d-types" viewBox="0 0 200 200" width="100%"></svg><div class="leg" id="l-types"></div></div>
+    </div>
+  </section>
+
+  <section id="diversification">
+    <div class="tete"><div><h2>Diversification <span class="em">🧺</span></h2><p class="aide">Une note sur 100 pour voir d'un coup d'œil si vos œufs sont dans plusieurs paniers : nombre de lignes, poids de la plus grosse, secteurs, régions du monde et part de crypto.</p></div></div>
+    <div class="card divers" id="divers">
+      <div class="d-score"><svg id="d-anneau" viewBox="0 0 120 120" width="120" height="120"></svg><div><div class="d-note" id="d-note">–</div><div class="d-lab" id="d-lab">Ajoutez des lignes pour obtenir une note.</div></div></div>
+      <div class="d-crit" id="d-crit"></div>
+      <button type="button" class="btn sec d-pourquoi" id="d-pourquoi" aria-expanded="false">Pourquoi cette note ? ▾</button>
+      <div class="d-detail" id="d-detail" hidden></div>
     </div>
   </section>
 
@@ -416,7 +446,7 @@ async function majCours(){
   if (!LIGNES.length) { afficher(); return; }
   try {
     const tCrypto = [...new Set(LIGNES.filter(l => l.type === "crypto").map(l => l.tv))], tAutres = [...new Set(LIGNES.filter(l => l.type !== "crypto").map(l => l.tv))];
-    const [q1, q2] = await Promise.all([tAutres.length ? scan("global", tAutres, PERF_COLS) : {}, tCrypto.length ? scan("crypto", tCrypto, PERF_COLS) : {}]);
+    const [q1, q2] = await Promise.all([tAutres.length ? scan("global", tAutres, PERF_COLS.concat(["sector"])) : {}, tCrypto.length ? scan("crypto", tCrypto, PERF_COLS) : {}]);
     const q = { ...q1, ...q2 };
     const devises = [...new Set(Object.values(q).map(d => d[2] === "GBX" ? "GBP" : d[2]).filter(d => d && d !== "EUR"))];
     const fx = devises.length ? await scan("forex", devises.map(d => "FX_IDC:EUR" + d), ["close"]) : {};
@@ -424,7 +454,7 @@ async function majCours(){
     for (const [tv, d] of Object.entries(q)) {
       const dev = d[2] === "GBX" ? "GBP" : d[2], taux = dev === "EUR" ? 1 : (fx["FX_IDC:EUR" + dev] || [])[0];
       const prix = d[2] === "GBX" ? d[0] / 100 : d[0];
-      COURS[tv] = { prix: d[0], var: d[1], devise: d[2], eur: taux ? prix / taux : null, perf: d };
+      COURS[tv] = { prix: d[0], var: d[1], devise: d[2], eur: taux ? prix / taux : null, perf: d, secteur: d[9] || null };
     }
     document.getElementById("t-lignes").textContent = "Mis à jour à " + new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
   } catch (e) { document.getElementById("t-lignes").textContent = "Cours indisponibles pour le moment (connexion ?)"; }
@@ -454,7 +484,7 @@ function afficher(){
     t.innerHTML = `<div class="vide"><b>${LIGNES.length ? "Aucune ligne sur ce compte" : "Votre portefeuille est vide"}</b>Cliquez sur « + Ajouter une ligne » pour saisir ${LIGNES.length ? "une position" : "votre première position"}.</div>`;
     ["t-valeur","t-investi","t-pv","t-jour"].forEach(id => document.getElementById(id).textContent = "–");
     ["t-pvp","t-jourp"].forEach(id => document.getElementById(id).textContent = "");
-    donut("d-lignes", "l-lignes", []); donut("d-types", "l-types", []); afficherCourbes(); afficherObjectifs(); return;
+    donut("d-lignes", "l-lignes", []); donut("d-types", "l-types", []); afficherDivers(); afficherCourbes(); afficherObjectifs(); return;
   }
   let valeur = 0, investi = 0, jour = 0, complet = true;
   const rows = vues.map(({ l, i }) => {
@@ -492,8 +522,98 @@ function afficher(){
   const g = {}, coul = { pea: "#22c55e", cto: "#38bdf8", crypto: "#c084fc" };
   rows.filter(r => r.val).forEach(r => { const k = compteDe(r.l); g[k] = (g[k] || 0) + r.val; });
   donut("d-types", "l-types", Object.entries(g).sort((a, b) => b[1] - a[1]).map(([k, v]) => ({ n: COMPTES[k], v, c: coul[k] })));
-  afficherCourbes(); afficherObjectifs();
+  afficherDivers(); afficherCourbes(); afficherObjectifs();
 }
+
+
+// Score de diversification (sur tout le portefeuille, quel que soit le filtre)
+const SECTEURS_FR = { "Technology Services": "Logiciels et internet", "Electronic Technology": "Électronique et semi-conducteurs", "Health Technology": "Santé (pharmacie, matériel)",
+  "Health Services": "Services de santé", "Finance": "Banques et assurances", "Consumer Non-Durables": "Consommation courante", "Consumer Durables": "Biens durables (auto…)",
+  "Retail Trade": "Distribution", "Consumer Services": "Loisirs et médias", "Energy Minerals": "Pétrole et gaz", "Non-Energy Minerals": "Mines et métaux", "Utilities": "Énergie (électricité, eau)",
+  "Producer Manufacturing": "Industrie", "Process Industries": "Chimie et matériaux", "Industrial Services": "Services industriels", "Transportation": "Transport",
+  "Communications": "Télécoms", "Commercial Services": "Services aux entreprises", "Distribution Services": "Commerce de gros", "Miscellaneous": "Divers", "Government": "Public" };
+const ZONE_PLACE = { EURONEXT: "Europe", XETR: "Europe", BME: "Europe", MIL: "Europe", LSE: "Europe", SIX: "Europe", GETTEX: "Europe", TRADEGATE: "Europe", AMS: "Europe",
+  NASDAQ: "États-Unis", NYSE: "États-Unis", AMEX: "États-Unis" };
+// ETF « larges » : un seul achat, des centaines d'entreprises
+function etfLarge(l){
+  if (l.type !== "etf") return null;
+  const n = (l.nom || "") + " " + (l.tv.split(":")[1] || "");
+  if (/world|monde|acwi|all.?country|msci.?wld|cw8|ewld|wpea|iwda|vwce|dcam/i.test(n)) return { zone: "Monde", lignes: 30 };
+  if (/emerg|émerg|paeem|aeem/i.test(n)) return { zone: "Pays émergents", lignes: 20 };
+  if (/s&p|sp ?500|500|nasdaq|usa|us equity|pust|paasi/i.test(n)) return { zone: "États-Unis", lignes: 20 };
+  if (/stoxx|europe|euro|cac|dax|mse|c50/i.test(n)) return { zone: "Europe", lignes: 15 };
+  return { zone: null, lignes: 10 };
+}
+function calculDivers(){
+  const lignes = LIGNES.map(l => { const c = COURS[l.tv]; return { l, v: c && c.eur != null ? c.eur * l.qte : null, c }; }).filter(x => x.v > 0);
+  const total = lignes.reduce((a, x) => a + x.v, 0);
+  if (!lignes.length || !total) return null;
+  // regrouper une même valeur détenue sur deux comptes
+  const parTv = {}; lignes.forEach(x => { const k = x.l.tv; parTv[k] = parTv[k] || { ...x, v: 0 }; parTv[k].v += x.v; });
+  const pos = Object.values(parTv).map(x => ({ ...x, w: x.v / total, large: etfLarge(x.l) }));
+  const pts = [], lib = n => n.toLocaleString("fr-FR", { maximumFractionDigits: 0 });
+  // 1. Nombre « réel » de lignes (un ETF large compte pour beaucoup de lignes)
+  let h = 0; pos.forEach(p => { const k = p.large ? p.large.lignes : 1; h += k * (p.w / k) ** 2; });
+  const nEff = 1 / h, s1 = Math.min(1, (nEff - 1) / 14) * 35;
+  pts.push({ id: "lignes", nom: "Nombre de lignes", max: 35, pts: s1, c: "#38bdf8", court: "≈ " + lib(nEff) + " lignes « réelles »",
+    texte: `Vous avez <b>${pos.length} ligne${pos.length > 1 ? "s" : ""}</b>, ce qui équivaut à environ <b>${lib(nEff)} lignes de même poids</b>. On compte un ETF large (Monde, S&P 500…) comme plusieurs dizaines d'entreprises d'un coup. La note est pleine à partir de 15 lignes équivalentes.`,
+    conseil: nEff < 8 ? "Ajouter quelques lignes, ou un ETF large, réduit l'effet d'une mauvaise nouvelle sur une seule entreprise." : "" });
+  // 2. Poids de la plus grosse ligne (hors ETF large)
+  const directs = pos.filter(p => !p.large || !p.large.zone), grosse = directs.sort((a, b) => b.w - a.w)[0];
+  const wMax = grosse ? grosse.w * 100 : 0, s2 = wMax <= 10 ? 20 : wMax >= 50 ? 0 : (50 - wMax) / 40 * 20;
+  pts.push({ id: "poids", nom: "Plus grosse ligne", max: 20, pts: s2, c: "#f5a524", court: grosse ? esc(grosse.l.nom) + " : " + lib(wMax) + " %" : "Que des ETF larges",
+    texte: grosse ? `Votre plus grosse ligne est <b>${esc(grosse.l.nom)}</b>, avec <b>${lib(wMax)} %</b> du portefeuille. En dessous de 10 %, la note est pleine ; à partir de 50 %, elle tombe à zéro. Les ETF larges ne comptent pas ici, car ils sont déjà diversifiés.` : "Votre portefeuille ne contient que des ETF larges : aucune entreprise seule ne pèse lourd.",
+    conseil: wMax > 25 ? "Si cette valeur chutait de 30 %, votre portefeuille perdrait environ " + lib(wMax * .3) + " %. Renforcer d'autres lignes limiterait ce risque." : "" });
+  // 3. Secteurs
+  const sect = {}; let couvert = 0;
+  pos.forEach(p => { if (p.l.type === "crypto") return;
+    if (p.large) { couvert += p.w; return; }
+    const sc = p.c && p.c.secteur; const k = SECTEURS_FR[sc] || sc || "Inconnu"; sect[k] = (sect[k] || 0) + p.w; });
+  const horsCrypto = pos.filter(p => p.l.type !== "crypto").reduce((a, p) => a + p.w, 0) || 1;
+  let hs = 0; Object.values(sect).forEach(w => hs += (w / horsCrypto) ** 2);
+  const nSect = Object.keys(sect).length, nSectEff = hs ? 1 / hs : 0, partLarge = couvert / horsCrypto;
+  const s3 = Math.min(1, partLarge + (1 - partLarge) * Math.min(1, (nSectEff - 1) / 5)) * 20;
+  const topS = Object.entries(sect).sort((a, b) => b[1] - a[1])[0];
+  pts.push({ id: "secteurs", nom: "Secteurs", max: 20, pts: s3, c: "#22c55e", court: nSect ? nSect + " secteur" + (nSect > 1 ? "s" : "") + (partLarge > .05 ? " + ETF" : "") : partLarge ? "ETF larges" : "–",
+    texte: (nSect ? `Vos actions couvrent <b>${nSect} secteur${nSect > 1 ? "s" : ""}</b>` + (topS ? `, le plus présent étant <b>${esc(topS[0])}</b> (${lib(topS[1] / horsCrypto * 100)} % hors crypto)` : "") + ". " : "")
+      + (partLarge > .05 ? `Vos ETF larges (${lib(partLarge * 100)} % hors crypto) couvrent déjà tous les secteurs. ` : "")
+      + "Quand un secteur souffre (taux, prix du pétrole, réglementation…), toutes ses entreprises baissent souvent ensemble.",
+    conseil: s3 < 12 ? "Ajouter un secteur différent de ceux que vous avez (santé, consommation, industrie…) équilibre le portefeuille." : "" });
+  // 4. Régions du monde
+  const zones = {}; pos.forEach(p => { if (p.l.type === "crypto") return; const pl = p.l.tv.split(":")[0];
+    const z = (p.large && p.large.zone) || ZONE_PLACE[pl] || (p.c && p.c.devise === "USD" ? "États-Unis" : "Autre"); zones[z] = (zones[z] || 0) + p.w; });
+  const monde = (zones["Monde"] || 0) / horsCrypto; let hz = 0; Object.entries(zones).forEach(([k, w]) => { if (k !== "Monde") hz += (w / horsCrypto) ** 2; });
+  const reste = 1 - monde, nZ = hz ? reste * reste / hz : 0, s4 = Math.min(1, monde + reste * Math.min(1, (nZ - 1) / 2)) * 15;
+  const listeZ = Object.entries(zones).sort((a, b) => b[1] - a[1]).map(([k, w]) => `${k} ${lib(w / horsCrypto * 100)} %`).join(", ");
+  pts.push({ id: "zones", nom: "Régions du monde", max: 15, pts: s4, c: "#c084fc", court: Object.keys(zones).length + " région" + (Object.keys(zones).length > 1 ? "s" : ""),
+    texte: listeZ ? `Répartition hors crypto : <b>${listeZ}</b>. Les économies ne vont pas toutes bien en même temps : mélanger Europe, États-Unis et pays émergents, ou prendre un ETF Monde, lisse les à-coups.` : "Pas d'action ni d'ETF pour le moment.",
+    conseil: s4 < 9 ? "Un ETF Monde ou un ETF d'une autre région que la vôtre suffit souvent à bien améliorer ce point." : "" });
+  // 5. Part de crypto
+  const crypto = pos.filter(p => p.l.type === "crypto").reduce((a, p) => a + p.w, 0) * 100;
+  const s5 = crypto <= 10 ? 10 : crypto >= 40 ? 0 : (40 - crypto) / 30 * 10;
+  pts.push({ id: "crypto", nom: "Part de crypto", max: 10, pts: s5, c: "#ef4444", court: lib(crypto) + " %",
+    texte: `Les cryptos représentent <b>${lib(crypto)} %</b> de votre portefeuille. Elles peuvent perdre plus de la moitié de leur valeur en quelques mois : jusqu'à 10 %, la note est pleine ; au-delà de 40 %, elle tombe à zéro.`,
+    conseil: crypto > 20 ? "Garder la crypto à une petite part limite l'effet de ses fortes baisses sur l'ensemble." : "" });
+  const note = Math.round(pts.reduce((a, p) => a + p.pts, 0));
+  return { note, pts, complet: lignes.length === LIGNES.length };
+}
+function afficherDivers(){
+  const r = calculDivers(), an = document.getElementById("d-anneau");
+  const btn = document.getElementById("d-pourquoi"), det = document.getElementById("d-detail");
+  if (!r) { document.getElementById("d-note").textContent = "–"; document.getElementById("d-lab").textContent = LIGNES.length ? "Chargement des cours…" : "Ajoutez des lignes pour obtenir une note.";
+    document.getElementById("d-crit").innerHTML = ""; an.innerHTML = ""; btn.hidden = true; det.hidden = true; return; }
+  const [lab, coul] = r.note >= 80 ? ["Très bien diversifié", "#22c55e"] : r.note >= 60 ? ["Bien diversifié", "#7cc46b"] : r.note >= 40 ? ["Diversification moyenne", "#f5a524"] : ["Peu diversifié", "#ef4444"];
+  const C = 2 * Math.PI * 50;
+  an.innerHTML = `<circle cx="60" cy="60" r="50" fill="none" stroke="currentColor" stroke-opacity=".12" stroke-width="12"/><circle cx="60" cy="60" r="50" fill="none" stroke="${coul}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C * r.note / 100} ${C}" transform="rotate(-90 60 60)"/>`;
+  document.getElementById("d-note").innerHTML = r.note + "<small> / 100</small>";
+  const el = document.getElementById("d-lab"); el.textContent = lab; el.style.color = coul;
+  document.getElementById("d-crit").innerHTML = r.pts.map(p => `<div><b>${p.nom}</b><div class="barre"><i style="width:${p.pts / p.max * 100}%;background:${p.c}"></i></div><span>${p.court}</span></div>`).join("");
+  btn.hidden = false;
+  det.innerHTML = r.pts.map(p => `<div class="bloc-d" style="--c:${p.c}"><h4>${p.nom}<em>${Math.round(p.pts)} / ${p.max} points</em></h4><p>${p.texte}</p>${p.conseil ? `<p class="conseil">💡 ${p.conseil}</p>` : ""}</div>`).join("")
+    + `<p class="avert-d">Calcul simplifié, fait dans votre navigateur à partir de vos lignes : c'est un repère pour réfléchir, pas un conseil d'investissement.${r.complet ? "" : " Certaines lignes n'ont pas encore de cours : la note sera complète au prochain chargement."}</p>`;
+}
+document.getElementById("d-pourquoi").onclick = () => { const d = document.getElementById("d-detail"), b = document.getElementById("d-pourquoi");
+  d.hidden = !d.hidden; b.setAttribute("aria-expanded", !d.hidden); b.textContent = d.hidden ? "Pourquoi cette note ? ▾" : "Masquer le détail ▴"; };
 
 // Ajout / modification
 const PLACES = ["EURONEXT","NASDAQ","NYSE","AMEX","XETR","BME","MIL","LSE","SIX","GETTEX","TRADEGATE"];
