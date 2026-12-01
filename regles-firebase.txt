@@ -1,0 +1,65 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function connecte() { return request.auth != null; }
+    function moi(uid) { return connecte() && request.auth.uid == uid; }
+    function admin() { return connecte() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)); }
+    function pseudoOk(p) { return p is string && p.size() >= 2 && p.size() <= 20; }
+
+    // Données personnelles : chacun ne voit et ne modifie que les siennes
+    match /portefeuilles/{uid} {
+      allow read, write: if moi(uid);
+    }
+
+    // Administrateurs (créés à la main dans la console) : chacun peut seulement vérifier s'il l'est
+    match /admins/{uid} {
+      allow read: if moi(uid);
+    }
+
+    // Classement : visible par les membres connectés, chacun écrit uniquement sa propre ligne
+    match /classement/{uid} {
+      allow read: if connecte();
+      allow delete: if moi(uid) || admin();
+      allow create, update: if moi(uid)
+        && request.resource.data.keys().hasOnly(['pseudo', 'mois', 'annee', 'moisCle', 'an', 'jours', 'maj'])
+        && pseudoOk(request.resource.data.pseudo)
+        && (request.resource.data.mois == null || (request.resource.data.mois is number && request.resource.data.mois > -100 && request.resource.data.mois < 1000))
+        && (request.resource.data.annee == null || (request.resource.data.annee is number && request.resource.data.annee > -100 && request.resource.data.annee < 1000));
+    }
+
+    // Forum : lecture et écriture réservées aux membres connectés
+    match /forum_sujets/{id} {
+      allow read: if connecte();
+      allow create: if connecte()
+        && request.resource.data.keys().hasOnly(['titre', 'texte', 'cat', 'uid', 'pseudo', 'cree', 'dernier', 'nb'])
+        && request.resource.data.uid == request.auth.uid
+        && pseudoOk(request.resource.data.pseudo)
+        && request.resource.data.titre is string && request.resource.data.titre.size() >= 5 && request.resource.data.titre.size() <= 120
+        && request.resource.data.texte is string && request.resource.data.texte.size() >= 2 && request.resource.data.texte.size() <= 4000
+        && request.resource.data.cree == request.time && request.resource.data.dernier == request.time
+        && request.resource.data.nb == 0;
+      // quand quelqu'un répond : seuls le compteur et la date d'activité changent
+      allow update: if connecte()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['nb', 'dernier']);
+      allow delete: if moi(resource.data.uid) || admin();
+
+      match /messages/{mid} {
+        allow read: if connecte();
+        allow create: if connecte()
+          && request.resource.data.keys().hasOnly(['texte', 'uid', 'pseudo', 'cree'])
+          && request.resource.data.uid == request.auth.uid
+          && pseudoOk(request.resource.data.pseudo)
+          && request.resource.data.texte is string && request.resource.data.texte.size() >= 2 && request.resource.data.texte.size() <= 4000
+          && request.resource.data.cree == request.time;
+        allow delete: if moi(resource.data.uid) || admin();
+      }
+    }
+
+    // Signalements : tout membre peut signaler, seul l'administrateur les lit (dans la console)
+    match /forum_signalements/{id} {
+      allow create: if connecte() && request.resource.data.uid == request.auth.uid;
+      allow read, delete: if admin();
+    }
+  }
+}

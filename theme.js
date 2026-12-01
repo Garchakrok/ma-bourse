@@ -1,6 +1,6 @@
 // Thème « Terminal » : barre d'état des marchés, raccourcis clavier, flash des chiffres
 (function () {
-  var PAGES = [["index.html", "Accueil"], ["bourse.html", "Bourse"], ["crypto.html", "Crypto"], ["portefeuille.html", "Portefeuille"], ["macro.html", "Macro"], ["cours/", "Cours"], ["simulateur.html", "Simulateur"]];
+  var PAGES = [["index.html", "Accueil"], ["bourse.html", "Bourse"], ["crypto.html", "Crypto"], ["portefeuille.html", "Portefeuille"], ["macro.html", "Macro"], ["cours/", "Cours"], ["simulateur.html", "Simulateur"], ["forum.html", "Forum"]];
   var ici = (location.pathname.split("/").pop() || "index.html").toLowerCase() || "index.html";
 
   // Boutons du haut : on remplace les émojis par la touche de raccourci
@@ -65,7 +65,7 @@
   document.addEventListener("keydown", function (e) {
     var el = document.activeElement, tag = el && el.tagName;
     if (e.metaKey || e.ctrlKey || e.altKey || tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA" || (el && el.isContentEditable)) return;
-    if (/^[0-6]$/.test(e.key)) { var p = PAGES[+e.key][0]; if (p !== ici || /\/cours\//.test(location.pathname)) location.href = (/\/cours\//.test(location.pathname) ? "../" : "") + p; }
+    if (/^[0-7]$/.test(e.key)) { var p = PAGES[+e.key][0]; if (p !== ici || /\/cours\//.test(location.pathname)) location.href = (/\/cours\//.test(location.pathname) ? "../" : "") + p; }
     else if (e.key === "/") { var b = document.getElementById("ouvrir-ajout"), a = document.getElementById("ajout");
       if (b) { e.preventDefault(); if (a && !a.classList.contains("ouvert")) b.click(); var c = document.getElementById("ajout-code"); if (c) c.focus(); } }
   });

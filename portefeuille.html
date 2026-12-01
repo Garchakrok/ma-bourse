@@ -211,6 +211,31 @@
   .act button { background:rgba(255,255,255,.06); border:0; color:var(--muted); border-radius:8px; width:30px; height:30px; cursor:pointer; font-size:14px; }
   .act button:hover { background:color-mix(in srgb, var(--accent) 25%, transparent); color:#fff; }
   .table-pf.replie { display:none; }
+  /* Classement */
+  .cl-grille { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.6fr); gap:16px; align-items:start; }
+  @media (max-width:900px) { .cl-grille { grid-template-columns:1fr; } }
+  .cl-moi, .cl-top { padding:18px 20px; }
+  .cl-moi h3, .cl-top h3 { margin:0 0 10px; font-size:15px; }
+  .cl-perfs { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:14px; }
+  .cl-perfs div { background:color-mix(in srgb, var(--accent) 7%, transparent); border:1px solid var(--border); border-radius:12px; padding:10px 12px; }
+  .cl-perfs span { display:block; color:var(--muted); font-size:12px; }
+  .cl-perfs b { font-size:20px; font-variant-numeric:tabular-nums; }
+  .cl-moi p { color:var(--muted); font-size:13px; margin:8px 0; line-height:1.5; }
+  .cl-moi .cl-form { display:flex; gap:8px; flex-wrap:wrap; }
+  .cl-moi input { flex:1; min-width:140px; background:var(--bg); border:1px solid var(--border2); color:var(--text); border-radius:10px; padding:10px 12px; font:14px "Inter",system-ui,sans-serif; }
+  .cl-moi .cl-err { color:var(--neg); font-size:12.5px; min-height:1em; margin:6px 0 0; }
+  .cl-moi .cl-liens { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+  .cl-top .cl-l1 { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:8px; }
+  .cl-top .cl-l1 h3 { margin:0; }
+  .cl-rang { display:grid; grid-template-columns:38px minmax(0,1fr) auto; gap:10px; align-items:center; padding:9px 8px; border-top:1px solid var(--border); }
+  .cl-rang:first-child { border-top:0; }
+  .cl-rang .r { font-weight:800; color:var(--muted); text-align:center; font-variant-numeric:tabular-nums; }
+  .cl-rang .p { font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .cl-rang .p small { display:block; font-weight:500; color:var(--muted); font-size:11.5px; }
+  .cl-rang .v { font-weight:800; font-variant-numeric:tabular-nums; }
+  .cl-rang.moi { background:color-mix(in srgb, var(--accent) 12%, transparent); border-radius:10px; }
+  .cl-vide { color:var(--muted); font-size:13.5px; padding:14px 4px; }
+  .cl-avert { color:var(--muted); font-size:12px; margin:12px 2px 0; }
   /* Achats et ventes */
   .op-boite .op-tete { width:100%; display:flex; flex-wrap:wrap; gap:4px 12px; align-items:baseline; }
   .op-boite .op-tete span { color:var(--muted); font-size:13px; }
@@ -380,13 +405,13 @@
 <div class="topbar"><div class="in">
   <a class="logo" href="index.html" title="Retour à l'accueil"><svg class="logo-mpb" viewBox="0 0 100 100" width="36" height="36" aria-hidden="true"><defs><clipPath id="mpb-c"><circle cx="50" cy="50" r="40"/></clipPath></defs><circle cx="50" cy="50" r="40" style="fill:var(--l-fond)"/><g clip-path="url(#mpb-c)" style="stroke:var(--l-anneau)" stroke-opacity=".22" stroke-width="1"><path d="M10 20H90M10 30H90M10 40H90M10 50H90M10 60H90M10 70H90M10 80H90M20 10V90M30 10V90M40 10V90M50 10V90M60 10V90M70 10V90M80 10V90"/></g><circle cx="50" cy="50" r="40" fill="none" style="stroke:var(--l-anneau)" stroke-width="5"/><path d="M14 86 L38 60 L50 68 L81 25" fill="none" style="stroke:var(--l-fleche)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M93 8 L66 17 L86 37 Z" style="fill:var(--l-fleche)" stroke-linejoin="round"/><text x="50" y="59" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-weight="800" font-size="27" style="fill:var(--l-texte);stroke:var(--l-fond)" stroke-width="5" paint-order="stroke" letter-spacing="-.5">MPB</text></svg>Mon portefeuille</a>
   <nav></nav>
-  <div class="switch"><a href="index.html" title="Retour au menu principal">🏠 Home</a><a href="bourse.html">📈 Bourse</a><a href="crypto.html">🪙 Crypto</a><a class="on" href="portefeuille.html" aria-current="page">💼 Portefeuille</a><a href="macro.html">🌍 Macro</a><a href="cours/">Cours</a><a href="simulateur.html">🧮 Simulateur</a></div>
+  <div class="switch"><a href="index.html" title="Retour au menu principal">🏠 Home</a><a href="bourse.html">📈 Bourse</a><a href="crypto.html">🪙 Crypto</a><a class="on" href="portefeuille.html" aria-current="page">💼 Portefeuille</a><a href="macro.html">🌍 Macro</a><a href="cours/">Cours</a><a href="simulateur.html">🧮 Simulateur</a><a href="forum.html">💬 Forum</a></div>
   <div class="date" id="date"></div>
 </div></div>
 
 <main>
   <section id="resume">
-    <div class="tete"><div><h2>Mon portefeuille <span class="em">💼</span></h2><p class="aide">Valeur en euros, cours mis à jour toutes les minutes. Vos lignes restent enregistrées uniquement dans ce navigateur, elles ne sont envoyées nulle part.</p></div>
+    <div class="tete"><div><h2>Mon portefeuille <span class="em">💼</span></h2><p class="aide">Valeur en euros, cours mis à jour toutes les minutes. Vos lignes restent dans ce navigateur, et dans votre compte Google si vous êtes connecté. Personne d'autre ne les voit.</p></div>
       <div class="filtre" id="filtre"><button data-f="tout" class="on">Tout</button><button data-f="pea">PEA</button><button data-f="cto">Compte-titres</button><button data-f="crypto">Crypto</button></div></div>
     <div class="tuiles">
       <div class="card tuile"><div class="t">Valeur totale</div><div class="v" id="t-valeur">–</div><div class="s" id="t-lignes"></div></div>
@@ -481,6 +506,18 @@
       <div class="card tuile"><div class="t">Plus-value totale à l'objectif</div><div class="v" id="o-pv">–</div><div class="s" id="o-pvp"></div></div>
     </div>
     <div class="card obj-table" id="obj-table"></div>
+  </section>
+
+  <section id="classement">
+    <div class="tete"><div><h2>Classement <span class="em">🏆</span></h2><p class="aide">Les meilleures performances des membres qui ont choisi d'y participer. La performance est calculée par le site avec les vrais cours, jour après jour : les achats, les ventes et les prix d'achat ne la faussent pas. On ne voit qu'un pseudo et des pourcentages, jamais de montants ni de lignes.</p></div></div>
+    <div class="cl-grille">
+      <div class="card cl-moi" id="cl-moi"></div>
+      <div class="card cl-top">
+        <div class="cl-l1"><h3>Top 50</h3><div class="periodes" id="cl-per"><button type="button" data-p="mois" class="on">Ce mois-ci</button><button type="button" data-p="annee">Depuis janvier</button></div></div>
+        <div id="cl-liste"><div class="cl-vide">Chargement…</div></div>
+      </div>
+    </div>
+    <p class="cl-avert">Les performances passées ne préjugent pas des performances futures. Ce classement est un jeu entre membres, pas un conseil d'investissement. Chacun déclare lui-même ses lignes.</p>
   </section>
 </main>
 <footer>Cours TradingView · Page personnelle, à titre d'information uniquement, ne constitue pas un conseil d'investissement.</footer>
@@ -939,6 +976,80 @@ function afficherHistorique(){
   h.querySelectorAll("[data-annul]").forEach(b => b.onclick = () => annulerOp(b.dataset.annul));
 }
 
+// Classement entre membres (avec un compte Google, sur inscription volontaire)
+// Performance « pondérée dans le temps » : d'un jour noté au suivant, on regarde comment ont varié les cours
+// des lignes détenues la veille. Ajouter, vendre ou changer un prix d'achat ne change donc pas la performance.
+const CLE_CL = "ma-bourse-classement";
+let CL = (() => { try { const o = JSON.parse(localStorage.getItem(CLE_CL)); return o && typeof o === "object" ? o : {}; } catch (e) { return {}; } })();
+const ecrireCl = () => { try { localStorage.setItem(CLE_CL, JSON.stringify(CL)); } catch (e) {} };
+let CL_U = null, CL_DB = null, CL_PER = "mois", CL_LISTE = null, CL_LU = 0, CL_ENVOI = 0, CL_DERNIER = "";
+function perfDepuis(debut){
+  const J = lireJournal(), jours = Object.keys(J).filter(d => J[d] && J[d].h).sort();
+  let i0 = -1; jours.forEach((d, i) => { if (d <= debut) i0 = i; }); if (i0 < 0) i0 = 0;
+  if (jours.length - i0 < 2) return null;
+  let f = 1;
+  for (let i = i0; i < jours.length - 1; i++) {
+    const A = J[jours[i]].h, B = J[jours[i + 1]].h; let va = 0, vb = 0;
+    for (const tv in A) { const q = A[tv][0], pa = A[tv][1], pb = B[tv] && B[tv][1] > 0 ? B[tv][1] : pa; if (q > 0 && pa > 0) { va += q * pa; vb += q * pb; } }
+    if (va > 0) f *= vb / va;
+  }
+  return { pct: Math.round((f - 1) * 1e4) / 100, depuis: jours[i0], jours: jours.length - i0 };
+}
+function perfsClassement(){
+  const n = new Date();
+  return { mois: perfDepuis(jourISO(new Date(n.getFullYear(), n.getMonth(), 0))), annee: perfDepuis(jourISO(new Date(n.getFullYear(), 0, 0))),
+    moisCle: n.getFullYear() + "-" + String(n.getMonth() + 1).padStart(2, "0"), an: n.getFullYear() };
+}
+function majClassement(force){
+  if (!CL_U || !CL_DB || !CL.participe || !CL.pseudo) return;
+  const p = perfsClassement(), doc = { pseudo: CL.pseudo, mois: p.mois ? p.mois.pct : null, annee: p.annee ? p.annee.pct : null, moisCle: p.moisCle, an: p.an, jours: p.annee ? p.annee.jours : p.mois ? p.mois.jours : 0, maj: Date.now() };
+  const cle = JSON.stringify([doc.pseudo, doc.mois, doc.annee, doc.moisCle]);
+  if (!force && cle === CL_DERNIER && Date.now() - CL_ENVOI < 30 * 60e3) return;
+  CL_DERNIER = cle; CL_ENVOI = Date.now();
+  return CL_DB.collection("classement").doc(CL_U.uid).set(doc).then(() => { CL_LU = 0; chargerClassement(); }).catch(() => {});
+}
+function chargerClassement(){
+  if (!CL_U || !CL_DB) return;
+  if (CL_LISTE && Date.now() - CL_LU < 5 * 60e3) return afficherClassement();
+  CL_DB.collection("classement").limit(1000).get().then(r => { CL_LISTE = r.docs.map(d => ({ id: d.id, ...d.data() })); CL_LU = Date.now(); afficherClassement(); })
+    .catch(() => { CL_LISTE = null; document.getElementById("cl-liste").innerHTML = `<div class="cl-vide">Classement indisponible pour le moment.</div>`; });
+}
+function afficherClassement(){
+  const moi = document.getElementById("cl-moi"), liste = document.getElementById("cl-liste");
+  const c = window.MPB_COMPTE;
+  if (!c || !c.actif) { moi.innerHTML = `<h3>Participer</h3><p>Le classement fonctionne sur le site en ligne, avec un compte Google.</p>`; liste.innerHTML = `<div class="cl-vide">Disponible sur le site en ligne.</div>`; return; }
+  if (!CL_U) { moi.innerHTML = `<h3>Participer</h3><p>Connectez-vous avec Google pour voir le classement et, si vous le souhaitez, y participer avec un pseudo.</p><button class="btn" type="button" id="cl-connexion">Se connecter</button>`;
+    document.getElementById("cl-connexion").onclick = () => c.connexion(); liste.innerHTML = `<div class="cl-vide">Connectez-vous pour voir le classement.</div>`; return; }
+  const p = perfsClassement(), f = x => x ? `<b class="${sig(x.pct)}">${pct(x.pct)}</b>` : `<b>–</b>`;
+  let h = `<h3>Ma performance</h3><div class="cl-perfs"><div><span>Ce mois-ci</span>${f(p.mois)}</div><div><span>Depuis janvier</span>${f(p.annee)}</div></div>`;
+  if (!p.mois && !p.annee) h += `<p>Il faut au moins deux jours de suivi : revenez demain, la performance se calcule à chaque visite.</p>`;
+  if (CL.participe && !CL.modif) h += `<p>Vous participez sous le pseudo <b>${esc(CL.pseudo)}</b>. Seuls ce pseudo et vos pourcentages sont visibles par les membres connectés.</p><div class="cl-liens"><button class="btn sec" type="button" id="cl-renommer">Changer de pseudo</button><button class="btn sec" type="button" id="cl-retirer">Me retirer</button></div>`;
+  else h += `<p>${CL.modif ? "Nouveau pseudo :" : "Rejoignez le classement avec un pseudo (pas votre vrai nom). Seuls ce pseudo et vos pourcentages seront visibles par les membres connectés ; vous pouvez vous retirer à tout moment."}</p><div class="cl-form"><input id="cl-pseudo" maxlength="20" placeholder="Votre pseudo" value="${esc(CL.pseudo || "")}" autocomplete="off"><button class="btn" type="button" id="cl-ok">${CL.modif ? "Enregistrer" : "Participer"}</button>${CL.modif ? `<button class="btn sec" type="button" id="cl-annuler">Annuler</button>` : ""}</div><div class="cl-err" id="cl-err"></div>`;
+  moi.innerHTML = h;
+  const ok = document.getElementById("cl-ok");
+  if (ok) ok.onclick = () => { const v = document.getElementById("cl-pseudo").value.trim().replace(/\s+/g, " ");
+    if (!/^[\p{L}\p{N} _.\-]{2,20}$/u.test(v)) { document.getElementById("cl-err").textContent = "De 2 à 20 caractères : lettres, chiffres, espace, point, tiret."; return; }
+    if ((CL_LISTE || []).some(x => x.id !== CL_U.uid && String(x.pseudo).toLowerCase() === v.toLowerCase())) { document.getElementById("cl-err").textContent = "Ce pseudo est déjà pris."; return; }
+    CL = { participe: true, pseudo: v }; ecrireCl(); afficherClassement(); majClassement(true); };
+  const an = document.getElementById("cl-annuler"); if (an) an.onclick = () => { delete CL.modif; afficherClassement(); };
+  const rn = document.getElementById("cl-renommer"); if (rn) rn.onclick = () => { CL.modif = true; afficherClassement(); document.getElementById("cl-pseudo").focus(); };
+  const rt = document.getElementById("cl-retirer"); if (rt) rt.onclick = () => { if (!confirm("Vous retirer du classement ? Votre pseudo et vos pourcentages seront effacés.")) return;
+    CL = {}; ecrireCl(); CL_DERNIER = ""; CL_DB.collection("classement").doc(CL_U.uid).delete().then(() => { CL_LU = 0; chargerClassement(); }).catch(() => {}); afficherClassement(); };
+  // le top
+  if (!CL_LISTE) { liste.innerHTML = `<div class="cl-vide">Chargement…</div>`; return; }
+  const n = new Date(), mc = n.getFullYear() + "-" + String(n.getMonth() + 1).padStart(2, "0");
+  const lignes = CL_LISTE.filter(x => typeof x[CL_PER] === "number" && (CL_PER === "mois" ? x.moisCle === mc : x.an === n.getFullYear()))
+    .sort((a, b) => b[CL_PER] - a[CL_PER]);
+  const top = lignes.slice(0, 50), ici = lignes.findIndex(x => x.id === CL_U.uid);
+  const medaille = i => ["🥇", "🥈", "🥉"][i] || i + 1;
+  const ligne = (x, i) => `<div class="cl-rang${x.id === CL_U.uid ? " moi" : ""}"><span class="r">${medaille(i)}</span><span class="p">${esc(x.pseudo)}<small>suivi depuis ${x.jours || 1} jour${(x.jours || 1) > 1 ? "s" : ""}</small></span><span class="v ${sig(x[CL_PER])}">${pct(x[CL_PER])}</span></div>`;
+  liste.innerHTML = top.length ? top.map(ligne).join("") + (ici >= 50 ? `<div class="cl-vide">…</div>` + ligne(lignes[ici], ici) : "")
+    : `<div class="cl-vide">Personne n'est encore classé ${CL_PER === "mois" ? "ce mois-ci" : "cette année"}. Soyez le premier !</div>`;
+}
+document.querySelectorAll("#cl-per button").forEach(b => b.onclick = () => { CL_PER = b.dataset.p;
+  document.querySelectorAll("#cl-per button").forEach(x => x.classList.toggle("on", x === b)); afficherClassement(); });
+if (window.MPB_COMPTE) MPB_COMPTE.ecouter((u, db) => { CL_U = u; CL_DB = db; CL_LISTE = null; CL_LU = 0; afficherClassement(); if (u) { majClassement(true); chargerClassement(); } });
+
 // Objectifs de prix
 const CLE_OBJ = "ma-bourse-objectifs";
 let OBJ = (() => { try { const o = JSON.parse(localStorage.getItem(CLE_OBJ)); return o && typeof o === "object" && !Array.isArray(o) ? o : {}; } catch (e) { return {}; } })();
@@ -1089,6 +1200,9 @@ function noterJournal(){
   if (!LIGNES.length) return;
   const e = {};
   for (const k of ["tout", "cto", "pea", "crypto"]) { const sr = serie(k); if (k === "tout" && !sr) return; if (sr) e[k] = [Math.round(sr.points[sr.points.length - 1].v * 100) / 100, Math.round(sr.investi * 100) / 100]; }
+  // lignes détenues et cours du jour (en €), pour calculer une performance honnête (classement)
+  const h = {}; LIGNES.forEach(l => { const c = COURS[l.tv]; if (c && c.eur > 0) h[l.tv] = [+(((h[l.tv] || [0])[0] + l.qte).toFixed(10)), Math.round(c.eur * 1e4) / 1e4]; });
+  if (Object.keys(h).length) e.h = h;
   const J = lireJournal(), auj = jourISO();
   if (J[auj] && Date.now() - dernierJournal < 30 * 60e3 && JSON.stringify(Object.keys(J[auj])) === JSON.stringify(Object.keys(e))) return;
   // Tout premier jour : on ajoute la clôture d'hier (quantités actuelles × cours d'hier soir), pour avoir tout de suite une courbe
@@ -1100,6 +1214,8 @@ function noterJournal(){
   J[auj] = e; dernierJournal = Date.now();
   // on garde 5 ans au plus
   const jours = Object.keys(J).sort(); while (jours.length > 1830) delete J[jours.shift()];
+  // le détail des lignes n'est gardé que 400 jours (assez pour « depuis janvier »)
+  const limH = jourISO(new Date(Date.now() - 400 * 864e5)); jours.forEach(d => { if (d < limH && J[d] && J[d].h) delete J[d].h; });
   try { localStorage.setItem(CLE_JOURNAL, JSON.stringify(J)); } catch (err) {}
 }
 function serieJournal(compte){
@@ -1112,7 +1228,7 @@ function debutSaisie(){ const d = LIGNES.map(l => l.depuis).filter(Boolean).sort
 const NOMS_VUE = { tout: "Portefeuille total", cto: "Compte-titres", pea: "PEA", crypto: "Crypto" };
 function serieVue(k){ return PERIODE === "debut" ? (serie(k) && serieJournal(k)) : serie(k); }
 function afficherCourbes(){
-  noterJournal();
+  noterJournal(); majClassement();
   const petites = document.getElementById("petites");
   document.getElementById("note-g").textContent = PERIODE === "debut"
     ? "Valeur réelle de votre portefeuille, notée chaque jour où vous ouvrez le site (avec votre compte Google, ce journal vous suit sur tous vos écrans). Les jours sans visite sont reliés en ligne droite. Pointillés : montant investi."
@@ -1175,7 +1291,7 @@ liqM.onclick = editerLiq; liqM.onkeydown = e => { if (e.key === "Enter") editerL
 liqI.onkeydown = e => { if (e.key === "Enter") finLiq(true); else if (e.key === "Escape") finLiq(false); };
 liqI.onblur = () => { if (!liqI.hidden) finLiq(true); };
 afficherLiq();
-afficher(); deplier(false); majCours(); setInterval(majCours, 60000);
+afficher(); deplier(false); majCours(); setInterval(majCours, 60000); afficherClassement();
 majJour(); setInterval(majJour, 300000);
 </script>
 <script src="theme.js"></script>

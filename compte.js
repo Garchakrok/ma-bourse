@@ -9,7 +9,7 @@
   var chemin = location.pathname.toLowerCase();
   var nomFichier = (chemin.split("/").pop() || "index.html").replace(".html", "") || "index";
   var page = /\/cours\//.test(chemin) ? "cours" : nomFichier === "index" ? "accueil" : nomFichier;
-  var AVEC_CHOIX = ["accueil", "bourse", "crypto", "portefeuille", "macro", "simulateur", "personnaliser", "cours"];
+  var AVEC_CHOIX = ["accueil", "bourse", "crypto", "portefeuille", "macro", "simulateur", "personnaliser", "cours", "forum"];
   function lireApp() {
     var a = null; try { a = JSON.parse(localStorage.getItem("ma-bourse-apparence")); } catch (e) {}
     if (!a || typeof a !== "object") a = {};
@@ -129,7 +129,7 @@
       x.insertAdjacentHTML("beforeend", html); k++;
     });
     // Grands dessins dans les en-têtes de section qui n'ont rien à droite
-    var t = document.querySelectorAll("main .tete"), n = 0, depart = ["bourse", "crypto", "portefeuille", "macro", "simulateur", "personnaliser"].indexOf(page) * 3;
+    var t = document.querySelectorAll("main .tete"), n = 0, depart = ["bourse", "crypto", "portefeuille", "macro", "simulateur", "personnaliser", "forum"].indexOf(page) * 3;
     Array.prototype.forEach.call(t, function (x) {
       if (x.children.length !== 1 || x.querySelector("button, input, select, a, .griffon-coin") || x.querySelector("#titre-detail")) return;
       return; // remplacés par les grands schémas derrière les cartes
@@ -158,7 +158,7 @@
     if (!main || page === "accueil" || page === "cours" || page === "mentions-legales" || page === "confidentialite") return;
     var fond = document.createElement("div"); fond.className = "fond-schemas"; fond.setAttribute("aria-hidden", "true");
     main.insertBefore(fond, main.firstChild);
-    var depart = ["bourse", "crypto", "portefeuille", "macro", "simulateur", "personnaliser"].indexOf(page) * 2, dernier = "";
+    var depart = ["bourse", "crypto", "portefeuille", "macro", "simulateur", "personnaliser", "forum"].indexOf(page) * 2, dernier = "";
     // Cherche les zones vides de la page (ni carte, ni texte, ni bouton) et y pose les schémas :
     // la plus grande partie se voit, un bord passe sous une carte (effet « easter egg »)
     var CASE = 20, LS = 440, HS = 310;
@@ -218,7 +218,7 @@
 // Les données restent aussi dans le navigateur (localStorage) : le site marche sans compte.
 (function () {
   var DONNEES = ["ma-bourse-portefeuille", "ma-bourse-objectifs", "ma-bourse-liquidites", "ma-bourse-mouvements", "ma-bourse-valeurs", "ma-bourse-cryptos"];
-  var CLES = DONNEES.concat(["ma-bourse-apparence", "ma-bourse-journal"]); // l'apparence est sauvegardée aussi, mais ne compte pas comme « données »
+  var CLES = DONNEES.concat(["ma-bourse-apparence", "ma-bourse-journal", "ma-bourse-classement"]); // l'apparence est sauvegardée aussi, mais ne compte pas comme « données »
   var CLE_MAJ = "ma-bourse-maj", VERSION_SDK = "10.14.1";
   var config = window.FIREBASE_CONFIG;
   var enLigne = /^https?:$/.test(location.protocol);
@@ -256,7 +256,7 @@
     } catch (e) {}
     applique = false;
   }
-  function viderLocal() { applique = true; try { DONNEES.concat([CLE_MAJ, "ma-bourse-journal"]).forEach(function (k) { removeOrig.call(ls, k); }); } catch (e) {} applique = false; }
+  function viderLocal() { applique = true; try { DONNEES.concat([CLE_MAJ, "ma-bourse-journal", "ma-bourse-classement"]).forEach(function (k) { removeOrig.call(ls, k); }); } catch (e) {} applique = false; }
 
   // 2. Interface : bouton / menu du compte
   var zone, menu;
@@ -321,8 +321,16 @@
       });
     return pret;
   }
+  // Pour les autres scripts (classement) : être prévenu de la connexion
+  var abonnes = [];
+  window.MPB_COMPTE = {
+    ecouter: function (cb) { abonnes.push(cb); if (db) cb(utilisateur, db); },
+    connexion: function () { connexion(); },
+    actif: !!(config && enLigne)
+  };
   function surChangement(u) {
     utilisateur = u || null; rendre(); fermerMenu();
+    abonnes.forEach(function (cb) { try { cb(utilisateur, db); } catch (e) {} });
     if (!u) return;
     etat("envoi");
     db.collection("portefeuilles").doc(u.uid).get().then(function (doc) {
@@ -363,9 +371,10 @@
     if (etatSync === "envoi") { envoyer(); setTimeout(fin, 800); } else fin();
   }
   function supprimer() {
-    if (!confirm("Supprimer définitivement votre compte et toutes vos données enregistrées en ligne (lignes, objectifs, liquidités, liste de valeurs) ? Cette action est irréversible.")) return;
+    if (!confirm("Supprimer définitivement votre compte et toutes vos données enregistrées en ligne (lignes, objectifs, liquidités, liste de valeurs, place au classement) ? Cette action est irréversible.")) return;
     var u = firebase.auth().currentUser; if (!u) return;
-    db.collection("portefeuilles").doc(u.uid).delete()
+    db.collection("classement").doc(u.uid).delete().catch(function () {})
+      .then(function () { return db.collection("portefeuilles").doc(u.uid).delete(); })
       .then(function () { return u.delete().catch(function (e) {
         if (e && e.code === "auth/requires-recent-login") return u.reauthenticateWithPopup(new firebase.auth.GoogleAuthProvider()).then(function () { return u.delete(); });
         throw e; }); })

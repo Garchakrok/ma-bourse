@@ -212,6 +212,7 @@
 
   /* Barre des pages au même endroit sur tout le site : centrée en haut de l'écran (grands écrans) */
   @media (min-width:1240px) { header.enveloppe { position:relative; max-width:1500px; padding-left:32px; padding-right:32px; } header.enveloppe nav.selecteur { position:absolute; left:50%; top:16px; transform:translateX(-50%); z-index:2; font-size:13.5px; } header.enveloppe nav.selecteur a { padding:5px 10px; } }
+  @media (min-width:1240px) and (max-width:1399px) { header.enveloppe nav.selecteur { font-size:13px; } header.enveloppe nav.selecteur a { padding:5px 8px; } header.enveloppe nav.selecteur .k { min-width:16px; height:16px; } }
 
   /* Téléphone : barre des pages de la même taille que sur les autres pages */
   @media (max-width:700px) { header.enveloppe nav.selecteur { font-size:12.5px; } header.enveloppe nav.selecteur a { padding:5px 9px; } header.enveloppe .btn-compte span { display:none; } header.enveloppe .btn-compte { padding:0 12px; min-height:40px; } }
@@ -373,6 +374,7 @@
     <a href="macro.html"><span class="k">4</span>Macro</a>
     <a href="cours/"><span class="k">5</span>Cours</a>
     <a href="simulateur.html"><span class="k">6</span>Simulateur</a>
+    <a href="forum.html"><span class="k">7</span>Forum</a>
   </nav>
   <div class="droite">
     <div class="date" id="date"></div>

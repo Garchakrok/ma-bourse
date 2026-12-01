@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forum · Ma Petite Bourse</title>
+<meta name="description" content="Le forum de Ma Petite Bourse : posez vos questions sur la bourse, les ETF, la crypto et l'économie, entre membres.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml"><link rel="icon" href="favicon.ico?v=2" sizes="any"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=2"><meta name="theme-color" content="#0a0a0b">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#0a0a0b; --card:#111113; --card2:#111113; --text:#ededed; --muted:#9b9ba1; --faint:#6b6b72;
+    --accent:#f5a524; --accent2:#f5a524; --accent3:#f5a524; --border:rgba(255,255,255,.08); --border2:color-mix(in srgb, var(--accent) 45%, transparent);
+    --pos:#22c55e; --neg:#ef4444; --radius:6px; --mono:"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  * { box-sizing:border-box; }
+  [hidden] { display:none !important; }
+  body { margin:0; font-family:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--text); background:var(--bg); -webkit-font-smoothing:antialiased; }
+  .topbar { position:sticky; top:0; z-index:50; backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-bottom:1px solid var(--border); }
+  .topbar .in { max-width:1500px; margin:0 auto; padding:14px 32px; display:flex; align-items:center; gap:28px; }
+  .logo { display:flex; align-items:center; gap:10px; font-weight:800; font-size:18px; letter-spacing:-.02em; white-space:nowrap; color:var(--text); text-decoration:none; }
+  .logo i { width:30px; height:30px; display:grid; place-items:center; font-style:normal; }
+  nav { display:flex; gap:4px; flex:1; overflow-x:auto; }
+  .switch { display:flex; padding:3px; white-space:nowrap; flex:none; }
+  .switch a { color:var(--muted); text-decoration:none; font-weight:600; padding:5px 11px; }
+  .date { color:var(--muted); white-space:nowrap; }
+  main { padding:6px 32px 40px; max-width:1100px; margin:0 auto; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); position:relative; }
+  footer { color:var(--faint); font-size:12px; text-align:center; padding:30px 20px; border-top:1px solid var(--border); margin-top:40px; }
+  @media (max-width:700px) { .topbar .in { padding:12px 16px; gap:12px; flex-wrap:wrap; } main { padding:6px 16px 32px; } .date { display:none; } }
+  /* ----- Page Forum ----- */
+  .intro { margin:30px 0 18px; display:flex; justify-content:space-between; gap:16px; align-items:flex-end; flex-wrap:wrap; }
+  .intro h1 { margin:0; font-size:32px; letter-spacing:-.02em; }
+  .intro p { margin:8px 0 0; color:var(--muted); font-size:15px; line-height:1.6; max-width:720px; }
+  .btn { display:inline-flex; align-items:center; gap:8px; min-height:42px; padding:0 18px; border-radius:10px; border:0; background:var(--accent); color:#fff; font:700 14.5px "Inter", system-ui, sans-serif; cursor:pointer; text-decoration:none; }
+  html[data-theme="terminal"] .btn, html[data-theme="neon"] .btn, html[data-theme="ocean"] .btn, html[data-theme="vert"] .btn { color:#0a0a0b; }
+  .btn.sec { background:transparent; color:var(--text); border:1px solid var(--border2); }
+  .btn:disabled { opacity:.5; cursor:default; }
+  .lien { background:none; border:0; padding:0; color:var(--muted); font:500 13px "Inter", system-ui, sans-serif; cursor:pointer; text-decoration:underline; text-underline-offset:2px; }
+  .lien:hover { color:var(--text); }
+  .grille { display:grid; grid-template-columns:minmax(0,1fr) 280px; gap:18px; align-items:start; }
+  @media (max-width:900px) { .grille { grid-template-columns:1fr; } }
+  .cats { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px; }
+  .cats button { border:1px solid var(--border); background:var(--card); color:var(--muted); border-radius:999px; padding:7px 13px; font:600 13px "Inter", system-ui, sans-serif; cursor:pointer; }
+  .cats button.on { border-color:var(--accent); color:var(--text); box-shadow:0 0 0 2px color-mix(in srgb, var(--accent) 22%, transparent); }
+  .sujets .sujet { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:4px 14px; padding:14px 18px; border-top:1px solid var(--border); text-decoration:none; color:var(--text); }
+  .sujets .sujet:first-child { border-top:0; }
+  .sujets .sujet:hover { background:color-mix(in srgb, var(--accent) 6%, transparent); }
+  .sujet .t { font-weight:700; font-size:15.5px; overflow-wrap:anywhere; }
+  .sujet .m { color:var(--muted); font-size:12.5px; }
+  .sujet .n { grid-row:1 / 3; grid-column:2; align-self:center; text-align:center; color:var(--muted); font-size:12px; }
+  .sujet .n b { display:block; font-size:18px; color:var(--text); }
+  .badge { display:inline-block; font-size:11px; font-weight:700; padding:2px 8px; border-radius:20px; background:color-mix(in srgb, var(--accent) 15%, transparent); color:var(--text); margin-right:6px; }
+  .vide { padding:30px 20px; color:var(--muted); text-align:center; font-size:14.5px; line-height:1.6; }
+  .cote .card { padding:16px 18px; margin-bottom:14px; }
+  .cote h3 { margin:0 0 8px; font-size:15px; }
+  .cote ul { margin:0; padding-left:18px; color:var(--muted); font-size:13.5px; line-height:1.6; }
+  .cote p { color:var(--muted); font-size:13.5px; line-height:1.55; margin:0; }
+  .form { padding:18px; margin-bottom:16px; display:flex; flex-direction:column; gap:10px; }
+  .form label { display:flex; flex-direction:column; gap:5px; color:var(--muted); font-size:12.5px; }
+  .form input, .form select, .form textarea { background:var(--bg); border:1px solid var(--border2); color:var(--text); border-radius:10px; padding:10px 12px; font:14.5px "Inter", system-ui, sans-serif; }
+  .form textarea { min-height:120px; resize:vertical; line-height:1.5; }
+  .form .ligne { display:flex; gap:10px; flex-wrap:wrap; }
+  .form .ligne > * { flex:1; min-width:160px; }
+  .form .bas { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .form .err { color:var(--neg); font-size:13px; }
+  .retour { display:inline-block; margin:22px 0 4px; color:var(--muted); text-decoration:none; font-size:14px; }
+  .retour:hover { color:var(--text); }
+  .fil h1 { font-size:26px; margin:6px 0 4px; letter-spacing:-.01em; overflow-wrap:anywhere; }
+  .msg { padding:16px 18px; margin-bottom:10px; }
+  .msg .qui { display:flex; gap:10px; align-items:baseline; flex-wrap:wrap; margin-bottom:8px; }
+  .msg .qui b { font-size:14.5px; }
+  .msg .qui span { color:var(--muted); font-size:12.5px; }
+  .msg .qui .actions { margin-left:auto; display:flex; gap:12px; }
+  .msg .texte { font-size:15px; line-height:1.65; overflow-wrap:anywhere; }
+  .msg.premier { border-color:var(--border2); }
+  .connexion { padding:28px; text-align:center; }
+  .connexion p { color:var(--muted); margin:8px 0 18px; line-height:1.6; }
+  .avert { color:var(--faint); font-size:12px; margin-top:18px; line-height:1.5; }
+</style>
+<script src="compte-config.js"></script>
+<script src="compte.js"></script>
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<div class="topbar"><div class="in">
+  <a class="logo" href="index.html" title="Retour à l'accueil"><svg class="logo-mpb" viewBox="0 0 100 100" width="36" height="36" aria-hidden="true"><defs><clipPath id="mpb-c"><circle cx="50" cy="50" r="40"/></clipPath></defs><circle cx="50" cy="50" r="40" style="fill:var(--l-fond)"/><g clip-path="url(#mpb-c)" style="stroke:var(--l-anneau)" stroke-opacity=".22" stroke-width="1"><path d="M10 20H90M10 30H90M10 40H90M10 50H90M10 60H90M10 70H90M10 80H90M20 10V90M30 10V90M40 10V90M50 10V90M60 10V90M70 10V90M80 10V90"/></g><circle cx="50" cy="50" r="40" fill="none" style="stroke:var(--l-anneau)" stroke-width="5"/><path d="M14 86 L38 60 L50 68 L81 25" fill="none" style="stroke:var(--l-fleche)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M93 8 L66 17 L86 37 Z" style="fill:var(--l-fleche)" stroke-linejoin="round"/><text x="50" y="59" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-weight="800" font-size="27" style="fill:var(--l-texte);stroke:var(--l-fond)" stroke-width="5" paint-order="stroke" letter-spacing="-.5">MPB</text></svg>Ma Petite Bourse</a>
+  <nav></nav>
+  <div class="switch"><a href="index.html">Accueil</a><a href="bourse.html">Bourse</a><a href="crypto.html">Crypto</a><a href="portefeuille.html">Portefeuille</a><a href="macro.html">Macro</a><a href="cours/">Cours</a><a href="simulateur.html">Simulateur</a><a class="on" href="forum.html" aria-current="page">Forum</a></div>
+  <div class="date" id="date"></div>
+</div></div>
+
+<main id="app">
+  <div class="vide">Chargement du forum…</div>
+</main>
+<footer>Ma Petite Bourse · <a href="confidentialite.html" style="color:inherit">Confidentialité</a> · <a href="mentions-legales.html" style="color:inherit">Mentions légales</a></footer>
+
+<script>
+document.getElementById("date").textContent = new Date().toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" }).replace(/^./, c => c.toUpperCase());
+// Forum réservé aux membres connectés avec Google. Données dans Firestore :
+//   forum_sujets/{id} : titre, texte, cat, uid, pseudo, cree, dernier, nb (réponses)
+//   forum_sujets/{id}/messages/{id} : texte, uid, pseudo, cree
+//   forum_signalements/{id} : sujet, message, uid, cree   (lus par l'administrateur dans la console Firebase)
+const $ = id => document.getElementById(id), app = $("app");
+const esc = t => String(t == null ? "" : t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const texte = t => esc(t).replace(/\n{3,}/g, "\n\n").replace(/\n/g, "<br>");
+const CATS = [["debuter", "Débuter"], ["actions", "Actions et ETF"], ["crypto", "Crypto"], ["economie", "Économie"], ["site", "Le site"]];
+const nomCat = k => (CATS.find(c => c[0] === k) || [, "Divers"])[1];
+let U = null, DB = null, ADMIN = false, CAT = "", SUJETS = null;
+const quand = ts => { const d = ts && ts.toDate ? ts.toDate() : null; if (!d) return "à l'instant";
+  const s = (Date.now() - d) / 1000; if (s < 60) return "à l'instant"; if (s < 3600) return "il y a " + Math.floor(s / 60) + " min"; if (s < 86400) return "il y a " + Math.floor(s / 3600) + " h";
+  return d.toLocaleDateString("fr-FR", { day: "numeric", month: "short", year: d.getFullYear() === new Date().getFullYear() ? undefined : "numeric" }); };
+// Pseudo : le même que pour le classement du portefeuille
+const CLE_P = "ma-bourse-classement";
+const lirePseudo = () => { try { return (JSON.parse(localStorage.getItem(CLE_P)) || {}).pseudo || ""; } catch (e) { return ""; } };
+function garderPseudo(p){ let o = {}; try { o = JSON.parse(localStorage.getItem(CLE_P)) || {}; } catch (e) {} o.pseudo = p; try { localStorage.setItem(CLE_P, JSON.stringify(o)); } catch (e) {} }
+const pseudoOk = p => /^[\p{L}\p{N} _.\-]{2,20}$/u.test(p);
+const champPseudo = () => lirePseudo() ? "" : `<label>Votre pseudo (visible par les membres, pas votre vrai nom)<input id="f-pseudo" maxlength="20" autocomplete="off"></label>`;
+function pseudoSaisi(err){ const p = lirePseudo(); if (p) return p; const v = ($("f-pseudo").value || "").trim().replace(/\s+/g, " ");
+  if (!pseudoOk(v)) { err.textContent = "Choisissez un pseudo de 2 à 20 caractères (lettres, chiffres, espace, point, tiret)."; return null; } garderPseudo(v); return v; }
+const FV = () => firebase.firestore.FieldValue;
+
+const cote = `<aside class="cote">
+  <div class="card"><h3>Les règles du forum</h3><ul>
+    <li>Respect et bienveillance : tout le monde a débuté un jour.</li>
+    <li>Pas de publicité, de parrainage ni de lien d'affiliation.</li>
+    <li>Pas de promesse de gain ni de « signal » d'achat à suivre.</li>
+    <li>Ne partagez pas d'informations personnelles (adresse, téléphone, comptes).</li>
+    <li>Un message vous gêne ? Utilisez « Signaler ».</li></ul></div>
+  <div class="card"><p>Les échanges sont des avis entre membres, pas des conseils en investissement. Investir comporte un risque de perte en capital.</p></div>
+</aside>`;
+
+function route(){ if (!U) return pageConnexion(); const m = location.hash.match(/^#s=([\w-]+)$/); m ? pageSujet(m[1]) : pageListe(); }
+window.addEventListener("hashchange", route);
+
+function pageConnexion(){
+  const c = window.MPB_COMPTE;
+  app.innerHTML = `<div class="intro"><div><h1>Forum</h1><p>Posez vos questions et partagez vos découvertes sur la bourse, les ETF, la crypto et l'économie.</p></div></div>
+    <div class="card connexion"><b style="font-size:18px">Le forum est réservé aux membres</b><p>${c && c.actif ? "Connectez-vous avec votre compte Google pour lire les discussions et y participer. Vous écrirez sous un pseudo, jamais sous votre vrai nom." : "Le forum fonctionne sur le site en ligne, avec un compte Google."}</p>${c && c.actif ? `<button class="btn" id="co">Se connecter avec Google</button>` : ""}</div>`;
+  if ($("co")) $("co").onclick = () => c.connexion();
+}
+
+function pageListe(){
+  app.innerHTML = `<div class="intro"><div><h1>Forum</h1><p>Posez vos questions et partagez vos découvertes. Ici, aucune question n'est bête.</p></div><button class="btn" id="nouveau">+ Nouvelle discussion</button></div>
+  <div class="grille"><div>
+    <div class="card form" id="f-nouveau" hidden>
+      <div class="ligne"><label>Titre<input id="f-titre" maxlength="120" placeholder="ex. Par quel ETF commencer avec 50 € par mois ?"></label>
+      <label style="flex:0 0 180px">Catégorie<select id="f-cat">${CATS.map(c => `<option value="${c[0]}">${c[1]}</option>`).join("")}</select></label></div>
+      ${champPseudo()}
+      <label>Votre message<textarea id="f-texte" maxlength="4000" placeholder="Expliquez votre question, avec le plus de détails possible."></textarea></label>
+      <div class="bas"><button class="btn" id="f-publier">Publier</button><button class="btn sec" id="f-annuler">Annuler</button><span class="err" id="f-err"></span></div>
+    </div>
+    <div class="cats" id="cats"><button data-c="" class="${CAT ? "" : "on"}">Tout</button>${CATS.map(c => `<button data-c="${c[0]}" class="${CAT === c[0] ? "on" : ""}">${c[1]}</button>`).join("")}</div>
+    <div class="card sujets" id="sujets"><div class="vide">Chargement…</div></div>
+  </div>${cote}</div>`;
+  $("nouveau").onclick = () => { $("f-nouveau").hidden = false; $("f-titre").focus(); };
+  $("f-annuler").onclick = () => { $("f-nouveau").hidden = true; };
+  $("f-publier").onclick = publierSujet;
+  document.querySelectorAll("#cats button").forEach(b => b.onclick = () => { CAT = b.dataset.c; document.querySelectorAll("#cats button").forEach(x => x.classList.toggle("on", x === b)); listeSujets(); });
+  chargerSujets();
+}
+function chargerSujets(){
+  DB.collection("forum_sujets").orderBy("dernier", "desc").limit(200).get()
+    .then(r => { SUJETS = r.docs.map(d => ({ id: d.id, ...d.data() })); listeSujets(); })
+    .catch(() => { $("sujets").innerHTML = `<div class="vide">Le forum n'est pas disponible pour le moment.</div>`; });
+}
+function listeSujets(){
+  const z = $("sujets"); if (!z || !SUJETS) return;
+  const l = SUJETS.filter(s => !CAT || s.cat === CAT);
+  z.innerHTML = l.length ? l.map(s => `<a class="sujet" href="#s=${s.id}"><span class="t">${esc(s.titre)}</span><span class="n"><b>${s.nb || 0}</b>réponse${(s.nb || 0) > 1 ? "s" : ""}</span><span class="m"><span class="badge">${nomCat(s.cat)}</span>par ${esc(s.pseudo)} · ${quand(s.dernier)}</span></a>`).join("")
+    : `<div class="vide">Aucune discussion ${CAT ? "dans cette catégorie " : ""}pour l'instant.<br>Lancez la première avec « Nouvelle discussion » !</div>`;
+}
+function publierSujet(){
+  const err = $("f-err"), titre = $("f-titre").value.trim(), t = $("f-texte").value.trim(), cat = $("f-cat").value;
+  err.textContent = "";
+  if (titre.length < 5) { err.textContent = "Le titre est trop court."; return; }
+  if (t.length < 2) { err.textContent = "Écrivez votre message."; return; }
+  const pseudo = pseudoSaisi(err); if (!pseudo) return;
+  $("f-publier").disabled = true;
+  DB.collection("forum_sujets").add({ titre, texte: t, cat, uid: U.uid, pseudo, cree: FV().serverTimestamp(), dernier: FV().serverTimestamp(), nb: 0 })
+    .then(ref => { location.hash = "#s=" + ref.id; })
+    .catch(() => { err.textContent = "Publication impossible pour le moment."; $("f-publier").disabled = false; });
+}
+
+function pageSujet(id){
+  app.innerHTML = `<a class="retour" href="#">← Toutes les discussions</a><div class="grille"><div class="fil" id="fil"><div class="vide">Chargement…</div></div>${cote}</div>`;
+  const ref = DB.collection("forum_sujets").doc(id);
+  Promise.all([ref.get(), ref.collection("messages").orderBy("cree").limit(500).get()]).then(([d, r]) => {
+    if (!d.exists) { $("fil").innerHTML = `<div class="card vide">Cette discussion n'existe plus.</div>`; return; }
+    const s = d.data(), msgs = r.docs.map(x => ({ id: x.id, ...x.data() }));
+    const peutSuppr = uid => uid === U.uid || ADMIN;
+    const bloc = (m, premier) => `<div class="card msg${premier ? " premier" : ""}"><div class="qui"><b>${esc(m.pseudo)}</b><span>${quand(m.cree)}</span><span class="actions">`
+      + `<button class="lien" data-sig="${premier ? "" : m.id}">Signaler</button>${peutSuppr(m.uid) ? `<button class="lien" data-sup="${premier ? "" : m.id}">Supprimer</button>` : ""}</span></div><div class="texte">${texte(m.texte)}</div></div>`;
+    $("fil").innerHTML = `<span class="badge">${nomCat(s.cat)}</span><h1>${esc(s.titre)}</h1>` + bloc(s, true) + msgs.map(m => bloc(m, false)).join("")
+      + `<div class="card form"><b>Répondre</b>${champPseudo()}<label>Votre réponse<textarea id="f-texte" maxlength="4000"></textarea></label><div class="bas"><button class="btn" id="f-repondre">Publier ma réponse</button><span class="err" id="f-err"></span></div></div>
+      <p class="avert">Les messages sont des avis personnels de membres, pas des conseils en investissement.</p>`;
+    document.querySelectorAll("[data-sig]").forEach(b => b.onclick = () => signaler(id, b.dataset.sig, b));
+    document.querySelectorAll("[data-sup]").forEach(b => b.onclick = () => supprimer(ref, b.dataset.sup));
+    $("f-repondre").onclick = () => {
+      const err = $("f-err"), t = $("f-texte").value.trim(); err.textContent = "";
+      if (t.length < 2) { err.textContent = "Écrivez votre réponse."; return; }
+      const pseudo = pseudoSaisi(err); if (!pseudo) return;
+      $("f-repondre").disabled = true;
+      const lot = DB.batch();
+      lot.set(ref.collection("messages").doc(), { texte: t, uid: U.uid, pseudo, cree: FV().serverTimestamp() });
+      lot.update(ref, { nb: FV().increment(1), dernier: FV().serverTimestamp() });
+      lot.commit().then(() => pageSujet(id)).catch(() => { err.textContent = "Publication impossible pour le moment."; $("f-repondre").disabled = false; });
+    };
+  }).catch(() => { $("fil").innerHTML = `<div class="card vide">Discussion indisponible pour le moment.</div>`; });
+}
+function signaler(sujet, message, b){
+  if (!confirm("Signaler ce message à l'équipe du site ? Il sera relu et retiré s'il ne respecte pas les règles.")) return;
+  DB.collection("forum_signalements").add({ sujet, message: message || "", uid: U.uid, cree: FV().serverTimestamp() })
+    .then(() => { b.textContent = "Signalé ✓"; b.disabled = true; }).catch(() => alert("Signalement impossible pour le moment."));
+}
+function supprimer(ref, message){
+  if (!confirm(message ? "Supprimer ce message ?" : "Supprimer toute la discussion ?")) return;
+  if (!message) return ref.delete().then(() => { location.hash = ""; }).catch(() => alert("Suppression impossible."));
+  const lot = DB.batch(); lot.delete(ref.collection("messages").doc(message)); lot.update(ref, { nb: FV().increment(-1) });
+  lot.commit().then(() => pageSujet(ref.id)).catch(() => alert("Suppression impossible."));
+}
+
+if (window.MPB_COMPTE && MPB_COMPTE.actif) {
+  MPB_COMPTE.ecouter((u, db) => { U = u; DB = db; ADMIN = false;
+    if (u) db.collection("admins").doc(u.uid).get().then(d => { ADMIN = d.exists; if (ADMIN) route(); }).catch(() => {});
+    route(); });
+} else route();
+</script>
+<script src="theme.js"></script>
+</body>
+</html>
