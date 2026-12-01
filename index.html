@@ -15,9 +15,9 @@
 <script>
 // Ambiance de l'accueil (thème + cahier), appliquée avant l'affichage pour éviter un flash
 (function () {
-  var t = "doux", c = "1";
+  var t = "clair", c = "1";
   try { t = localStorage.getItem("ma-bourse-theme") || t; c = localStorage.getItem("ma-bourse-cahier") || c; } catch (e) {}
-  if (!/^(doux|terminal|neon|clair|ocean|vert)$/.test(t)) t = "doux";
+  if (!/^(doux|terminal|neon|clair|ocean|vert)$/.test(t)) t = "clair";
   document.documentElement.setAttribute("data-accueil", t);
   document.documentElement.classList.toggle("cahier", c === "1");
 })();
@@ -302,7 +302,7 @@
 <main class="enveloppe">
   <div class="barre-theme" id="ambiance">
     <span class="lab" id="lab-theme">Thème</span>
-    <div class="themes" role="radiogroup" aria-labelledby="lab-theme"><button type="button" data-t="doux" role="radio" aria-label="Doux" title="Doux"><span class="rond" style="background:linear-gradient(135deg,#eef5f1 50%,#0e7a60 50%)"></span></button><button type="button" data-t="terminal" role="radio" aria-label="Terminal" title="Terminal"><span class="rond" style="background:linear-gradient(135deg,#0a0a0b 50%,#f5a524 50%)"></span></button><button type="button" data-t="neon" role="radio" aria-label="Néon" title="Néon"><span class="rond" style="background:linear-gradient(135deg,#07040f 40%,#ff2bd6 40%,#ff2bd6 70%,#00e5ff 70%)"></span></button><button type="button" data-t="clair" role="radio" aria-label="Clair" title="Clair"><span class="rond" style="background:linear-gradient(135deg,#f6f0e4 50%,#b45309 50%)"></span></button><button type="button" data-t="ocean" role="radio" aria-label="Océan" title="Océan"><span class="rond" style="background:linear-gradient(135deg,#06111f 50%,#2dd4bf 50%)"></span></button><button type="button" data-t="vert" role="radio" aria-label="Vert" title="Vert"><span class="rond" style="background:linear-gradient(135deg,#010603 50%,#39ff88 50%)"></span></button></div>
+    <div class="themes" role="radiogroup" aria-labelledby="lab-theme"><button type="button" data-t="clair" role="radio" aria-label="Clair" title="Clair"><span class="rond" style="background:linear-gradient(135deg,#f6f0e4 50%,#b45309 50%)"></span></button><button type="button" data-t="doux" role="radio" aria-label="Doux" title="Doux"><span class="rond" style="background:linear-gradient(135deg,#eef5f1 50%,#0e7a60 50%)"></span></button><button type="button" data-t="ocean" role="radio" aria-label="Océan" title="Océan"><span class="rond" style="background:linear-gradient(135deg,#06111f 50%,#2dd4bf 50%)"></span></button><button type="button" data-t="terminal" role="radio" aria-label="Terminal" title="Terminal"><span class="rond" style="background:linear-gradient(135deg,#0a0a0b 50%,#f5a524 50%)"></span></button><button type="button" data-t="neon" role="radio" aria-label="Néon" title="Néon"><span class="rond" style="background:linear-gradient(135deg,#07040f 40%,#ff2bd6 40%,#ff2bd6 70%,#00e5ff 70%)"></span></button><button type="button" data-t="vert" role="radio" aria-label="Vert" title="Vert"><span class="rond" style="background:linear-gradient(135deg,#010603 50%,#39ff88 50%)"></span></button></div>
     <span class="sep" aria-hidden="true"></span>
     <button type="button" class="cahier-bascule" id="cahier-bascule" role="switch" aria-checked="true">
       <span class="interr" aria-hidden="true"><i></i></span>Cahier

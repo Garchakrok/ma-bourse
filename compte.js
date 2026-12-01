@@ -1,7 +1,7 @@
 // Thème choisi sur l'accueil (terminal, néon, clair, océan), appliqué avant l'affichage
 (function () {
-  var t = "terminal"; try { t = localStorage.getItem("ma-bourse-theme") || t; } catch (e) {}
-  if (!/^(terminal|neon|clair|ocean|vert)$/.test(t)) t = "terminal";
+  var t = "clair"; try { t = localStorage.getItem("ma-bourse-theme") || t; } catch (e) {}
+  if (!/^(terminal|neon|clair|ocean|vert)$/.test(t)) t = "clair";
   document.documentElement.setAttribute("data-theme", t);
   window.TV_THEME = t === "clair" ? "light" : "dark";
   window.TV_FOND = { terminal: "#111113", neon: "#0f0a1c", clair: "#f6f0e4", ocean: "#0b1a2e", vert: "#03100a" }[t];
