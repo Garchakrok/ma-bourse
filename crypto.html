@@ -148,6 +148,7 @@
   .sugg .badge { display:inline-block; font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; padding:1px 6px; border-radius:6px; margin-left:6px; vertical-align:1px; }
   .badge.action { background:rgba(34,211,238,.15); color:var(--accent2); } .badge.etf { background:rgba(255,255,255,.18); color:var(--accent3); }
   .sugg .deja { opacity:.45; cursor:default; }
+  .badge.crypto { background:rgba(192,132,252,.18); color:#c084fc; }
   .grid .card .suppr { position:absolute; top:6px; right:8px; z-index:5; width:24px; height:24px; border-radius:50%; border:0; cursor:pointer;
     background:rgba(0,0,0,.6); color:var(--muted); font-size:15px; line-height:24px; opacity:0; transition:opacity .15s; }
   .grid .card:hover .suppr { opacity:1; }
@@ -219,7 +220,13 @@
 
 <main>
   <section id="valeurs">
-    <div class="tete"><div><h2>Mes cryptos <span class="em">🪙</span></h2><p class="aide">Évolution sur 1 an, en euros. Cliquez sur une carte pour afficher son détail.</p></div></div>
+    <div class="tete"><div><h2>Mes cryptos <span class="em">🪙</span></h2><p class="aide">Évolution sur 1 an, en euros. Cliquez sur une carte pour son détail, glissez-la pour la déplacer (appui long sur téléphone), × pour la retirer.</p></div>
+      <div style="display:flex;gap:8px"><button class="btn sec" id="reinit" title="Revenir à la liste de départ">Réinitialiser</button><button class="btn" id="ouvrir-ajout">+ Ajouter une crypto</button></div></div>
+    <div class="card ajout" id="ajout">
+      <input id="ajout-code" placeholder="🔎 Tapez un nom ou un code : Dogecoin, Polkadot, LINK, Avalanche…" autocomplete="off" spellcheck="false">
+      <div class="sugg" id="sugg"></div>
+      <div class="msg" id="ajout-msg">Choisissez dans la liste qui s'affiche (flèches ↑ ↓ puis Entrée, ou un clic).</div>
+    </div>
     <div class="grid" id="apercu"></div>
   </section>
 
@@ -258,7 +265,7 @@ function majDate(){ const n = new Date(); document.getElementById("date").innerH
   n.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"}).replace(/^./, c => c.toUpperCase()) + " · <b>" + n.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}) + "</b>"; }
 majDate(); setInterval(majDate, 30000);
 
-const CRYPTOS = [
+const DEPART = [
   { tv: "BITSTAMP:BTCEUR", nom: "Bitcoin" },
   { tv: "BITSTAMP:ETHEUR", nom: "Ethereum" },
   { tv: "KRAKEN:SOLEUR",   nom: "Solana" },
@@ -266,6 +273,12 @@ const CRYPTOS = [
   { tv: "BINANCE:BNBEUR",  nom: "BNB" },
   { tv: "KRAKEN:ADAEUR",   nom: "Cardano" }
 ];
+// Votre liste de cryptos (sauvegardée dans le navigateur, et avec le compte Google)
+const CLE = "ma-bourse-cryptos";
+function lireListe(){ try { const l = JSON.parse(localStorage.getItem(CLE)); if (Array.isArray(l) && l.length && l.every(x => x && typeof x.tv === "string")) return l; } catch(e){} return DEPART; }
+function ecrireListe(l){ try { localStorage.setItem(CLE, JSON.stringify(l)); } catch(e){} }
+const CRYPTOS = lireListe();
+const esc = t => String(t == null ? "" : t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
 function widget(cible, nom, config) {
   cible.innerHTML = "";
@@ -280,17 +293,74 @@ function widget(cible, nom, config) {
 widget(document.getElementById("bandeau"), "ticker-tape", { symbols: CRYPTOS.map(c => ({ proName: c.tv, title: c.nom })), showSymbolLogo: true, displayMode: "adaptive" });
 
 const apercu = document.getElementById("apercu");
-CRYPTOS.forEach((c, i) => {
-  const carte = document.createElement("div"); carte.className = "card bloque"; carte.title = "Voir le détail de " + c.nom;
-  const nomEl = document.createElement("div"); nomEl.className = "nom nom-simple"; nomEl.textContent = c.nom;
+// Glisser-déposer des cartes (souris : glisser ; téléphone : appui long puis glisser)
+let glisse = null, glisseFini = false;
+function activerGlisser(c){
+  c.addEventListener("pointerdown", ev => {
+    if (ev.button !== 0) return;
+    const d = { c, x0: ev.clientX, y0: ev.clientY, actif: false, id: ev.pointerId, tactile: ev.pointerType !== "mouse" };
+    if (d.tactile) d.minuterie = setTimeout(() => demarrer(d, ev.clientX, ev.clientY), 350);
+    glisse = d;
+  });
+}
+function demarrer(d, x, y){
+  d.actif = true;
+  const r = d.c.getBoundingClientRect();
+  d.dx = x - r.left; d.dy = y - r.top;
+  d.clone = document.createElement("div"); d.clone.className = "card clone-glisse";
+  d.clone.innerHTML = `<div class="nom-clone">${esc(d.c.querySelector(".nom").textContent)}</div>`;
+  Object.assign(d.clone.style, { width: r.width + "px", height: r.height + "px", left: r.left + "px", top: r.top + "px" });
+  document.body.appendChild(d.clone);
+  d.c.classList.add("fantome");
+  if (navigator.vibrate) navigator.vibrate(15);
+}
+window.addEventListener("pointermove", ev => {
+  const d = glisse; if (!d || ev.pointerId !== d.id) return;
+  if (!d.actif) {
+    const bouge = Math.hypot(ev.clientX - d.x0, ev.clientY - d.y0) > 8;
+    if (d.tactile) { if (bouge) { clearTimeout(d.minuterie); glisse = null; } return; }
+    if (!bouge) return;
+    demarrer(d, ev.clientX, ev.clientY);
+  }
+  d.clone.style.left = (ev.clientX - d.dx) + "px"; d.clone.style.top = (ev.clientY - d.dy) + "px";
+  const sous = document.elementFromPoint(ev.clientX, ev.clientY);
+  const cible = sous && sous.closest("#apercu > .card");
+  if (cible && cible !== d.c) {
+    const r = cible.getBoundingClientRect(), apres = ev.clientX > r.left + r.width / 2;
+    apercu.insertBefore(d.c, apres ? cible.nextSibling : cible);
+  }
+});
+function finir(ev){
+  const d = glisse; if (!d || ev.pointerId !== d.id) return;
+  clearTimeout(d.minuterie); glisse = null;
+  if (!d.actif) return;
+  d.clone.remove(); d.c.classList.remove("fantome"); glisseFini = true; setTimeout(() => glisseFini = false, 50);
+  const ordre = [...apercu.children].map(c => c.dataset.tv);
+  CRYPTOS.sort((a, b) => ordre.indexOf(a.tv) - ordre.indexOf(b.tv));
+  ecrireListe(CRYPTOS);
+}
+window.addEventListener("pointerup", finir); window.addEventListener("pointercancel", finir);
+document.addEventListener("touchmove", ev => { if (glisse && glisse.actif) ev.preventDefault(); }, { passive: false });
+
+CRYPTOS.forEach(c => {
+  const carte = document.createElement("div"); carte.className = "card bloque"; carte.title = "Voir le détail de " + c.nom; carte.dataset.tv = c.tv;
+  const nomEl = document.createElement("div"); nomEl.className = "nom"; nomEl.textContent = c.nom;
   const zone = document.createElement("div"); zone.style.height = "calc(100% - 30px)";
   carte.appendChild(nomEl); carte.appendChild(zone); apercu.appendChild(carte);
-  carte.addEventListener("click", () => { choisir(i); document.getElementById("detail").scrollIntoView({ behavior: "smooth" }); });
+  const x = document.createElement("button"); x.className = "suppr"; x.textContent = "×"; x.title = "Retirer " + c.nom;
+  x.addEventListener("pointerdown", ev => ev.stopPropagation());
+  x.addEventListener("click", ev => { ev.stopPropagation();
+    if (CRYPTOS.length <= 1) return alert("Gardez au moins une crypto.");
+    if (confirm("Retirer " + c.nom + " de votre page ?")) { ecrireListe(CRYPTOS.filter(w => w.tv !== c.tv)); location.reload(); } });
+  carte.appendChild(x);
+  carte.addEventListener("click", () => { if (glisseFini) { glisseFini = false; return; }
+    choisir(CRYPTOS.indexOf(c)); document.getElementById("detail").scrollIntoView({ behavior: "smooth" }); });
+  activerGlisser(carte);
   widget(zone, "mini-symbol-overview", { symbol: c.tv, width: "100%", height: "100%", dateRange: "12M", noTimeScale: true });
 });
 
 function choisir(i) {
-  const c = CRYPTOS[i];
+  const c = CRYPTOS[i]; if (!c) return;
   [...apercu.children].forEach((x, j) => x.classList.toggle("on", j === i));
   document.getElementById("titre-detail").innerHTML = "Détail · <span>" + c.nom + "</span> <span class=\"em\">🔍</span>";
   widget(document.getElementById("info"), "symbol-info", { symbol: c.tv, width: "100%" });
@@ -300,6 +370,61 @@ function choisir(i) {
   widget(document.getElementById("signal"), "technical-analysis", { symbol: c.tv, interval: "1D", width: "100%", height: "100%", showIntervalTabs: true, displayMode: "single" });
 }
 choisir(0);
+
+// Ajouter une crypto : recherche par nom ou par code, cotations en euros
+document.getElementById("ouvrir-ajout").onclick = () => { const f = document.getElementById("ajout"); f.classList.toggle("ouvert"); document.getElementById("ajout-code").focus(); };
+document.getElementById("reinit").onclick = () => { if (confirm("Revenir à la liste de départ (Bitcoin, Ethereum, Solana, XRP, BNB, Cardano) ?")) { try { localStorage.removeItem(CLE); } catch(e){} location.reload(); } };
+const champ = document.getElementById("ajout-code"), sugg = document.getElementById("sugg"), msgAjout = document.getElementById("ajout-msg");
+const NOMS_PLATEF = { BITSTAMP: "Bitstamp", KRAKEN: "Kraken", COINBASE: "Coinbase", BINANCE: "Binance" };
+let resultats = [], choix = -1, minuterieRech = null, numRech = 0;
+async function chercher(texte){
+  const moi = ++numRech;
+  try {
+    const r = await fetch("https://scanner.tradingview.com/crypto/scan", { method: "POST", body: JSON.stringify({
+      filter: [{ left: "name,description", operation: "match", right: texte }, { left: "currency", operation: "equal", right: "EUR" },
+               { left: "exchange", operation: "in_range", right: ["BITSTAMP","KRAKEN","COINBASE","BINANCE"] }],
+      columns: ["name","base_currency_desc","exchange","close","currency"], sort: { sortBy: "24h_vol|5", sortOrder: "desc", nullsFirst: false }, range: [0, 30] }) }).then(r => r.json());
+    if (moi !== numRech) return;
+    const vus = new Set();
+    resultats = (r.data || []).filter(x => x.d[1] && !vus.has(x.d[1]) && vus.add(x.d[1])).slice(0, 8)
+      .map(x => ({ tv: x.s, code: x.d[0].replace(/EUR$/, ""), nom: x.d[1], place: x.d[2], prix: x.d[3] }));
+    choix = resultats.length ? 0 : -1;
+    afficherSugg();
+    msgAjout.textContent = resultats.length ? "Choisissez dans la liste (flèches ↑ ↓ puis Entrée, ou un clic)." : "Aucune crypto trouvée en euros. Essayez un autre nom ou le code (BTC, ETH…).";
+  } catch (e) { if (moi === numRech) msgAjout.textContent = "Recherche impossible pour le moment (connexion ?)."; }
+}
+function afficherSugg(){
+  sugg.innerHTML = "";
+  resultats.forEach((r, k) => {
+    const deja = CRYPTOS.some(v => v.tv === r.tv || v.nom === r.nom);
+    const b = document.createElement("button"); b.type = "button";
+    b.className = (k === choix ? "sel " : "") + (deja ? "deja" : "");
+    b.innerHTML = `<span class="sn">${esc(r.nom)}<span class="badge crypto">Crypto</span></span>
+      <span class="sc">${esc(r.code)} · ${NOMS_PLATEF[r.place] || esc(r.place)}${deja ? " · déjà sur votre page" : ""}</span>
+      <span class="sp">${r.prix != null ? r.prix.toLocaleString("fr-FR", { maximumFractionDigits: r.prix < 1 ? 4 : 2 }) + " €" : ""}</span>`;
+    b.onmouseenter = () => { choix = k; [...sugg.children].forEach((x, n) => x.classList.toggle("sel", n === k)); };
+    b.onclick = () => ajouterCrypto(r);
+    sugg.appendChild(b);
+  });
+}
+function ajouterCrypto(r){
+  if (CRYPTOS.some(v => v.tv === r.tv || v.nom === r.nom)) { msgAjout.textContent = r.nom + " est déjà sur votre page."; return; }
+  ecrireListe([...CRYPTOS, { tv: r.tv, nom: r.nom }]);
+  location.reload();
+}
+champ.addEventListener("input", () => {
+  clearTimeout(minuterieRech);
+  const t = champ.value.trim();
+  if (t.length < 2) { resultats = []; sugg.innerHTML = ""; msgAjout.textContent = "Tapez au moins 2 lettres."; return; }
+  msgAjout.textContent = "Recherche…";
+  minuterieRech = setTimeout(() => chercher(t), 250);
+});
+champ.addEventListener("keydown", e => {
+  if (e.key === "ArrowDown" && resultats.length) { e.preventDefault(); choix = (choix + 1) % resultats.length; afficherSugg(); }
+  else if (e.key === "ArrowUp" && resultats.length) { e.preventDefault(); choix = (choix - 1 + resultats.length) % resultats.length; afficherSugg(); }
+  else if (e.key === "Enter" && choix >= 0 && resultats[choix]) { e.preventDefault(); ajouterCrypto(resultats[choix]); }
+  else if (e.key === "Escape") { document.getElementById("ajout").classList.remove("ouvert"); }
+});
 
 widget(document.getElementById("carte"), "crypto-coins-heatmap", { dataSource: "Crypto", blockSize: "market_cap_calc", blockColor: "change",
   hasTopBar: false, isDataSetEnabled: false, isZoomEnabled: true, hasSymbolTooltip: true, isMonoSize: false, width: "100%", height: "100%" });

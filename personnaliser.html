@@ -168,13 +168,15 @@ const PAGES = [
   { id: "bourse", nom: "Bourse", url: "bourse.html", sous: "Vos actions et ETF, l'agenda et la carte du CAC 40.", blocs: [],
     bientot: ["Masquer l'agenda, la carte du CAC 40 ou les actualités", "Choisir la durée des graphiques"] },
   { id: "crypto", nom: "Crypto", url: "crypto.html", sous: "Bitcoin, Ethereum et les autres.", blocs: [],
-    bientot: ["Choisir vos cryptos", "Afficher les prix en euros ou en dollars"] },
+    bientot: ["Afficher les prix en euros ou en dollars", "Masquer la carte ou les actualités"] },
   { id: "portefeuille", nom: "Portefeuille", url: "portefeuille.html", sous: "Vos lignes, vos objectifs et vos liquidités.", blocs: [],
     bientot: ["Masquer les montants (mode discret)", "Choisir les graphiques de répartition"] },
   { id: "macro", nom: "Macro", url: "macro.html", sous: "Taux, énergie et santé des pays.", blocs: [],
     bientot: ["Ouvrir les cours en niveau Avancé par défaut", "Choisir les indicateurs affichés"] },
   { id: "simulateur", nom: "Simulateur", url: "simulateur.html", sous: "Intérêts composés, objectif d'épargne et inflation.", blocs: [],
-    bientot: ["Garder vos montants avec votre compte Google"] }
+    bientot: ["Garder vos montants avec votre compte Google"] },
+  { id: "cours", nom: "Cours", url: "cours/", sous: "Les 25 cours de macro et leur sommaire.", blocs: [["cahier", "Fond cahier, avec ses petits dessins (commun avec l'accueil)"]],
+    bientot: ["Taille du texte plus grande", "Ouvrir directement le niveau « Pour aller plus loin »"] }
 ];
 let actuelle = "accueil";
 const rond = t => (A.themes.find(x => x[0] === t) || A.themes[0])[2];

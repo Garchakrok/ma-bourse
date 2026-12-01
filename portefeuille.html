@@ -359,15 +359,15 @@
   </section>
 
   <section id="evolution">
-    <div class="tete"><div><h2>Évolution <span class="em">📈</span></h2><p class="aide">Comment la valeur de vos lignes actuelles a évolué selon les cours passés. Cliquez sur une petite courbe pour l'afficher en grand.</p></div></div>
+    <div class="tete"><div><h2>Évolution <span class="em">📈</span></h2><p class="aide">Comment la valeur de vos lignes actuelles a évolué selon les cours passés. « Depuis le début » montre la vraie valeur, jour par jour, depuis que vous avez entré vos valeurs. Cliquez sur une petite courbe pour l'afficher en grand.</p></div></div>
     <div class="evol">
       <div class="card grande">
         <div class="haut">
           <div><div class="titre" id="g-titre">Portefeuille total</div><div class="val" id="g-val">–</div><div class="delta" id="g-delta"></div></div>
-          <div class="periodes" id="periodes"><button data-j="7">1S</button><button data-j="30">1M</button><button data-j="91">3M</button><button data-j="182">6M</button><button data-j="ytd">Depuis janv.</button><button data-j="365" class="on">1A</button></div>
+          <div class="periodes" id="periodes"><button data-j="1" title="Variation depuis hier soir">1J</button><button data-j="7">1S</button><button data-j="30">1M</button><button data-j="91">3M</button><button data-j="182">6M</button><button data-j="ytd">Depuis janv.</button><button data-j="365" class="on">1A</button><button data-j="debut" title="Un point par jour, depuis que vous avez entré vos valeurs">Depuis le début</button></div>
         </div>
         <div class="zone-g" id="zone-g"><svg id="g-svg" preserveAspectRatio="none"></svg><div class="bulle" id="bulle"></div></div>
-        <div class="note-g">Estimation : quantités actuelles × cours passés (1 an, 6 mois, 3 mois, 1 mois, début d'année, 1 semaine, hier), au taux de change du jour. Les achats et ventes passés ne sont pas pris en compte. Pointillés : montant investi.</div>
+        <div class="note-g" id="note-g">Estimation : quantités actuelles × cours passés (1 an, 6 mois, 3 mois, 1 mois, début d'année, 1 semaine, hier), au taux de change du jour. Les achats et ventes passés ne sont pas pris en compte. Pointillés : montant investi.</div>
       </div>
       <div class="petites" id="petites"></div>
     </div>
@@ -574,6 +574,7 @@ function enregistrer(){
   ecrireObj(); cleObj = "";
   const ligne = { ...enCours, compte: fCompte.value, qte, pru };
   if (indexModif < 0) indexModif = LIGNES.findIndex(l => l.tv === ligne.tv && compteDe(l) === ligne.compte);
+  ligne.depuis = (indexModif >= 0 && LIGNES[indexModif].depuis) || enCours.depuis || jourISO();
   if (indexModif >= 0) LIGNES[indexModif] = ligne; else LIGNES.push(ligne);
   ecrire(LIGNES); fermer(); deplier(true); majCours();
 }
@@ -627,7 +628,7 @@ fichier.onchange = async () => {
     const brut = JSON.parse(await fichier.files[0].text()), l = Array.isArray(brut) ? brut : brut && brut.lignes;
     if (!Array.isArray(l) || !l.every(x => x && typeof x.tv === "string" && x.qte > 0 && x.pru >= 0)) throw 0;
     if (LIGNES.length && !confirm("Remplacer vos " + LIGNES.length + " lignes actuelles par celles du fichier ?")) return;
-    LIGNES = l.map(x => ({ tv: x.tv, nom: String(x.nom || x.tv), type: ["etf","crypto"].includes(x.type) ? x.type : "action", compte: ["pea","cto","crypto"].includes(x.compte) ? x.compte : undefined, qte: +x.qte, pru: +x.pru }));
+    LIGNES = l.map(x => ({ tv: x.tv, nom: String(x.nom || x.tv), type: ["etf","crypto"].includes(x.type) ? x.type : "action", compte: ["pea","cto","crypto"].includes(x.compte) ? x.compte : undefined, qte: +x.qte, pru: +x.pru, ...(/^\d{4}-\d\d-\d\d$/.test(x.depuis || "") ? { depuis: x.depuis } : {}) }));
     if (brut && brut.liquidites != null) { LIQ = lireLiq(brut.liquidites); ecrireLiq(); afficherLiq(); }
     if (brut && brut.objectifs && typeof brut.objectifs === "object") { OBJ = {}; for (const [k, v] of Object.entries(brut.objectifs)) if (+v > 0) OBJ[k] = +v; ecrireObj(); cleObj = ""; }
     ecrire(LIGNES); deplier(true); majCours();
@@ -730,6 +731,7 @@ function serie(compte){
   return { investi, points: uniq.map(([j], i) => ({ t: new Date(auj - j * 864e5), j, v: vals[i] })) };
 }
 function filtrePeriode(points){
+  if (PERIODE === "debut") return points;
   const lim = PERIODE === "ytd" ? joursDepuisJanvier() : +PERIODE;
   return points.filter(p => p.j <= lim);
 }
@@ -753,35 +755,67 @@ function trace(svg, points, opts){
     if (opts.investi) { const y = Y(opts.investi); s += `<line x1="${padL}" x2="${W - padR}" y1="${y}" y2="${y}" stroke="#9b9ba1" stroke-opacity=".6" stroke-dasharray="5 5"/>`; }
   }
   s += `<polygon fill="url(#${id})" points="${X(t0)},${H - padB} ${ligne} ${X(t1)},${H - padB}"/><polyline fill="none" stroke="${coul}" stroke-width="${opts.axes ? 2.5 : 2}" stroke-linejoin="round" stroke-linecap="round" points="${ligne}"/>`;
-  if (opts.axes) s += points.map(p => `<circle cx="${X(+p.t)}" cy="${Y(p.v)}" r="3.5" fill="#111113" stroke="${coul}" stroke-width="2"/>`).join("") + `<circle id="curseur" r="6" fill="${coul}" stroke="#fff" stroke-width="2" style="display:none"/>`;
+  if (opts.axes) s += (points.length > 40 ? [] : points).map(p => `<circle cx="${X(+p.t)}" cy="${Y(p.v)}" r="3.5" fill="#111113" stroke="${coul}" stroke-width="2"/>`).join("") + `<circle id="curseur" r="6" fill="${coul}" stroke="#fff" stroke-width="2" style="display:none"/>`;
   svg.innerHTML = s;
   return { X, Y };
 }
+
+// Journal : la vraie valeur du portefeuille, notée une fois par jour (au plus toutes les 30 minutes),
+// pour tracer la courbe « Depuis le début », un point par jour. Sauvegardé avec le compte Google.
+const CLE_JOURNAL = "ma-bourse-journal";
+function jourISO(d){ d = d || new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+function lireJournal(){ try { const j = JSON.parse(localStorage.getItem(CLE_JOURNAL)); return j && typeof j === "object" && !Array.isArray(j) ? j : {}; } catch (e) { return {}; } }
+let dernierJournal = 0;
+function noterJournal(){
+  if (!LIGNES.length) return;
+  const e = {};
+  for (const k of ["tout", "cto", "pea", "crypto"]) { const sr = serie(k); if (k === "tout" && !sr) return; if (sr) e[k] = [Math.round(sr.points[sr.points.length - 1].v * 100) / 100, Math.round(sr.investi * 100) / 100]; }
+  const J = lireJournal(), auj = jourISO();
+  if (J[auj] && Date.now() - dernierJournal < 30 * 60e3 && JSON.stringify(Object.keys(J[auj])) === JSON.stringify(Object.keys(e))) return;
+  J[auj] = e; dernierJournal = Date.now();
+  // on garde 5 ans au plus
+  const jours = Object.keys(J).sort(); while (jours.length > 1830) delete J[jours.shift()];
+  try { localStorage.setItem(CLE_JOURNAL, JSON.stringify(J)); } catch (err) {}
+}
+function serieJournal(compte){
+  const J = lireJournal(), auj = new Date(); auj.setHours(12, 0, 0, 0);
+  const pts = Object.keys(J).sort().filter(d => J[d] && J[d][compte]).map(d => { const t = new Date(d + "T12:00:00");
+    return { t, j: Math.round((auj - t) / 864e5), v: J[d][compte][0], inv: J[d][compte][1] }; });
+  return pts.length ? { points: pts, investi: pts[pts.length - 1].inv } : null;
+}
+function debutSaisie(){ const d = LIGNES.map(l => l.depuis).filter(Boolean).sort()[0]; return d ? new Date(d + "T12:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }) : null; }
 const NOMS_VUE = { tout: "Portefeuille total", cto: "Compte-titres", pea: "PEA", crypto: "Crypto" };
+function serieVue(k){ return PERIODE === "debut" ? (serie(k) && serieJournal(k)) : serie(k); }
 function afficherCourbes(){
+  noterJournal();
   const petites = document.getElementById("petites");
-  const sTout = serie("tout");
+  document.getElementById("note-g").textContent = PERIODE === "debut"
+    ? "Valeur réelle de votre portefeuille, notée chaque jour où vous ouvrez le site (avec votre compte Google, ce journal vous suit sur tous vos écrans). Les jours sans visite sont reliés en ligne droite. Pointillés : montant investi."
+    : "Estimation : quantités actuelles × cours passés (1 an, 6 mois, 3 mois, 1 mois, début d'année, 1 semaine, hier), au taux de change du jour. Les achats et ventes passés ne sont pas pris en compte. Pointillés : montant investi.";
   if (VUE !== "tout" && !serie(VUE)) VUE = "tout";
   // petites courbes
   petites.innerHTML = "";
   ["cto", "pea", "crypto"].forEach(k => {
-    const sr = serie(k), d = document.createElement("div");
+    const sr = serieVue(k), d = document.createElement("div");
     d.className = "card petite" + (k === VUE ? " on" : "") + (sr ? "" : " vide-c");
-    const pts = sr ? filtrePeriode(sr.points) : null, dern = pts ? pts[pts.length - 1].v : null, prem = pts ? pts[0].v : null, ev = pts && prem ? (dern / prem - 1) * 100 : null;
+    const pts = sr && sr.points.length > 1 ? filtrePeriode(sr.points) : null, dern = pts ? pts[pts.length - 1].v : sr ? sr.points[sr.points.length - 1].v : null, prem = pts ? pts[0].v : null, ev = pts && prem ? (dern / prem - 1) * 100 : null;
     d.innerHTML = `<div class="l1"><b style="color:${COUL_CPT[k]}">${NOMS_VUE[k]}</b><span class="${sig(ev)}">${sr ? pct(ev) : ""}</span></div><div class="l2">${sr ? eur(dern) : "Aucune ligne"}</div><svg preserveAspectRatio="none"></svg>`;
     petites.appendChild(d);
-    if (sr) { trace(d.querySelector("svg"), pts, { couleur: COUL_CPT[k] }); d.onclick = () => { VUE = VUE === k ? "tout" : k; afficherCourbes(); }; d.title = k === VUE ? "Revenir au total" : "Afficher en grand"; }
+    if (pts) { trace(d.querySelector("svg"), pts, { couleur: COUL_CPT[k] }); d.onclick = () => { VUE = VUE === k ? "tout" : k; afficherCourbes(); }; d.title = k === VUE ? "Revenir au total" : "Afficher en grand"; }
   });
   // grande courbe
-  const sr = serie(VUE), svg = document.getElementById("g-svg"), titre = document.getElementById("g-titre");
+  const sr = serieVue(VUE), svg = document.getElementById("g-svg"), titre = document.getElementById("g-titre");
   titre.innerHTML = NOMS_VUE[VUE] + (VUE !== "tout" ? ` <button id="retour-total">← Total</button>` : "");
   if (VUE !== "tout") document.getElementById("retour-total").onclick = () => { VUE = "tout"; afficherCourbes(); };
   if (!sr) { svg.innerHTML = ""; document.getElementById("g-val").textContent = LIGNES.length ? "…" : "–";
     document.getElementById("g-delta").textContent = LIGNES.length ? "Chargement des cours…" : "Ajoutez des lignes pour voir la courbe."; document.getElementById("g-delta").className = "delta"; return; }
+  if (PERIODE === "debut" && sr.points.length < 2) { svg.innerHTML = ""; document.getElementById("g-val").textContent = eur(sr.points[0].v);
+    const ds = debutSaisie(); document.getElementById("g-delta").textContent = "Premier point noté aujourd'hui" + (ds ? " (valeurs entrées depuis le " + ds + ")" : "") + ". La courbe se remplit jour après jour : revenez demain !";
+    document.getElementById("g-delta").className = "delta"; return; }
   const pts = filtrePeriode(sr.points), dern = pts[pts.length - 1].v, prem = pts[0].v, ev = dern - prem;
   document.getElementById("g-val").textContent = eur(dern);
-  const dl = document.getElementById("g-delta"); dl.textContent = plus(ev) + " (" + pct((dern / prem - 1) * 100) + ") sur la période"; dl.className = "delta " + sig(ev);
-  const geo = trace(svg, pts, { couleur: COUL_CPT[VUE], axes: true, investi: sr.investi });
+  const dl = document.getElementById("g-delta"); dl.textContent = plus(ev) + " (" + pct((dern / prem - 1) * 100) + ") " + (PERIODE === "1" ? "aujourd'hui" : PERIODE === "debut" ? "depuis le " + pts[0].t.toLocaleDateString("fr-FR", { day: "numeric", month: "long" }) : "sur la période"); dl.className = "delta " + sig(ev);
+  const geo = trace(svg, pts, { couleur: COUL_CPT[VUE], axes: true, investi: PERIODE === "1" ? 0 : sr.investi });
   const zone = document.getElementById("zone-g"), bulle = document.getElementById("bulle");
   zone.onmousemove = zone.ontouchstart = zone.ontouchmove = e => {
     if (!geo) return; const r = zone.getBoundingClientRect(), x = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
@@ -789,7 +823,9 @@ function afficherCourbes(){
     const cx = geo.X(+best.t), cy = geo.Y(best.v), cur = document.getElementById("curseur");
     cur.setAttribute("cx", cx); cur.setAttribute("cy", cy); cur.style.display = "";
     bulle.style.display = "block"; bulle.style.left = Math.min(Math.max(cx, 70), r.width - 70) + "px"; bulle.style.top = cy + "px";
-    bulle.innerHTML = `<b>${eur(best.v)}</b>${best.j === 0 ? "Aujourd'hui" : best.t.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })}`;
+    const ib = pts.indexOf(best), avant = ib > 0 ? pts[ib - 1] : null, dv = avant ? best.v - avant.v : null;
+    const jourStr = best.j === 0 ? "Aujourd'hui" : best.j === 1 && PERIODE === "1" ? "Hier soir" : best.t.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+    bulle.innerHTML = `<b>${eur(best.v)}</b>${jourStr}` + (PERIODE === "debut" && dv != null ? `<br><span class="${sig(dv)}">${plus(dv)} ${avant.j - best.j === 1 ? "sur la journée" : "depuis le " + avant.t.toLocaleDateString("fr-FR", { day: "numeric", month: "short" })}</span>` : "");
   };
   zone.onmouseleave = () => { bulle.style.display = "none"; const c = document.getElementById("curseur"); if (c) c.style.display = "none"; };
 }

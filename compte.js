@@ -9,7 +9,7 @@
   var chemin = location.pathname.toLowerCase();
   var nomFichier = (chemin.split("/").pop() || "index.html").replace(".html", "") || "index";
   var page = /\/cours\//.test(chemin) ? "cours" : nomFichier === "index" ? "accueil" : nomFichier;
-  var AVEC_CHOIX = ["accueil", "bourse", "crypto", "portefeuille", "macro", "simulateur", "personnaliser"];
+  var AVEC_CHOIX = ["accueil", "bourse", "crypto", "portefeuille", "macro", "simulateur", "personnaliser", "cours"];
   function lireApp() {
     var a = null; try { a = JSON.parse(localStorage.getItem("ma-bourse-apparence")); } catch (e) {}
     if (!a || typeof a !== "object") a = {};
@@ -21,7 +21,6 @@
     var a = lireApp(), t = a.themes[p];
     if (!valide(t) && p === "cours") t = a.themes.accueil; // les cours suivent l'accueil
     if (!valide(t)) t = ancien() || "clair";
-    if (p === "cours" && t === "doux") t = "clair";
     return t;
   }
   function ecrireApp(a) { try { localStorage.setItem("ma-bourse-apparence", JSON.stringify(a)); } catch (e) {} }
@@ -54,7 +53,7 @@
       '<div class="pop" role="dialog" aria-label="Thème de cette page"><b>Thème de cette page</b><div class="liste-t" role="radiogroup">' +
       THEMES.map(function (x) { return '<button type="button" role="radio" aria-checked="' + (x[0] === t) + '" data-t="' + x[0] + '"' + (x[0] === t ? ' class="on"' : "") + '><span class="rond" style="background:' + x[2] + '"></span>' + x[1] + "</button>"; }).join("") +
       "</div><small>Chaque page garde son propre thème. Connecté avec Google, il vous suit sur tous vos écrans.</small>" +
-      (page === "personnaliser" ? "" : '<a class="tous" href="personnaliser.html">Tous les réglages →</a>') + "</div>";
+      (page === "personnaliser" ? "" : '<a class="tous" href="' + (page === "cours" ? "../" : "") + 'personnaliser.html#' + page + '">Tous les réglages →</a>') + "</div>";
     ancre.parentNode.insertBefore(z, ancre);
     var b = z.querySelector("button");
     b.onclick = function (e) { e.stopPropagation(); var o = z.classList.toggle("ouvert"); b.setAttribute("aria-expanded", o); };
@@ -69,8 +68,8 @@
 // Comptes Google + sauvegarde en ligne (Firebase Auth + Firestore)
 // Les données restent aussi dans le navigateur (localStorage) : le site marche sans compte.
 (function () {
-  var DONNEES = ["ma-bourse-portefeuille", "ma-bourse-objectifs", "ma-bourse-liquidites", "ma-bourse-valeurs"];
-  var CLES = DONNEES.concat(["ma-bourse-apparence"]); // l'apparence est sauvegardée aussi, mais ne compte pas comme « données »
+  var DONNEES = ["ma-bourse-portefeuille", "ma-bourse-objectifs", "ma-bourse-liquidites", "ma-bourse-valeurs", "ma-bourse-cryptos"];
+  var CLES = DONNEES.concat(["ma-bourse-apparence", "ma-bourse-journal"]); // l'apparence est sauvegardée aussi, mais ne compte pas comme « données »
   var CLE_MAJ = "ma-bourse-maj", VERSION_SDK = "10.14.1";
   var config = window.FIREBASE_CONFIG;
   var enLigne = /^https?:$/.test(location.protocol);
@@ -101,12 +100,14 @@
     applique = true;
     try {
       CLES.forEach(function (k) { var v = donnees[k.replace("ma-bourse-", "")];
+        if (v != null && k === "ma-bourse-journal") { // journal : on fusionne les jours notés sur chaque appareil
+          try { var loc = JSON.parse(ls.getItem(k) || "{}") || {}, dist = JSON.parse(v) || {}; for (var j in loc) if (!(j in dist)) dist[j] = loc[j]; v = JSON.stringify(dist); } catch (e) {} }
         if (v == null) { if (DONNEES.indexOf(k) >= 0) removeOrig.call(ls, k); } else setOrig.call(ls, k, v); });
       setOrig.call(ls, CLE_MAJ, String(maj));
     } catch (e) {}
     applique = false;
   }
-  function viderLocal() { applique = true; try { DONNEES.concat([CLE_MAJ]).forEach(function (k) { removeOrig.call(ls, k); }); } catch (e) {} applique = false; }
+  function viderLocal() { applique = true; try { DONNEES.concat([CLE_MAJ, "ma-bourse-journal"]).forEach(function (k) { removeOrig.call(ls, k); }); } catch (e) {} applique = false; }
 
   // 2. Interface : bouton / menu du compte
   var zone, menu;
