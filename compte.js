@@ -28,8 +28,9 @@
   document.documentElement.setAttribute("data-theme", t);
   window.TV_THEME = (t === "clair" || t === "doux") ? "light" : "dark";
   window.TV_FOND = FONDS[t];
-  function cahierOn() { var a = lireApp(), c = a.cahier; if (c == null) { try { c = localStorage.getItem("ma-bourse-cahier"); } catch (e) {} } return (c || "1") === "1"; }
-  if (page !== "accueil" && page !== "cours") document.documentElement.classList.toggle("cahier", cahierOn());
+  // Fond cahier : un réglage par page (cahierPages), sinon l'ancien réglage commun, sinon activé
+  function cahierDe(p) { var a = lireApp(), c = a.cahierPages && a.cahierPages[p]; if (c == null) c = a.cahier; if (c == null) { try { c = localStorage.getItem("ma-bourse-cahier"); } catch (e) {} } return (c || "1") === "1"; }
+  if (page !== "accueil" && page !== "cours") document.documentElement.classList.toggle("cahier", cahierDe(page));
 
   window.MPB_APPARENCE = {
     page: page, themes: THEMES, theme: function (p) { return themeDe(p || page); },
@@ -37,15 +38,15 @@
       if (!valide(nouveau)) return; var a = lireApp(); a.themes[p || page] = nouveau; ecrireApp(a);
       if ((p || page) === "accueil") { try { localStorage.setItem("ma-bourse-theme", nouveau === "doux" ? "clair" : nouveau); } catch (e) {} }
     },
-    cahier: function () { var a = lireApp(); if (a.cahier == null) { try { a.cahier = localStorage.getItem("ma-bourse-cahier") || "1"; } catch (e) { a.cahier = "1"; } } return a.cahier === "1"; },
-    choisirCahier: function (on) { var a = lireApp(); a.cahier = on ? "1" : "0"; ecrireApp(a); },
+    cahier: function (p) { return cahierDe(p || page); },
+    choisirCahier: function (on, p) { var a = lireApp(); a.cahierPages = a.cahierPages || {}; a.cahierPages[p || page] = on ? "1" : "0"; ecrireApp(a); },
     // Blocs affichés ou masqués, page par page (ex. accueil : resume, mot, cartes, google)
     bloc: function (p, nom) { var a = lireApp(); return !(a.blocs && a.blocs[p] && a.blocs[p][nom] === false); },
     choisirBloc: function (p, nom, on) { var a = lireApp(); a.blocs = a.blocs || {}; a.blocs[p] = a.blocs[p] || {}; a.blocs[p][nom] = !!on; ecrireApp(a); },
     // Style de la page (portefeuille : « moderne », mélange avec l'accueil, ou « terminal », l'ancien)
     style: function (p) { var a = lireApp(); return (a.styles && a.styles[p]) || "moderne"; },
     choisirStyle: function (p, s) { var a = lireApp(); a.styles = a.styles || {}; a.styles[p] = s; ecrireApp(a); },
-    reinitialiser: function (p) { var a = lireApp(); delete a.themes[p]; if (a.blocs) delete a.blocs[p]; if (a.styles) delete a.styles[p]; if (p === "accueil") delete a.cahier; ecrireApp(a); }
+    reinitialiser: function (p) { var a = lireApp(); delete a.themes[p]; if (a.blocs) delete a.blocs[p]; if (a.styles) delete a.styles[p]; if (a.cahierPages) delete a.cahierPages[p]; ecrireApp(a); }
   };
 
   // Petit bouton « Thème » dans la barre du haut des pages Bourse, Crypto, Portefeuille, Macro et Simulateur
@@ -61,17 +62,20 @@
     z.innerHTML = '<button type="button" aria-haspopup="true" aria-expanded="false" title="Thème de cette page"><span class="rond" style="background:' + actuel[2] + '"></span><span class="nom">Thème</span></button>' +
       '<div class="pop" role="dialog" aria-label="Thème de cette page"><b>Thème de cette page</b><div class="liste-t" role="radiogroup">' +
       THEMES.map(function (x) { return '<button type="button" role="radio" aria-checked="' + (x[0] === t) + '" data-t="' + x[0] + '"' + (x[0] === t ? ' class="on"' : "") + '><span class="rond" style="background:' + x[2] + '"></span>' + x[1] + "</button>"; }).join("") +
-      "</div>" + '<button type="button" class="cahier-opt" role="switch" aria-checked="' + document.documentElement.classList.contains("cahier") + '">Fond cahier<span class="interr" aria-hidden="true"><i></i></span></button>' +
-      "<small>Chaque page garde son propre thème. Connecté avec Google, il vous suit sur tous vos écrans.</small>" +
+      "</div><small>Chaque page garde son propre thème. Connecté avec Google, il vous suit sur tous vos écrans.</small>" +
       (page === "personnaliser" ? "" : '<a class="tous" href="' + (page === "cours" ? "../" : "") + 'personnaliser.html#' + page + '">Tous les réglages →</a>') + "</div>";
     barre.appendChild(z);
     if (page !== "personnaliser") { var lien = document.createElement("a"); lien.className = "btn-perso"; lien.href = (page === "cours" ? "../" : "") + "personnaliser.html#" + page;
       lien.innerHTML = '<span aria-hidden="true">✎</span> Personnaliser'; lien.title = "Tous les réglages de cette page"; barre.appendChild(lien); }
     var b = z.querySelector("button");
     b.onclick = function (e) { e.stopPropagation(); var o = z.classList.toggle("ouvert"); b.setAttribute("aria-expanded", o); };
-    var bc = z.querySelector(".cahier-opt");
-    bc.onclick = function (e) { e.stopPropagation(); var on = !document.documentElement.classList.contains("cahier");
+    // Interrupteur « Cahier » visible à côté du bouton Thème : fond cahier de CETTE page
+    var bc = document.createElement("button"); bc.type = "button"; bc.className = "cahier-opt"; bc.setAttribute("role", "switch");
+    bc.setAttribute("aria-checked", document.documentElement.classList.contains("cahier")); bc.title = "Fond cahier sur cette page";
+    bc.innerHTML = '<span class="interr" aria-hidden="true"><i></i></span>Cahier';
+    bc.onclick = function () { var on = !document.documentElement.classList.contains("cahier");
       document.documentElement.classList.toggle("cahier", on); bc.setAttribute("aria-checked", on); window.MPB_APPARENCE.choisirCahier(on); };
+    barre.insertBefore(bc, z);
     z.querySelectorAll(".pop .liste-t button").forEach(function (x) { x.onclick = function () {
       if (x.dataset.t === t) { z.classList.remove("ouvert"); return; }
       window.MPB_APPARENCE.choisir(x.dataset.t); location.reload(); }; });
@@ -85,7 +89,7 @@
   var PETITS = [
     S(70, 30, -4, '<path d="M4 24 C18 6 34 26 48 12 L62 6"/><path d="M54 4 L63 6 L59 14"/>'),
     S(56, 30, -2, '<path d="M4 26 L52 26"/><rect x="8" y="16" width="8" height="10"/><rect x="22" y="9" width="8" height="17"/><rect x="36" y="4" width="8" height="22"/>'),
-    S(60, 30, 4, '<text x="4" y="23" font-size="24">€ $ £</text>'),
+    S(72, 34, 4, '<text x="4" y="25" font-size="24">€ $</text><circle cx="54" cy="17" r="13.5"/><g transform="rotate(14 54 17)"><path d="M50 9 V25 M50 9 H55.5 C59.5 9 59.5 16.6 55.5 16.6 H50 M50 16.6 H56.5 C61 16.6 61 25 56.5 25 H50 M52 6 V9 M55 6 V9 M52 25 V28 M55 25 V28"/></g>'), // euro, dollar et un petit bitcoin dessiné
     S(40, 30, 6, '<path d="M20 4 L24 13 L34 14 L26 20 L29 29 L20 24 L11 29 L14 20 L6 14 L16 13 Z"/>'),
     S(80, 30, -3, '<text x="4" y="23" font-size="22">à suivre !</text>'),
     S(46, 30, 3, '<circle cx="16" cy="15" r="11"/><path d="M16 4 L16 15 L26 20"/><path d="M34 8 L42 8 M38 4 L38 12"/>')

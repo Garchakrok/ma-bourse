@@ -17,7 +17,7 @@
 (function () {
   var t = null, c = null, a = {};
   try { a = JSON.parse(localStorage.getItem("ma-bourse-apparence")) || {}; } catch (e) {}
-  t = a.themes && a.themes.accueil; c = a.cahier;
+  t = a.themes && a.themes.accueil; c = a.cahierPages && a.cahierPages.accueil; if (c == null) c = a.cahier;
   try { if (!t) t = localStorage.getItem("ma-bourse-theme"); if (c == null) c = localStorage.getItem("ma-bourse-cahier"); } catch (e) {}
   if (!/^(doux|terminal|neon|clair|ocean|vert)$/.test(t || "")) t = "clair";
   document.documentElement.setAttribute("data-accueil", t);
@@ -210,6 +210,24 @@
   .fc-opt b { display:block; font-size:17px; } .fc-opt small { display:block; color:var(--doux); font-size:14px; margin-top:3px; line-height:1.4; }
   .fc-go { font-weight:800; font-size:20px; color:var(--accent-f); }
 
+  /* Barre des pages au même endroit sur tout le site : centrée en haut de l'écran (grands écrans) */
+  @media (min-width:1240px) { header.enveloppe { position:relative; max-width:1500px; padding-left:32px; padding-right:32px; } header.enveloppe nav.selecteur { position:absolute; left:50%; top:16px; transform:translateX(-50%); z-index:2; font-size:13.5px; } header.enveloppe nav.selecteur a { padding:5px 10px; } }
+
+  /* Téléphone : barre des pages de la même taille que sur les autres pages */
+  @media (max-width:700px) { header.enveloppe nav.selecteur { font-size:12.5px; } header.enveloppe nav.selecteur a { padding:5px 9px; } header.enveloppe .btn-compte span { display:none; } header.enveloppe .btn-compte { padding:0 12px; min-height:40px; } }
+  
+
+  /* ===== Accueil sur téléphone : plus compact et plus régulier ===== */
+  @media (max-width:700px) {
+    .badge { font-size:12.5px; padding:6px 12px; }
+    .actions { gap:10px; }
+    .actions > a, .actions > button { flex:1 1 100%; justify-content:center; text-align:center; }
+    .cartes { gap:12px; }
+    .carte { display:grid; grid-template-columns:44px 1fr; column-gap:14px; align-items:start; padding:18px; border-radius:20px; }
+    .carte > * { grid-column:2; }
+    .carte > .pastille { grid-column:1; grid-row:1 / span 2; width:44px; height:44px; border-radius:12px; margin:0; }
+    .marge-bas { display:none !important; }
+  }
   /* ===== Mode cahier ===== */
   .griffon { display:none; color:var(--crayon); pointer-events:none; }
   .griffon text { font-family:"Caveat", cursive; fill:currentColor; }

@@ -369,11 +369,6 @@ html.cahier main, html.cahier footer { position:relative; z-index:1; }
 html.cahier .griffon-t { display:block; }
 html[data-theme="neon"] .griffon-t, html[data-theme="vert"] .griffon-t { filter:drop-shadow(0 0 4px currentColor); }
 /* Interrupteur « Fond cahier » dans le menu Thème */
-.choix-theme .pop .cahier-opt { display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%; margin:10px 0 0; padding:10px 2px 0; border:0; border-top:1px solid var(--border); border-radius:0; background:none; min-height:0; font:600 13px "Plus Jakarta Sans", "Inter", system-ui, sans-serif; color:var(--text); cursor:pointer; }
-.choix-theme .pop .cahier-opt .interr { width:36px; height:20px; border-radius:999px; background:var(--border); position:relative; transition:background .15s; flex:none; }
-.choix-theme .pop .cahier-opt .interr i { position:absolute; top:2px; left:2px; width:16px; height:16px; border-radius:50%; background:#fff; box-shadow:0 1px 2px rgba(0,0,0,.25); transition:left .15s; }
-.choix-theme .pop .cahier-opt[aria-checked="true"] .interr { background:var(--accent); }
-.choix-theme .pop .cahier-opt[aria-checked="true"] .interr i { left:18px; }
 @media (max-width:700px) { html.cahier body::before { display:none; } .griffon-t { display:none !important; } }
 .griffon-coin { display:none; color:var(--crayon); pointer-events:none; flex:none; align-self:center; opacity:.75; transform:rotate(var(--r, -3deg)); margin-right:clamp(0px, 4vw, 60px); overflow:visible; }
 .griffon-coin text { font-family:"Caveat", cursive; fill:currentColor; }
@@ -397,3 +392,17 @@ html[data-theme="clair"].cahier .fond-schemas, html[data-theme="doux"].cahier .f
 .mini-courbe .mc-prix { font:700 13px var(--mono); fill:var(--text); }
 .mini-courbe .mc-perf { font:600 11px var(--mono); }
 
+/* Interrupteur « Cahier » à côté du bouton Thème (fond cahier de cette page) */
+.outils-page .cahier-opt { display:inline-flex; align-items:center; gap:8px; min-height:38px; padding:0 13px 0 9px; border:1px solid var(--border); border-radius:14px; background:var(--card); color:var(--text); font:700 13.5px "Plus Jakarta Sans", "Inter", system-ui, sans-serif; cursor:pointer; white-space:nowrap; }
+.outils-page .cahier-opt:hover { border-color:var(--accent); }
+.outils-page .cahier-opt .interr { width:32px; height:18px; border-radius:999px; background:var(--border); position:relative; transition:background .15s; flex:none; }
+.outils-page .cahier-opt .interr i { position:absolute; top:2px; left:2px; width:14px; height:14px; border-radius:50%; background:#fff; box-shadow:0 1px 2px rgba(0,0,0,.25); transition:left .15s; }
+.outils-page .cahier-opt[aria-checked="true"] .interr { background:var(--accent); }
+.outils-page .cahier-opt[aria-checked="true"] .interr i { left:16px; }
+/* Barre des pages au même endroit sur tout le site : centrée en haut de l'écran (grands écrans) */
+@media (min-width:1240px) {
+  .topbar .in { position:relative; flex-wrap:wrap; }
+  .topbar .switch { position:absolute; left:50%; top:16px; transform:translateX(-50%); z-index:2; }
+  .topbar .in > nav:not(:empty) { order:9; flex:1 0 100%; margin-top:-4px; } /* les vues de Macro passent sur une 2e ligne */
+  .topbar .in > .compte { margin-left:auto; }
+}

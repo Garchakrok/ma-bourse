@@ -136,7 +136,7 @@
   .btn.sec { background:rgba(255,255,255,.06); box-shadow:none; color:var(--muted); }
   .ajout { display:none; gap:10px; align-items:center; flex-wrap:wrap; padding:16px 18px; margin-bottom:16px; }
   .ajout.ouvert { display:flex; }
-  .ajout input { background:#0c0c0e; border:1px solid var(--border2); color:var(--text); border-radius:10px; padding:10px 12px; font:14px "Inter",system-ui,sans-serif; min-width:220px; flex:1; }
+  .ajout input { background:var(--bg); border:1px solid var(--border2); color:var(--text); border-radius:10px; padding:10px 12px; font:14px "Inter",system-ui,sans-serif; min-width:220px; flex:1; }
   .ajout .msg { width:100%; color:var(--muted); font-size:13px; }
   .sugg { width:100%; display:flex; flex-direction:column; gap:4px; }
   .sugg:empty { display:none; }
@@ -256,7 +256,7 @@
   .leg i { width:12px; height:12px; border-radius:4px; }
   .leg span:last-child { color:var(--muted); font-variant-numeric:tabular-nums; }
   .outils { display:flex; gap:8px; flex-wrap:wrap; }
-  .champs select { background:#0c0c0e; border:1px solid var(--border2); color:var(--text); border-radius:10px; padding:10px 12px; font:14px "Inter",system-ui,sans-serif; }
+  .champs select { background:var(--bg); border:1px solid var(--border2); color:var(--text); border-radius:10px; padding:10px 12px; font:14px "Inter",system-ui,sans-serif; }
   .filtre { display:flex; gap:4px; padding:3px; border-radius:14px; border:1px solid var(--border); background:rgba(255,255,255,.03); flex-wrap:wrap; }
   .filtre button { background:none; border:0; color:var(--muted); font:600 13px "Inter",system-ui,sans-serif; padding:7px 12px; border-radius:11px; cursor:pointer; }
   .filtre button:hover { color:var(--text); }
@@ -278,7 +278,7 @@
   .periodes button.on { background:color-mix(in srgb, var(--accent) 22%, transparent); color:#fff; }
   .zone-g { position:relative; flex:1; min-height:200px; margin-top:12px; }
   .zone-g svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
-  .bulle { position:absolute; pointer-events:none; background:#0c0c0e; border:1px solid var(--border2); border-radius:10px; padding:7px 10px; font-size:12.5px; white-space:nowrap; transform:translate(-50%,-115%); display:none; box-shadow:0 8px 24px rgba(0,0,0,.4); }
+  .bulle { position:absolute; pointer-events:none; z-index:5; background:var(--card); color:var(--text); border:1px solid var(--border2); border-radius:10px; padding:7px 10px; font-size:12.5px; white-space:nowrap; transform:translate(-50%,-115%); display:none; box-shadow:0 8px 24px rgba(0,0,0,.18); }
   .bulle b { display:block; font-size:14px; }
   .petites { display:flex; flex-direction:column; gap:16px; }
   .petite { padding:14px 16px 10px; cursor:pointer; transition:transform .15s, border-color .15s; height:146px; display:flex; flex-direction:column; }
@@ -294,7 +294,7 @@
   @media (max-width:700px){ .petites { grid-template-columns:1fr; gap:10px; } .grande { height:auto; min-height:400px; padding:16px; } .grande .val { font-size:24px; } .zone-g { min-height:230px; } .petite { height:118px; } }
   .obj-res { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-bottom:16px; }
   .obj-table { padding:6px 0; overflow-x:auto; }
-  .obj-table input { width:110px; background:#0c0c0e; border:1px solid var(--border2); color:var(--text); border-radius:9px; padding:7px 9px; font:600 14px "Inter",system-ui,sans-serif; text-align:right; }
+  .obj-table input { width:110px; background:var(--bg); border:1px solid var(--border2); color:var(--text); border-radius:9px; padding:7px 9px; font:600 14px "Inter",system-ui,sans-serif; text-align:right; }
   .obj-table input:focus { outline:none; border-color:var(--accent); box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent); }
   .obj-table .dev { color:var(--muted); font-size:12px; margin-left:5px; }
   .barre { height:6px; border-radius:4px; background:rgba(255,255,255,.08); overflow:hidden; width:90px; display:inline-block; vertical-align:middle; }
@@ -308,7 +308,7 @@
   .liq .montant { font:600 18px var(--mono, monospace); color:var(--text); cursor:pointer; border-bottom:1px dotted transparent; }
   .liq .montant:hover { border-bottom-color:var(--accent); color:var(--accent); }
   .liq .montant::after { content:" ✎"; font-size:13px; color:var(--faint); }
-  .liq input { width:150px; background:#0c0c0e; border:1px solid var(--accent); color:var(--text); border-radius:5px; padding:6px 10px; font:600 15px var(--mono, monospace); }
+  .liq input { width:150px; background:var(--bg); border:1px solid var(--accent); color:var(--text); border-radius:5px; padding:6px 10px; font:600 15px var(--mono, monospace); }
   .liq input:focus { outline:none; box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 15%, transparent); }
   .liq .info { margin-left:auto; color:var(--faint); font-size:12px; }
   @media (max-width:700px){ .liq .info { margin-left:0; width:100%; } }
