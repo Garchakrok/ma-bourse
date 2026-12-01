@@ -340,6 +340,8 @@ header .choix-theme { margin-right:10px; }
 .btn-perso:hover { border-color:var(--accent); color:var(--accent); }
 .outils-page .choix-theme > button { background:var(--card); }
 @media (max-width:700px) { .outils-page { margin:12px 0 -6px; } }
+/* Téléphone : le menu des thèmes s'ouvre sous les boutons, sans sortir de l'écran, et le mot « Thème » reste visible */
+@media (max-width:700px) { .outils-page .choix-theme { position:static; } .outils-page .choix-theme .pop { right:0; max-width:calc(100vw - 32px); } .outils-page .choix-theme > button { padding:4px 12px 4px 5px; } .outils-page .choix-theme > button span.nom { display:inline; } }
 
 /* Logo « MPB » : il prend les couleurs du thème (anneau = couleur principale, flèche = vert de hausse) */
 .logo { --l-fond:var(--card); --l-anneau:var(--accent); --l-fleche:var(--pos); --l-texte:var(--text); }

@@ -267,7 +267,8 @@
   .barre-theme .themes { display:flex; gap:4px; }
   .barre-theme .themes button { width:34px; height:34px; padding:0; border-radius:50%; border:2px solid transparent; background:none; display:grid; place-items:center; cursor:pointer; }
   .barre-theme .themes button:hover { border-color:var(--trait); }
-  .barre-theme .themes button.on { border-color:var(--accent); }
+  .barre-theme .themes button { min-height:0; flex:none; } /* sinon le cercle de sélection devient ovale */
+  .barre-theme .themes button.on { border-color:var(--accent); background:none; }
   .barre-theme .rond { width:22px; height:22px; border-radius:50%; border:1px solid rgba(128,128,128,.45); display:block; }
   .barre-theme .sep { width:1px; height:22px; background:var(--trait); margin:0 4px; }
   .cahier-bascule { display:inline-flex; align-items:center; gap:8px; min-height:34px; padding:0 4px; background:none; border:0; color:var(--doux); font-family:inherit; font-size:14px; font-weight:700; cursor:pointer; }
