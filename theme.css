@@ -323,6 +323,8 @@ html[data-theme="doux"] .sous-t.b { color:#0e7a60 !important; } html[data-theme=
 .choix-theme .pop button { display:flex; align-items:center; gap:8px; background:transparent; border:1px solid var(--border); color:var(--text); border-radius:8px; padding:6px 8px; font:500 13px "Inter", system-ui, sans-serif; cursor:pointer; min-height:36px; }
 .choix-theme .pop button:hover { border-color:var(--accent); }
 .choix-theme .pop button.on { border-color:var(--accent); box-shadow:0 0 0 2px color-mix(in srgb, var(--accent) 25%, transparent); }
+.choix-theme .pop a.tous { display:block; margin:8px 2px 0; font:600 12.5px "Inter", system-ui, sans-serif; color:var(--accent); text-decoration:none; }
+.choix-theme .pop a.tous:hover { text-decoration:underline; }
 .choix-theme .pop small { display:block; color:var(--faint); font-size:11.5px; margin:8px 2px 0; line-height:1.4; }
 header .choix-theme { margin-right:10px; }
 .topbar .choix-theme { margin-right:10px; }

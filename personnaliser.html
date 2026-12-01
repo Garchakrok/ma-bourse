@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personnaliser mon site · Ma Petite Bourse</title>
+<meta name="description" content="Choisissez le thème de chaque page, le fond cahier et les blocs affichés sur l'accueil. Vos réglages vous suivent avec votre compte Google.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="any"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#0a0a0b">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#0a0a0b; --card:#111113; --card2:#111113; --text:#ededed; --muted:#9b9ba1; --faint:#6b6b72;
+    --accent:#f5a524; --accent2:#f5a524; --accent3:#f5a524; --border:rgba(255,255,255,.08); --border2:color-mix(in srgb, var(--accent) 45%, transparent);
+    --pos:#22c55e; --neg:#ef4444; --radius:6px; --mono:"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  * { box-sizing:border-box; }
+  [hidden] { display:none !important; }
+  body { margin:0; font-family:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--text); background:var(--bg); -webkit-font-smoothing:antialiased; }
+  .topbar { position:sticky; top:0; z-index:50; backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-bottom:1px solid var(--border); }
+  .topbar .in { max-width:1500px; margin:0 auto; padding:14px 32px; display:flex; align-items:center; gap:28px; }
+  .logo { display:flex; align-items:center; gap:10px; font-weight:800; font-size:18px; letter-spacing:-.02em; white-space:nowrap; color:var(--text); text-decoration:none; }
+  .logo i { width:30px; height:30px; display:grid; place-items:center; font-style:normal; }
+  nav { display:flex; gap:4px; flex:1; overflow-x:auto; }
+  .switch { display:flex; padding:3px; white-space:nowrap; flex:none; }
+  .switch a { color:var(--muted); text-decoration:none; font-weight:600; padding:5px 11px; }
+  .date { color:var(--muted); white-space:nowrap; }
+  main { padding:6px 32px 40px; max-width:1100px; margin:0 auto; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); position:relative; }
+  footer { color:var(--faint); font-size:12px; text-align:center; padding:30px 20px; border-top:1px solid var(--border); margin-top:40px; }
+  @media (max-width:700px) { .topbar .in { padding:12px 16px; gap:12px; flex-wrap:wrap; } main { padding:6px 16px 32px; } .date { display:none; } }
+
+  /* ----- Page Personnaliser ----- */
+  .intro { margin:30px 0 18px; display:grid; grid-template-columns:minmax(0, 1.4fr) minmax(280px, 1fr); gap:20px; align-items:start; }
+  .intro h1 { margin:0; font-size:32px; letter-spacing:-.02em; }
+  .intro p { margin:10px 0 0; color:var(--muted); font-size:15.5px; line-height:1.6; }
+  .possibles { list-style:none; margin:16px 0 0; padding:0; display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px 18px; font-size:14.5px; }
+  .possibles li { display:flex; gap:8px; align-items:baseline; }
+  .possibles li::before { content:"✓"; color:var(--accent); font-weight:700; }
+  .possibles li.bientot { color:var(--faint); }
+  .possibles li.bientot::before { content:"…"; color:var(--faint); }
+  .compte-encart { padding:18px; }
+  .compte-encart b { display:block; font-size:16px; }
+  .compte-encart p { margin:6px 0 0; font-size:14px; }
+  .compte-encart.connecte .pas-co, .compte-encart:not(.connecte) .co { display:none; }
+  .gros-bouton { display:inline-flex; align-items:center; gap:10px; min-height:52px; padding:0 26px; border-radius:12px; border:0; background:var(--accent); color:#fff; font:700 16px "Inter", system-ui, sans-serif; cursor:pointer; margin-top:22px; }
+  html[data-theme="terminal"] .gros-bouton, html[data-theme="neon"] .gros-bouton, html[data-theme="ocean"] .gros-bouton, html[data-theme="vert"] .gros-bouton { color:#0a0a0b; }
+  .gros-bouton:hover { filter:brightness(.93); }
+  .etapes { display:none; margin-top:26px; }
+  .etapes.ouvert { display:block; }
+  .etape-t { font:600 12px var(--mono); text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:0 0 10px; }
+  .pages { display:grid; grid-template-columns:repeat(6, minmax(0, 1fr)); gap:10px; }
+  .pages button { display:flex; flex-direction:column; align-items:flex-start; gap:6px; padding:14px; border-radius:10px; border:1px solid var(--border); background:var(--card); color:var(--text); cursor:pointer; text-align:left; font:600 15px "Inter", system-ui, sans-serif; min-height:44px; }
+  .pages button small { color:var(--muted); font-weight:500; font-size:12.5px; }
+  .pages button:hover { border-color:var(--border2); }
+  .pages button.on { border-color:var(--accent); box-shadow:0 0 0 2px color-mix(in srgb, var(--accent) 25%, transparent); }
+  .pages .rond { width:22px; height:22px; border-radius:50%; border:1px solid rgba(128,128,128,.45); }
+  .options { margin-top:22px; padding:22px; }
+  .options h2 { margin:0; font-size:22px; }
+  .options .sous { margin:4px 0 0; color:var(--muted); font-size:14px; }
+  .reglage { padding:18px 0; border-bottom:1px solid var(--border); display:grid; grid-template-columns:220px 1fr; gap:14px; align-items:start; }
+  .reglage:last-of-type { border-bottom:0; }
+  .reglage .nom b { display:block; font-size:15px; }
+  .reglage .nom span { display:block; color:var(--muted); font-size:13px; margin-top:3px; line-height:1.45; }
+  .liste-themes { display:flex; flex-wrap:wrap; gap:8px; }
+  .liste-themes button { display:flex; align-items:center; gap:8px; min-height:42px; padding:0 14px 0 8px; border-radius:999px; border:1px solid var(--border); background:transparent; color:var(--text); font:500 14px "Inter", system-ui, sans-serif; cursor:pointer; }
+  .liste-themes button:hover { border-color:var(--border2); }
+  .liste-themes button.on { border-color:var(--accent); box-shadow:0 0 0 2px color-mix(in srgb, var(--accent) 25%, transparent); font-weight:700; }
+  .liste-themes .rond { width:24px; height:24px; border-radius:50%; border:1px solid rgba(128,128,128,.45); }
+  .interrupteurs { display:flex; flex-direction:column; gap:10px; }
+  .inter { display:flex; align-items:center; gap:12px; background:none; border:0; padding:4px 0; color:var(--text); font:500 14.5px "Inter", system-ui, sans-serif; cursor:pointer; text-align:left; }
+  .inter .rail { width:42px; height:24px; border-radius:999px; background:var(--border); border:1px solid var(--border); position:relative; flex:none; transition:background .15s; }
+  .inter .rail i { position:absolute; top:2px; left:2px; width:18px; height:18px; border-radius:50%; background:#fff; box-shadow:0 1px 2px rgba(0,0,0,.3); transition:left .15s; }
+  .inter[aria-checked="true"] .rail { background:var(--accent); border-color:var(--accent); }
+  .inter[aria-checked="true"] .rail i { left:20px; }
+  .bientot-liste { color:var(--faint); font-size:14px; margin:0; padding-left:18px; line-height:1.7; }
+  .bas-options { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; margin-top:18px; padding-top:18px; border-top:1px solid var(--border); }
+  .lien-page { display:inline-flex; align-items:center; min-height:44px; padding:0 18px; border-radius:10px; background:var(--accent); color:#fff; text-decoration:none; font-weight:700; font-size:14.5px; }
+  html[data-theme="terminal"] .lien-page, html[data-theme="neon"] .lien-page, html[data-theme="ocean"] .lien-page, html[data-theme="vert"] .lien-page { color:#0a0a0b; }
+  .reinit { background:none; border:1px solid var(--border); color:var(--muted); border-radius:10px; min-height:44px; padding:0 16px; font:500 14px "Inter", system-ui, sans-serif; cursor:pointer; }
+  .reinit:hover { color:var(--text); border-color:var(--border2); }
+  .enregistre { color:var(--pos); font-size:13.5px; opacity:0; transition:opacity .2s; }
+  .enregistre.vu { opacity:1; }
+  @media (max-width:900px) { .intro { grid-template-columns:1fr; } .pages { grid-template-columns:repeat(3, minmax(0, 1fr)); } .reglage { grid-template-columns:1fr; } }
+  @media (max-width:520px) { .possibles { grid-template-columns:1fr; } .pages { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
+</style>
+<script src="compte-config.js"></script>
+<script src="compte.js"></script>
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<div class="topbar"><div class="in">
+  <a class="logo" href="index.html" title="Retour à l'accueil"><i>◆</i>Ma Petite Bourse</a>
+  <nav></nav>
+  <div class="switch"><a href="index.html">Accueil</a><a href="bourse.html">Bourse</a><a href="crypto.html">Crypto</a><a href="portefeuille.html">Portefeuille</a><a href="macro.html">Macro</a><a href="simulateur.html">Simulateur</a></div>
+  <div class="date" id="date"></div>
+</div></div>
+
+<main>
+  <section class="intro">
+    <div>
+      <h1>Personnaliser mon site</h1>
+      <p>Ma Petite Bourse s'adapte à vous. Chaque page peut avoir sa propre ambiance, et vous choisissez ce que vous voulez voir sur l'accueil. Vos réglages sont gardés pour vos prochaines visites.</p>
+      <ul class="possibles">
+        <li>Un thème différent pour chaque page</li>
+        <li>Le fond cahier, avec ou sans</li>
+        <li>Les blocs affichés sur l'accueil</li>
+        <li>Vos valeurs suivies, sur la page Bourse</li>
+        <li class="bientot">Bientôt : la page qui s'ouvre en premier</li>
+        <li class="bientot">Bientôt : votre propre tableau de bord</li>
+      </ul>
+      <button type="button" class="gros-bouton" id="go">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>
+        Personnaliser
+      </button>
+    </div>
+    <aside class="card compte-encart" id="encart">
+      <div class="pas-co">
+        <b>Vos réglages sur tous vos écrans</b>
+        <p>Sans compte, ils restent dans ce navigateur. Connectez-vous avec Google, en haut à droite, pour les retrouver sur votre téléphone et votre ordinateur.</p>
+      </div>
+      <div class="co">
+        <b>Vous êtes connecté</b>
+        <p>Vos réglages sont sauvegardés avec votre compte Google et vous suivent sur tous vos écrans.</p>
+      </div>
+    </aside>
+  </section>
+
+  <section class="etapes" id="etapes" aria-label="Réglages">
+    <p class="etape-t">1 · Quelle page voulez-vous personnaliser ?</p>
+    <div class="pages" id="pages" role="tablist"></div>
+
+    <div class="card options" id="options" role="tabpanel" aria-labelledby="opt-titre">
+      <p class="etape-t">2 · Vos réglages</p>
+      <h2 id="opt-titre"></h2>
+      <p class="sous" id="opt-sous"></p>
+      <div class="reglage">
+        <div class="nom"><b>Thème</b><span>Les couleurs de cette page uniquement.</span></div>
+        <div class="liste-themes" id="opt-themes" role="radiogroup" aria-label="Thème de la page"></div>
+      </div>
+      <div class="reglage" id="opt-blocs-zone">
+        <div class="nom"><b>Ce qui s'affiche</b><span>Masquez ce qui ne vous sert pas.</span></div>
+        <div class="interrupteurs" id="opt-blocs"></div>
+      </div>
+      <div class="reglage" id="opt-bientot-zone">
+        <div class="nom"><b>Bientôt</b><span>Réglages en préparation pour cette page.</span></div>
+        <ul class="bientot-liste" id="opt-bientot"></ul>
+      </div>
+      <div class="bas-options">
+        <span><a class="lien-page" id="opt-lien" href="index.html">Voir la page →</a> <span class="enregistre" id="enregistre" role="status">Enregistré</span></span>
+        <button type="button" class="reinit" id="reinit">Remettre les réglages d'origine</button>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>Ma Petite Bourse · <a href="confidentialite.html" style="color:inherit">Confidentialité</a> · <a href="mentions-legales.html" style="color:inherit">Mentions légales</a></footer>
+
+<script>
+document.getElementById("date").textContent = new Date().toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" }).replace(/^./, c => c.toUpperCase());
+const A = window.MPB_APPARENCE, $ = id => document.getElementById(id);
+const esc = t => String(t || "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+// Les pages et ce qu'on peut y régler
+const PAGES = [
+  { id: "accueil", nom: "Accueil", url: "index.html", sous: "La première page du site.",
+    blocs: [["cahier", "Fond cahier, avec ses petits dessins"], ["resume", "Le résumé du matin"], ["mot", "Le mot du jour"], ["cartes", "Les cartes « Que voulez-vous suivre ? »"], ["google", "Le bloc « Pourquoi se connecter avec Google ? »"]],
+    bientot: ["Choisir les chiffres affichés sur les cartes", "Réordonner les blocs"] },
+  { id: "bourse", nom: "Bourse", url: "bourse.html", sous: "Vos actions et ETF, l'agenda et la carte du CAC 40.", blocs: [],
+    bientot: ["Masquer l'agenda, la carte du CAC 40 ou les actualités", "Choisir la durée des graphiques"] },
+  { id: "crypto", nom: "Crypto", url: "crypto.html", sous: "Bitcoin, Ethereum et les autres.", blocs: [],
+    bientot: ["Choisir vos cryptos", "Afficher les prix en euros ou en dollars"] },
+  { id: "portefeuille", nom: "Portefeuille", url: "portefeuille.html", sous: "Vos lignes, vos objectifs et vos liquidités.", blocs: [],
+    bientot: ["Masquer les montants (mode discret)", "Choisir les graphiques de répartition"] },
+  { id: "macro", nom: "Macro", url: "macro.html", sous: "Taux, énergie et santé des pays.", blocs: [],
+    bientot: ["Ouvrir les cours en niveau Avancé par défaut", "Choisir les indicateurs affichés"] },
+  { id: "simulateur", nom: "Simulateur", url: "simulateur.html", sous: "Intérêts composés, objectif d'épargne et inflation.", blocs: [],
+    bientot: ["Garder vos montants avec votre compte Google"] }
+];
+let actuelle = "accueil";
+const rond = t => (A.themes.find(x => x[0] === t) || A.themes[0])[2];
+function signaler() { const e = $("enregistre"); e.classList.add("vu"); clearTimeout(signaler.m); signaler.m = setTimeout(() => e.classList.remove("vu"), 1600); }
+
+function dessinerPages() {
+  $("pages").innerHTML = PAGES.map(p => `<button type="button" role="tab" data-p="${p.id}" aria-selected="${p.id === actuelle}" class="${p.id === actuelle ? "on" : ""}">` +
+    `<span class="rond" style="background:${rond(A.theme(p.id))}"></span>${p.nom}<small>${esc(A.themes.find(x => x[0] === A.theme(p.id))[1])}</small></button>`).join("");
+  $("pages").querySelectorAll("button").forEach(b => b.onclick = () => { actuelle = b.dataset.p; dessinerPages(); dessinerOptions(); });
+}
+function dessinerOptions() {
+  const p = PAGES.find(x => x.id === actuelle), t = A.theme(p.id);
+  $("opt-titre").textContent = p.nom; $("opt-sous").textContent = p.sous; $("opt-lien").href = p.url; $("opt-lien").textContent = "Voir la page " + p.nom + " →";
+  $("opt-themes").innerHTML = A.themes.map(([id, nom, g]) => `<button type="button" role="radio" aria-checked="${id === t}" class="${id === t ? "on" : ""}" data-t="${id}"><span class="rond" style="background:${g}"></span>${nom}</button>`).join("");
+  $("opt-themes").querySelectorAll("button").forEach(b => b.onclick = () => {
+    A.choisir(b.dataset.t, p.id); signaler();
+    if (p.id === "personnaliser") location.reload(); else { dessinerPages(); dessinerOptions(); }
+  });
+  $("opt-blocs-zone").hidden = !p.blocs.length;
+  $("opt-blocs").innerHTML = p.blocs.map(([k, nom]) => { const on = k === "cahier" ? A.cahier() : A.bloc(p.id, k);
+    return `<button type="button" class="inter" role="switch" aria-checked="${on}" data-k="${k}"><span class="rail"><i></i></span>${esc(nom)}</button>`; }).join("");
+  $("opt-blocs").querySelectorAll(".inter").forEach(b => b.onclick = () => {
+    const on = b.getAttribute("aria-checked") !== "true"; b.setAttribute("aria-checked", on);
+    if (b.dataset.k === "cahier") A.choisirCahier(on); else A.choisirBloc(p.id, b.dataset.k, on); signaler(); });
+  $("opt-bientot-zone").hidden = !p.bientot.length;
+  $("opt-bientot").innerHTML = p.bientot.map(x => `<li>${esc(x)}</li>`).join("");
+}
+$("reinit").onclick = () => { A.reinitialiser(actuelle); signaler(); dessinerPages(); dessinerOptions(); };
+$("go").onclick = () => { $("etapes").classList.add("ouvert"); $("go").hidden = true; dessinerPages(); dessinerOptions(); $("etapes").scrollIntoView({ behavior: "smooth", block: "start" }); };
+// Page choisie dans l'adresse (personnaliser.html#bourse) : on ouvre directement ses réglages
+const h = location.hash.slice(1); if (PAGES.some(p => p.id === h)) { actuelle = h; $("go").click(); }
+// Encart compte : connecté ou non
+function etatCompte() { $("encart").classList.toggle("connecte", !!document.querySelector(".compte .avatar")); }
+new MutationObserver(etatCompte).observe(document.querySelector(".topbar"), { childList: true, subtree: true }); etatCompte();
+</script>
+<script src="theme.js"></script>
+</body>
+</html>

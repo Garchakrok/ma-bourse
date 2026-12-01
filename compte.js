@@ -9,7 +9,7 @@
   var chemin = location.pathname.toLowerCase();
   var nomFichier = (chemin.split("/").pop() || "index.html").replace(".html", "") || "index";
   var page = /\/cours\//.test(chemin) ? "cours" : nomFichier === "index" ? "accueil" : nomFichier;
-  var AVEC_CHOIX = ["accueil", "bourse", "crypto", "portefeuille", "macro", "simulateur"];
+  var AVEC_CHOIX = ["accueil", "bourse", "crypto", "portefeuille", "macro", "simulateur", "personnaliser"];
   function lireApp() {
     var a = null; try { a = JSON.parse(localStorage.getItem("ma-bourse-apparence")); } catch (e) {}
     if (!a || typeof a !== "object") a = {};
@@ -37,7 +37,11 @@
       if ((p || page) === "accueil") { try { localStorage.setItem("ma-bourse-theme", nouveau === "doux" ? "clair" : nouveau); } catch (e) {} }
     },
     cahier: function () { var a = lireApp(); if (a.cahier == null) { try { a.cahier = localStorage.getItem("ma-bourse-cahier") || "1"; } catch (e) { a.cahier = "1"; } } return a.cahier === "1"; },
-    choisirCahier: function (on) { var a = lireApp(); a.cahier = on ? "1" : "0"; ecrireApp(a); }
+    choisirCahier: function (on) { var a = lireApp(); a.cahier = on ? "1" : "0"; ecrireApp(a); },
+    // Blocs affichés ou masqués, page par page (ex. accueil : resume, mot, cartes, google)
+    bloc: function (p, nom) { var a = lireApp(); return !(a.blocs && a.blocs[p] && a.blocs[p][nom] === false); },
+    choisirBloc: function (p, nom, on) { var a = lireApp(); a.blocs = a.blocs || {}; a.blocs[p] = a.blocs[p] || {}; a.blocs[p][nom] = !!on; ecrireApp(a); },
+    reinitialiser: function (p) { var a = lireApp(); delete a.themes[p]; if (a.blocs) delete a.blocs[p]; if (p === "accueil") delete a.cahier; ecrireApp(a); }
   };
 
   // Petit bouton « Thème » dans la barre du haut des pages Bourse, Crypto, Portefeuille, Macro et Simulateur
@@ -49,7 +53,8 @@
     z.innerHTML = '<button type="button" aria-haspopup="true" aria-expanded="false" title="Thème de cette page"><span class="rond" style="background:' + actuel[2] + '"></span><span class="nom">Thème</span></button>' +
       '<div class="pop" role="dialog" aria-label="Thème de cette page"><b>Thème de cette page</b><div class="liste-t" role="radiogroup">' +
       THEMES.map(function (x) { return '<button type="button" role="radio" aria-checked="' + (x[0] === t) + '" data-t="' + x[0] + '"' + (x[0] === t ? ' class="on"' : "") + '><span class="rond" style="background:' + x[2] + '"></span>' + x[1] + "</button>"; }).join("") +
-      "</div><small>Chaque page garde son propre thème. Connecté avec Google, il vous suit sur tous vos écrans.</small></div>";
+      "</div><small>Chaque page garde son propre thème. Connecté avec Google, il vous suit sur tous vos écrans.</small>" +
+      (page === "personnaliser" ? "" : '<a class="tous" href="personnaliser.html">Tous les réglages →</a>') + "</div>";
     ancre.parentNode.insertBefore(z, ancre);
     var b = z.querySelector("button");
     b.onclick = function (e) { e.stopPropagation(); var o = z.classList.toggle("ouvert"); b.setAttribute("aria-expanded", o); };

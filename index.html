@@ -22,6 +22,8 @@
   if (!/^(doux|terminal|neon|clair|ocean|vert)$/.test(t || "")) t = "clair";
   document.documentElement.setAttribute("data-accueil", t);
   document.documentElement.classList.toggle("cahier", (c || "1") === "1");
+  var bl = (a.blocs && a.blocs.accueil) || {};
+  ["resume", "mot", "cartes", "google"].forEach(function (k) { if (bl[k] === false) document.documentElement.classList.add("sans-" + k); });
 })();
 </script>
 <style>
@@ -234,8 +236,21 @@
   .griffon.cote.g { left:calc((50% - 612px) / 2); }
   .griffon.cote.d { left:calc(100% - (50% - 590px) / 2); }
   @media (max-width:1499px) { .griffon.cote { display:none !important; } }
-  @media (max-width:1100px) { .griffons-haut .griffon:nth-child(n+3) { display:none; } }
+  @media (max-width:1500px) { .griffons-haut .griffon:nth-child(n+3) { display:none; } }
+  @media (max-width:1100px) { .griffons-haut .griffon:nth-child(n+2) { display:none; } }
+  @media (max-width:1420px) { header.enveloppe .date { display:none; } }
   @media (max-width:760px) { .griffons-haut { display:none !important; } }
+
+  /* ===== Blocs masqués depuis la page Personnaliser ===== */
+  html.sans-resume #bloc-resume, html.sans-mot #bloc-mot, html.sans-cartes .bloc-cartes, html.sans-google #avantages { display:none !important; }
+  html.sans-resume main > .haut { grid-template-columns:1fr; }
+  /* ===== Accroche personnalisation ===== */
+  .barre-theme .lab.accroche { color:var(--accent-f); font-weight:800; }
+  html.cahier .barre-theme .lab.accroche { font-family:"Caveat", cursive; font-size:22px; font-weight:700; color:var(--crayon); }
+  .tout-perso { margin-left:6px; font-size:14px; font-weight:700; text-decoration:none; color:var(--accent-f); padding:8px 10px; border-radius:10px; border:1px solid var(--trait); background:var(--carte); }
+  .tout-perso:hover { background:var(--pale); color:var(--encre); }
+  .surligne-doux { color:var(--encre); font-weight:700; }
+  html.cahier .surligne-doux { background:linear-gradient(transparent 60%, var(--surligneur) 60%, var(--surligneur) 90%, transparent 90%); }
 
   /* ===== Petite barre Thème + Cahier ===== */
   .barre-theme { display:flex; align-items:center; justify-content:flex-end; flex-wrap:wrap; gap:8px 10px; margin:-4px 0 12px; font-size:14px; font-weight:700; color:var(--doux); }
@@ -318,6 +333,7 @@
     <a href="macro.html">Macro</a>
     <a href="simulateur.html">Simulateur</a>
     <a href="cours/">Cours</a>
+    <a href="personnaliser.html">Personnaliser</a>
   </nav>
   <div class="droite">
     <div class="date" id="date"></div>
@@ -332,19 +348,20 @@
       <svg class="griffon" viewBox="0 0 70 44" style="width:70px;height:44px"><path d="M8 34 C20 8 44 6 58 20"/><path d="M50 14 L59 21 L49 26"/></svg>
       <svg class="griffon" viewBox="0 0 140 44" style="width:140px;height:44px"><text x="4" y="30" font-size="26" transform="rotate(3 4 30)">x̄ = Σx / n</text></svg>
     </div>
-    <span class="lab" id="lab-theme" title="Thème de la page d'accueil. Chaque page a son propre thème.">Thème</span>
+    <span class="lab accroche" id="lab-theme" title="Thème de la page d'accueil. Chaque page a son propre thème.">Votre site, votre style : essayez</span>
     <div class="themes" role="radiogroup" aria-labelledby="lab-theme"><button type="button" data-t="clair" role="radio" aria-label="Clair" title="Clair"><span class="rond" style="background:linear-gradient(135deg,#fcfbf8 50%,#b45309 50%)"></span></button><button type="button" data-t="doux" role="radio" aria-label="Doux" title="Doux"><span class="rond" style="background:linear-gradient(135deg,#eef5f1 50%,#0e7a60 50%)"></span></button><button type="button" data-t="ocean" role="radio" aria-label="Océan" title="Océan"><span class="rond" style="background:linear-gradient(135deg,#06111f 50%,#2dd4bf 50%)"></span></button><button type="button" data-t="terminal" role="radio" aria-label="Terminal" title="Terminal"><span class="rond" style="background:linear-gradient(135deg,#0a0a0b 50%,#f5a524 50%)"></span></button><button type="button" data-t="neon" role="radio" aria-label="Néon" title="Néon"><span class="rond" style="background:linear-gradient(135deg,#07040f 40%,#ff2bd6 40%,#ff2bd6 70%,#00e5ff 70%)"></span></button><button type="button" data-t="vert" role="radio" aria-label="Vert" title="Vert"><span class="rond" style="background:linear-gradient(135deg,#010603 50%,#39ff88 50%)"></span></button></div>
     <span class="sep" aria-hidden="true"></span>
     <button type="button" class="cahier-bascule" id="cahier-bascule" role="switch" aria-checked="true">
       <span class="interr" aria-hidden="true"><i></i></span>Cahier
     </button>
+    <a class="tout-perso" href="personnaliser.html">Tout personnaliser →</a>
   </div>
   <div class="haut">
   <section class="une bloc">
     <div class="texte">
-      <span class="badge">Gratuit · en français · sans jargon</span>
+      <span class="badge">Gratuit · en français · sans jargon · à votre goût</span>
       <h1>Suivez vos placements et <span class="surligne">comprenez enfin</span> ce qui les fait bouger.</h1>
-      <p class="chapeau">Bourse, crypto et macro au même endroit. À côté des chiffres, des mini-cours de 2 minutes pour comprendre.</p>
+      <p class="chapeau">Bourse, crypto et macro au même endroit, avec des mini-cours de 2 minutes pour comprendre. Et un site que vous réglez <span class="surligne-doux">à votre goût</span>, page par page.</p>
       <div class="actions">
         <a class="bouton plein" href="portefeuille.html">Créer mon portefeuille</a>
         <a class="bouton leger" href="#marches" id="voir-marches">Voir les marchés</a>
@@ -356,14 +373,14 @@
         </svg>
       </div>
     </div>
-    <aside class="mot" aria-labelledby="mot-titre">
+    <aside class="mot" id="bloc-mot" aria-labelledby="mot-titre">
       <div class="etiq">Le mot du jour</div>
       <div class="titre" id="mot-titre">…</div>
       <p id="mot-texte"></p>
       <a class="lire" id="mot-lien" href="cours/">Lire le cours (2 min)</a>
     </aside>
   </section>
-  <section class="resume-col bloc" aria-labelledby="resume-titre">
+  <section class="resume-col bloc" id="bloc-resume" aria-labelledby="resume-titre">
     <div class="resume-tete">
       <h2 id="resume-titre">Le résumé du matin</h2>
       <span class="info" id="resume-info">Trois points, deux minutes de lecture.</span>
@@ -391,14 +408,14 @@
   </section>
   </div>
 
-  <div class="tete-section">
+  <div class="tete-section bloc-cartes">
     <h2>Que voulez-vous suivre ?</h2>
     <svg class="griffon g-equation" viewBox="0 0 300 56" aria-hidden="true">
       <text x="6" y="36" font-size="30" transform="rotate(-2 6 36)">VF = VA × (1 + r)ⁿ</text>
       <path d="M250 18 C268 10 284 18 286 30 M278 24 L286 31 L292 22"/>
     </svg>
   </div>
-  <div class="cartes">
+  <div class="cartes bloc-cartes">
     <a class="carte" href="#marches" id="porte-marches" aria-haspopup="dialog">
       <span class="pastille c1"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span>
       <span class="nom">Bourse &amp; crypto</span>
@@ -439,10 +456,10 @@
     </div>
     <div class="trois">
       <div><b>Vos données sur tous vos écrans</b><span>Ordinateur, téléphone, tablette : vous retrouvez le même portefeuille partout.</span></div>
-      <div><b>Rien ne se perd</b><span>Portefeuille, objectifs et valeurs suivies sont sauvegardés en ligne, même si vous videz votre navigateur.</span></div>
+      <div><b>Rien ne se perd</b><span>Portefeuille, valeurs suivies et réglages du site sont sauvegardés en ligne, même si vous videz votre navigateur.</span></div>
       <div><b>Vous gardez la main</b><span>Vous pouvez vous déconnecter ou supprimer votre compte et vos données en un clic.</span></div>
     </div>
-    <p class="sans">Sans compte, tout fonctionne aussi : vos données restent simplement dans ce navigateur.</p>
+    <p class="sans">Sans compte, tout fonctionne aussi : vos données restent simplement dans ce navigateur. <a href="personnaliser.html">Personnaliser mon site →</a></p>
   </section>
 
 
