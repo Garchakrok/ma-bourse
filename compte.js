@@ -49,7 +49,11 @@
   // Petit bouton « Thème » dans la barre du haut des pages Bourse, Crypto, Portefeuille, Macro et Simulateur
   function bouton() {
     if (page === "accueil" || AVEC_CHOIX.indexOf(page) < 0 || document.querySelector(".choix-theme")) return;
-    var ancre = document.querySelector(".compte") || document.querySelector(".date"); if (!ancre) return;
+    // Les boutons « Thème » et « Personnaliser » sont posés dans la page, en haut à droite (pas dans la barre du haut)
+    var main = document.querySelector("main"); if (!main) return;
+    var hote = main.querySelector(".colonne") || main;
+    var barre = document.createElement("div"); barre.className = "outils-page";
+    hote.insertBefore(barre, hote.firstChild);
     var actuel = THEMES.filter(function (x) { return x[0] === t; })[0] || THEMES[0];
     var z = document.createElement("div"); z.className = "choix-theme";
     z.innerHTML = '<button type="button" aria-haspopup="true" aria-expanded="false" title="Thème de cette page"><span class="rond" style="background:' + actuel[2] + '"></span><span class="nom">Thème</span></button>' +
@@ -57,7 +61,9 @@
       THEMES.map(function (x) { return '<button type="button" role="radio" aria-checked="' + (x[0] === t) + '" data-t="' + x[0] + '"' + (x[0] === t ? ' class="on"' : "") + '><span class="rond" style="background:' + x[2] + '"></span>' + x[1] + "</button>"; }).join("") +
       "</div><small>Chaque page garde son propre thème. Connecté avec Google, il vous suit sur tous vos écrans.</small>" +
       (page === "personnaliser" ? "" : '<a class="tous" href="' + (page === "cours" ? "../" : "") + 'personnaliser.html#' + page + '">Tous les réglages →</a>') + "</div>";
-    ancre.parentNode.insertBefore(z, ancre);
+    barre.appendChild(z);
+    if (page !== "personnaliser") { var lien = document.createElement("a"); lien.className = "btn-perso"; lien.href = (page === "cours" ? "../" : "") + "personnaliser.html#" + page;
+      lien.innerHTML = '<span aria-hidden="true">✎</span> Personnaliser'; lien.title = "Tous les réglages de cette page"; barre.appendChild(lien); }
     var b = z.querySelector("button");
     b.onclick = function (e) { e.stopPropagation(); var o = z.classList.toggle("ouvert"); b.setAttribute("aria-expanded", o); };
     z.querySelectorAll(".pop button").forEach(function (x) { x.onclick = function () {

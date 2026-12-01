@@ -150,7 +150,7 @@
   .retour span { font-size:16px; line-height:1; color:var(--accent); }
   body:not([data-vue="choix"]) .retour { display:inline-flex; }
   body[data-vue="choix"] .choix-macro { display:block; }
-  body[data-vue="choix"] main > :not(.choix-macro) { display:none; }
+  body[data-vue="choix"] main > :not(.choix-macro):not(.outils-page) { display:none; }
   body:not([data-vue="choix"]):not([data-vue="tout"]) #cles { display:none; }
   body[data-vue="pays"] #s-marches, body[data-vue="pays"] #s-calendrier,
   body[data-vue="taux"] #s-marches, body[data-vue="taux"] #s-calendrier,
@@ -247,6 +247,13 @@
 <script src="compte-config.js"></script>
 <script src="compte.js"></script>
 <link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="moderne.css" id="mix-accueil">
+<script>
+// Style choisi sur la page Personnaliser : « moderne » (par défaut) ou « terminal » (l'ancien style)
+(function () { var p = (location.pathname.split("/").pop() || "").replace(".html", ""), st = "moderne";
+  try { var a = JSON.parse(localStorage.getItem("ma-bourse-apparence")) || {}; st = (a.styles && a.styles[p]) || "moderne"; } catch (e) {}
+  if (st === "terminal") { document.getElementById("mix-accueil").disabled = true; document.documentElement.classList.add("style-terminal"); } })();
+</script>
 <style>
   /* Page Macro : textes gris éclaircis pour être plus lisibles */
   :root { --muted:#d2d2d7; --faint:#a9a9b1; }

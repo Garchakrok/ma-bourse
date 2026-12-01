@@ -35,7 +35,6 @@
   .logo i { width:30px; height:30px; border-radius:10px; background:linear-gradient(135deg,var(--accent),var(--accent3) 55%,var(--accent2));
     display:grid; place-items:center; font-style:normal; font-size:15px; box-shadow:0 4px 20px color-mix(in srgb, var(--accent) 45%, transparent); }
   a.logo { color:var(--text); text-decoration:none; }
-  .logo i svg { display:none; } .logo i .losange { font-weight:400; }
   .switch { display:flex; padding:3px; border-radius:20px; border:1px solid var(--border2); background:color-mix(in srgb, var(--accent) 8%, transparent); white-space:nowrap; flex:none; }
   .switch a { color:var(--muted); text-decoration:none; font-size:13px; font-weight:600; padding:5px 11px; border-radius:16px; transition:.15s; }
   .switch a:hover { color:var(--text); background:color-mix(in srgb, var(--accent) 18%, transparent); }
@@ -201,6 +200,11 @@
   table.pf th:first-child, table.pf td:first-child { text-align:left; }
   table.pf td .n { font-weight:700; } table.pf td .c { color:var(--muted); font-size:12px; }
   table.pf tr:hover td { background:rgba(255,255,255,.025); }
+  table.pf tr.groupe td { text-align:left; padding:16px 14px 8px; background:transparent !important; border-top:1px solid var(--border); }
+  table.pf tr.groupe:first-child td { border-top:0; padding-top:8px; }
+  table.pf tr.groupe .g-nom { font-weight:800; font-size:15px; padding-left:10px; border-left:4px solid var(--gc); }
+  table.pf tr.groupe .g-info { color:var(--muted); font-size:13px; margin-left:12px; white-space:normal; }
+  tr.groupe.pea { --gc:#22c55e; } tr.groupe.cto { --gc:#38bdf8; } tr.groupe.crypto { --gc:#c084fc; }
   .act { display:flex; gap:4px; justify-content:flex-end; }
   .act button { background:rgba(255,255,255,.06); border:0; color:var(--muted); border-radius:8px; width:30px; height:30px; cursor:pointer; font-size:14px; }
   .act button:hover { background:color-mix(in srgb, var(--accent) 25%, transparent); color:#fff; }
@@ -311,45 +315,19 @@
 <script src="compte-config.js"></script>
 <script src="compte.js"></script>
 <link rel="stylesheet" href="theme.css">
-<style id="mix-accueil">
-/* Portefeuille : mélange du thème des pages (couleurs, chiffres en police « terminal ») et du style de l'accueil (police, cartes arrondies, titres) */
-body, button, input, select, .btn, .filtre button, .periodes button, nav a { font-family:"Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif !important; }
-.logo { font-size:19px !important; font-weight:800 !important; }
-.logo i { width:34px !important; height:34px !important; border-radius:50% !important; background:var(--accent) !important; box-shadow:none !important; }
-.logo i svg { display:block; } .logo i .losange { display:none; }
-.logo i svg path { stroke:var(--bg); }
-nav a { font-size:14.5px !important; font-weight:600 !important; text-transform:none !important; letter-spacing:0 !important; border-radius:12px !important; padding:8px 12px !important; }
-@media (min-width:701px) and (max-width:1640px) { .topbar .date { display:none !important; } .topbar .in { gap:18px !important; } nav a { padding:8px 9px !important; font-size:14px !important; } }
-.switch { border-radius:14px !important; } .switch a { border-radius:10px !important; }
-/* Titres de section : numéro écrit à la main dans un rond */
-main section .tete h2 { font-size:24px !important; font-weight:800 !important; letter-spacing:-.015em !important; }
-main section .tete h2::before { font:700 22px "Caveat", cursive !important; color:var(--accent) !important; border:2px solid var(--accent) !important; border-radius:50% !important;
-  width:34px !important; height:34px !important; padding:0 !important; display:inline-grid !important; place-items:center; line-height:1; content:counter(sec) !important; }
-.aide { font-size:14.5px !important; line-height:1.6 !important; }
-/* Cartes arrondies, sans les coins « viseur » */
-.card { border-radius:22px !important; }
-.card::after { display:none !important; }
-html[data-theme="clair"] .card, html[data-theme="doux"] .card { border-color:transparent !important; box-shadow:0 1px 2px rgba(40,30,10,.04), 0 8px 24px rgba(40,30,10,.05) !important; }
-.btn, .filtre, .periodes, .ajout input, .champs input, .champs select, .obj-table input { border-radius:14px !important; }
-.filtre button, .periodes button { border-radius:10px !important; font-weight:700 !important; }
-.btn { font-weight:700 !important; }
-/* Les chiffres gardent la police « terminal » : c'est le côté tableau de bord */
-.tuile .v, .grande .val, .d-note { font-weight:700 !important; }
-.tuile .t, .donut h3 { font-family:"Plus Jakarta Sans", sans-serif !important; text-transform:none !important; letter-spacing:0 !important; font-size:14px !important; font-weight:700 !important; color:var(--muted) !important; }
-table.pf th { font-family:"Plus Jakarta Sans", sans-serif !important; text-transform:none !important; letter-spacing:0 !important; font-size:13px !important; }
-.petite { border-radius:18px !important; }
-.trois div { border-radius:16px !important; }
-</style>
+
+<link rel="stylesheet" href="moderne.css" id="mix-accueil">
 <script>
 // Style choisi sur la page Personnaliser : « moderne » (par défaut) ou « terminal » (l'ancien style)
-(function () { var st = "moderne"; try { var a = JSON.parse(localStorage.getItem("ma-bourse-apparence")) || {}; st = (a.styles && a.styles.portefeuille) || "moderne"; } catch (e) {}
+(function () { var p = (location.pathname.split("/").pop() || "").replace(".html", ""), st = "moderne";
+  try { var a = JSON.parse(localStorage.getItem("ma-bourse-apparence")) || {}; st = (a.styles && a.styles[p]) || "moderne"; } catch (e) {}
   if (st === "terminal") { document.getElementById("mix-accueil").disabled = true; document.documentElement.classList.add("style-terminal"); } })();
 </script>
 </head>
 <body>
 <h1 class="sr">Suivi de mon portefeuille : PEA, compte-titres et crypto</h1>
 <div class="topbar"><div class="in">
-  <a class="logo" href="index.html" title="Retour à l'accueil"><i><svg aria-hidden="true" width="34" height="34" viewBox="0 0 34 34"><path d="M10 21c3-6 6 2 9-4s4-3 5-4" fill="none" stroke-width="2.6" stroke-linecap="round"/></svg><b class="losange">◆</b></i>Mon portefeuille</a>
+  <a class="logo" href="index.html" title="Retour à l'accueil"><i>◆</i>Mon portefeuille</a>
   <nav></nav>
   <div class="switch"><a href="index.html" title="Retour au menu principal">🏠 Home</a><a href="bourse.html">📈 Bourse</a><a href="crypto.html">🪙 Crypto</a><a class="on" href="portefeuille.html" aria-current="page">💼 Portefeuille</a><a href="macro.html">🌍 Macro</a><a href="simulateur.html">🧮 Simulateur</a></div>
   <div class="date" id="date"></div>
@@ -520,9 +498,15 @@ function afficher(){
     return { l, i, c, prixEur, val, inv, pv, j };
   });
   rows.forEach(r => r.poids = valeur && r.val != null ? r.val / valeur * 100 : null);
+  // Lignes regroupées par compte : PEA, puis compte-titres, puis crypto ; dans chaque compte, la plus grosse ligne d'abord
+  const ORDRE_CPT = ["pea", "cto", "crypto"];
+  rows.sort((a, b) => ORDRE_CPT.indexOf(compteDe(a.l)) - ORDRE_CPT.indexOf(compteDe(b.l)) || (b.val || 0) - (a.val || 0));
+  const totalCpt = {}; rows.forEach(r => { const k = compteDe(r.l); totalCpt[k] = totalCpt[k] || { v: 0, n: 0, pv: 0 }; totalCpt[k].v += r.val || 0; totalCpt[k].pv += r.pv || 0; totalCpt[k].n++; });
   const sym = { EUR: "€", USD: "$", GBX: "p", GBP: "£", CHF: "CHF" };
   t.innerHTML = `<table class="pf"><thead><tr><th>Valeur</th><th>Quantité</th><th class="cache-tel">Prix d'achat</th><th>Cours</th><th>Montant</th><th>+/- value</th><th class="cache-tel">Jour</th><th class="cache-tel">Poids</th><th></th></tr></thead><tbody>`
-    + rows.map(r => `<tr><td><div class="n">${esc(r.l.nom)}</div><div class="c">${esc(r.l.tv.split(":")[1].replace(r.l.type === "crypto" ? /EUR$/ : /^$/, ""))} · ${r.l.type === "etf" ? "ETF" : r.l.type === "crypto" ? "Crypto" : "Action"}<span class="cpt ${compteDe(r.l)}">${COMPTES[compteDe(r.l)]}</span></div></td>
+    + rows.map((r, k) => (k === 0 || compteDe(rows[k - 1].l) !== compteDe(r.l) ? (() => { const c = compteDe(r.l), t = totalCpt[c];
+        return `<tr class="groupe ${c}"><td colspan="9"><span class="g-nom">${COMPTES[c]}</span><span class="g-info">${t.n} ligne${t.n > 1 ? "s" : ""} · ${eur(t.v)}${valeur ? " · " + (t.v / valeur * 100).toLocaleString("fr-FR", { maximumFractionDigits: 1 }) + " %" : ""} · <span class="${sig(t.pv)}">${plus(t.pv)}</span></span></td></tr>`; })() : "")
+      + `<tr><td><div class="n">${esc(r.l.nom)}</div><div class="c">${esc(r.l.tv.split(":")[1].replace(r.l.type === "crypto" ? /EUR$/ : /^$/, ""))} · ${r.l.type === "etf" ? "ETF" : r.l.type === "crypto" ? "Crypto" : "Action"}<span class="cpt ${compteDe(r.l)}">${COMPTES[compteDe(r.l)]}</span></div></td>
       <td>${r.l.qte.toLocaleString("fr-FR", { maximumFractionDigits: 6 })}</td>
       <td class="cache-tel">${eur(r.l.pru)}</td>
       <td>${r.c.prix != null ? r.c.prix.toLocaleString("fr-FR", { maximumFractionDigits: 2 }) + " " + (sym[r.c.devise] || r.c.devise || "") : "…"}</td>
