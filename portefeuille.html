@@ -11,7 +11,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="any"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#0a0a0b">
 <!-- /seo -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg:#0a0a0b; --card:#111113; --card2:#251d52; --text:#ededed; --muted:#9b9ba1; --faint:#6b6b72;
@@ -309,19 +309,41 @@
 <script src="compte-config.js"></script>
 <script src="compte.js"></script>
 <link rel="stylesheet" href="theme.css">
+<style id="mix-accueil">
+/* Portefeuille : mélange du thème des pages (couleurs, chiffres en police « terminal ») et du style de l'accueil (police, cartes arrondies, titres) */
+body, button, input, select, .btn, .filtre button, .periodes button, nav a { font-family:"Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif !important; }
+.logo { font-size:19px !important; font-weight:800 !important; }
+.logo i { width:34px !important; height:34px !important; border-radius:50% !important; background:var(--accent) !important; box-shadow:none !important; }
+.logo i svg { display:block; }
+.logo i svg path { stroke:var(--bg); }
+nav a { font-size:14.5px !important; font-weight:600 !important; text-transform:none !important; letter-spacing:0 !important; border-radius:12px !important; padding:8px 12px !important; }
+@media (min-width:701px) and (max-width:1640px) { .topbar .date { display:none !important; } .topbar .in { gap:18px !important; } nav a { padding:8px 9px !important; font-size:14px !important; } }
+.switch { border-radius:14px !important; } .switch a { border-radius:10px !important; }
+/* Titres de section : numéro écrit à la main dans un rond */
+main section .tete h2 { font-size:24px !important; font-weight:800 !important; letter-spacing:-.015em !important; }
+main section .tete h2::before { font:700 22px "Caveat", cursive !important; color:var(--accent) !important; border:2px solid var(--accent) !important; border-radius:50% !important;
+  width:34px !important; height:34px !important; padding:0 !important; display:inline-grid !important; place-items:center; line-height:1; content:counter(sec) !important; }
+.aide { font-size:14.5px !important; line-height:1.6 !important; }
+/* Cartes arrondies, sans les coins « viseur » */
+.card { border-radius:22px !important; }
+.card::after { display:none !important; }
+html[data-theme="clair"] .card, html[data-theme="doux"] .card { border-color:transparent !important; box-shadow:0 1px 2px rgba(40,30,10,.04), 0 8px 24px rgba(40,30,10,.05) !important; }
+.btn, .filtre, .periodes, .ajout input, .champs input, .champs select, .obj-table input { border-radius:14px !important; }
+.filtre button, .periodes button { border-radius:10px !important; font-weight:700 !important; }
+.btn { font-weight:700 !important; }
+/* Les chiffres gardent la police « terminal » : c'est le côté tableau de bord */
+.tuile .v, .grande .val, .d-note { font-weight:700 !important; }
+.tuile .t, .donut h3 { font-family:"Plus Jakarta Sans", sans-serif !important; text-transform:none !important; letter-spacing:0 !important; font-size:14px !important; font-weight:700 !important; color:var(--muted) !important; }
+table.pf th { font-family:"Plus Jakarta Sans", sans-serif !important; text-transform:none !important; letter-spacing:0 !important; font-size:13px !important; }
+.petite { border-radius:18px !important; }
+.d-crit > div, .trois div { border-radius:16px !important; }
+</style>
 </head>
 <body>
 <h1 class="sr">Suivi de mon portefeuille : PEA, compte-titres et crypto</h1>
 <div class="topbar"><div class="in">
-  <a class="logo" href="index.html" title="Retour à l'accueil"><i>◆</i>Mon portefeuille</a>
-  <nav>
-    <a href="#resume">Résumé</a>
-    <a href="#lignes">Mes lignes</a>
-    <a href="#repartition">Répartition</a>
-    <a href="#diversification">Diversification</a>
-    <a href="#evolution">Évolution</a>
-    <a href="#objectifs">Objectifs</a>
-  </nav>
+  <a class="logo" href="index.html" title="Retour à l'accueil"><i><svg aria-hidden="true" width="34" height="34" viewBox="0 0 34 34"><path d="M10 21c3-6 6 2 9-4s4-3 5-4" fill="none" stroke-width="2.6" stroke-linecap="round"/></svg></i>Mon portefeuille</a>
+  <nav></nav>
   <div class="switch"><a href="index.html" title="Retour au menu principal">🏠 Home</a><a href="bourse.html">📈 Bourse</a><a href="crypto.html">🪙 Crypto</a><a class="on" href="portefeuille.html" aria-current="page">💼 Portefeuille</a><a href="macro.html">🌍 Macro</a><a href="simulateur.html">🧮 Simulateur</a></div>
   <div class="date" id="date"></div>
 </div></div>
