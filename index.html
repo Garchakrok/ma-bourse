@@ -221,6 +221,34 @@
   html.cahier .marge-bas { display:flex; }
   .marge-bas .griffon { height:64px; }
 
+
+  /* ===== Haut de page compact : titre à gauche, résumé du matin à droite ===== */
+  .haut { display:grid; grid-template-columns:minmax(0, 1.3fr) minmax(330px, 1fr); gap:16px; align-items:stretch; }
+  .haut .une { flex-direction:column; align-items:stretch; flex-wrap:nowrap; gap:22px; padding:clamp(22px, 3vw, 36px); }
+  .haut .une .texte { flex:none; }
+  .haut h1 { font-size:clamp(30px, 3.3vw, 44px); margin-top:14px; }
+  .haut .chapeau { font-size:16.5px; margin-top:12px; }
+  .haut .actions { margin-top:20px; }
+  .haut .mot { flex:none; padding:18px 20px; border-radius:20px; display:grid; grid-template-columns:1fr auto; align-items:end; gap:4px 18px; }
+  .haut .mot .etiq, .haut .mot .titre, .haut .mot p { grid-column:1; }
+  .haut .mot .titre { font-size:20px; margin-top:2px; }
+  .haut .mot p { font-size:14.5px; margin-top:4px; }
+  .haut .mot .lire { grid-column:2; grid-row:1 / span 3; margin-top:0; white-space:nowrap; }
+  html.cahier .haut .mot { transform:rotate(-.6deg); }
+  .griffon.g-courbe { width:130px; height:52px; margin-left:4px; }
+  .resume-col { padding:22px 24px; display:flex; flex-direction:column; }
+  .resume-tete h2 { margin:0; font-size:22px; }
+  .resume-tete .info { display:block; color:var(--doux); font-size:13px; margin-top:4px; }
+  .resume-col .resume { display:flex; flex-direction:column; gap:0; margin-top:10px; flex:1; justify-content:space-between; }
+  .resume-col .sujet { padding:14px 0 12px; border-radius:0; border-top:1px solid var(--trait); }
+  .resume-col .sujet .num { font-size:13px; }
+  .resume-col .sujet .num i { width:24px; height:24px; font-size:13px; }
+  html.cahier .resume-col .sujet .num i { font-size:18px; }
+  .resume-col .sujet h3 { font-size:16.5px; margin-top:8px; }
+  .resume-col .sujet p { font-size:14px; line-height:1.5; margin-top:4px; }
+  .resume-col .sujet a.suite { font-size:13.5px; padding-top:6px; }
+  .haut + .tete-section { margin-top:32px; }
+  @media (max-width:1000px) { .haut { grid-template-columns:1fr; } .haut .mot { grid-template-columns:1fr; } .haut .mot .lire { grid-column:1; grid-row:auto; justify-self:start; margin-top:10px; } }
   @media (max-width:1000px) { .reglages { grid-template-columns:1fr; } }
   @media (max-width:760px) {
     .enveloppe { padding:0 16px; }
@@ -261,6 +289,7 @@
 </header>
 
 <main class="enveloppe">
+  <div class="haut">
   <section class="une bloc">
     <div class="texte">
       <span class="badge">Gratuit · en français · sans jargon</span>
@@ -284,35 +313,32 @@
       <a class="lire" id="mot-lien" href="cours/">Lire le cours (2 min)</a>
     </aside>
   </section>
-
-  <div class="tete-section">
-    <h2>Le résumé du matin</h2>
-    <svg class="griffon g-equation" viewBox="0 0 300 56" aria-hidden="true">
-      <text x="8" y="34" font-size="30" transform="rotate(-3 8 34)">r ≈ i − π</text>
-      <path d="M8 46 C60 40 110 50 150 42"/>
-      <text x="170" y="38" font-size="22" transform="rotate(4 170 38)">(Fisher)</text>
-    </svg>
-    <span class="info" id="resume-info">Trois points, deux minutes de lecture.</span>
-  </div>
-  <div class="resume">
-    <article class="sujet bloc">
+  <section class="resume-col bloc" aria-labelledby="resume-titre">
+    <div class="resume-tete">
+      <h2 id="resume-titre">Le résumé du matin</h2>
+      <span class="info" id="resume-info">Trois points, deux minutes de lecture.</span>
+    </div>
+    <div class="resume">
+    <article class="sujet">
       <div class="num"><i>1</i>Bourse</div>
       <h3 id="r1-titre">Chargement…</h3>
       <p id="r1-texte"></p>
       <a class="suite" href="bourse.html">Voir la bourse →</a>
     </article>
-    <article class="sujet bloc">
+    <article class="sujet">
       <div class="num"><i>2</i>Macro</div>
       <h3 id="r2-titre">Chargement…</h3>
       <p id="r2-texte"></p>
       <a class="suite" id="r2-lien" href="macro.html">Comprendre en 2 minutes →</a>
     </article>
-    <article class="sujet bloc">
+    <article class="sujet">
       <div class="num"><i>3</i>À suivre</div>
       <h3 id="r3-titre">Chargement…</h3>
       <p id="r3-texte"></p>
       <a class="suite" href="bourse.html#agenda">Voir l'agenda →</a>
     </article>
+    </div>
+  </section>
   </div>
 
   <div class="tete-section">
