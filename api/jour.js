@@ -1,4 +1,6 @@
-// Mini-courbes du jour pour « Mes lignes » (Vercel l'exécute tout seul : /api/jour?tv=EURONEXT:AI,BITSTAMP:BTCEUR)
+// Mini-courbes (Vercel l'exécute tout seul) :
+//   /api/jour?tv=EURONEXT:AI,BITSTAMP:BTCEUR           → la journée (pour « Mes lignes » du portefeuille)
+//   /api/jour?plage=1a&tv=EURONEXT:AI,BITSTAMP:BTCEUR  → l'année, avec les dates (pour « Mes valeurs » et « Mes cryptos »)
 // Va chercher les cours de la journée chez Yahoo Finance côté serveur, puis renvoie une petite liste de prix par valeur.
 const SUFFIXES = {
   EURONEXT: [".PA", ".AS", ".BR", ".LS", ".IR"], XETR: [".DE"], FWB: [".F"], LSE: [".L"], LSIN: [".L"], MIL: [".MI"],
@@ -18,30 +20,33 @@ function candidats(tv){
   return (SUFFIXES[place] || [".PA", ""]).map(s => c + s);
 }
 
-async function jour(sym){
-  const r = await fetch("https://query1.finance.yahoo.com/v8/finance/chart/" + encodeURIComponent(sym) + "?interval=5m&range=1d",
+async function jour(sym, an){
+  const r = await fetch("https://query1.finance.yahoo.com/v8/finance/chart/" + encodeURIComponent(sym) + (an ? "?interval=1d&range=1y" : "?interval=5m&range=1d"),
     { headers: { "User-Agent": "Mozilla/5.0" } });
   if (!r.ok) return null;
   const j = await r.json(), res = j && j.chart && j.chart.result && j.chart.result[0];
   if (!res) return null;
-  const prix = ((res.indicators.quote[0] || {}).close || []).filter(x => x != null);
+  const brut = (res.indicators.quote[0] || {}).close || [], ts = res.timestamp || [], prix = [], temps = [];
+  brut.forEach((x, i) => { if (x != null) { prix.push(x); temps.push(ts[i]); } });
   if (prix.length < 2) return null;
-  const pas = Math.max(1, Math.ceil(prix.length / 60)), p = [];
-  for (let i = 0; i < prix.length; i += pas) p.push(+prix[i].toPrecision(6));
-  if ((prix.length - 1) % pas) p.push(+prix[prix.length - 1].toPrecision(6));
+  const pas = Math.max(1, Math.ceil(prix.length / (an ? 90 : 60))), p = [], t = [];
+  for (let i = 0; i < prix.length; i += pas) { p.push(+prix[i].toPrecision(6)); t.push(temps[i]); }
+  if ((prix.length - 1) % pas) { p.push(+prix[prix.length - 1].toPrecision(6)); t.push(temps[temps.length - 1]); }
   const pc = res.meta.chartPreviousClose ?? res.meta.previousClose;
-  return { p, pc: pc != null ? +(+pc).toPrecision(6) : null };
+  const d = { p, pc: pc != null ? +(+pc).toPrecision(6) : null };
+  if (an) { d.t = t; d.dev = res.meta.currency || null; d.der = res.meta.regularMarketPrice != null ? +(+res.meta.regularMarketPrice).toPrecision(6) : null; }
+  return d;
 }
 
 module.exports = async (req, res) => {
-  const liste = String((req.query && req.query.tv) || "").split(",").filter(Boolean).slice(0, 40);
+  const liste = String((req.query && req.query.tv) || "").split(",").filter(Boolean).slice(0, 40), an = (req.query && req.query.plage) === "1a";
   const out = {};
   await Promise.all(liste.map(async tv => {
     for (const s of candidats(tv)) {
-      try { const d = await jour(s); if (d) { out[tv] = d; return; } } catch (e) {}
+      try { const d = await jour(s, an); if (d) { out[tv] = d; return; } } catch (e) {}
     }
   }));
-  res.setHeader("Cache-Control", "s-maxage=300, stale-while-revalidate=600");
+  res.setHeader("Cache-Control", an ? "s-maxage=3600, stale-while-revalidate=7200" : "s-maxage=300, stale-while-revalidate=600");
   res.setHeader("Content-Type", "application/json; charset=utf-8");
   res.status(200).send(JSON.stringify(out));
 };

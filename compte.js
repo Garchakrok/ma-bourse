@@ -28,6 +28,8 @@
   document.documentElement.setAttribute("data-theme", t);
   window.TV_THEME = (t === "clair" || t === "doux") ? "light" : "dark";
   window.TV_FOND = FONDS[t];
+  function cahierOn() { var a = lireApp(), c = a.cahier; if (c == null) { try { c = localStorage.getItem("ma-bourse-cahier"); } catch (e) {} } return (c || "1") === "1"; }
+  if (page !== "accueil" && page !== "cours") document.documentElement.classList.toggle("cahier", cahierOn());
 
   window.MPB_APPARENCE = {
     page: page, themes: THEMES, theme: function (p) { return themeDe(p || page); },
@@ -59,20 +61,154 @@
     z.innerHTML = '<button type="button" aria-haspopup="true" aria-expanded="false" title="Thème de cette page"><span class="rond" style="background:' + actuel[2] + '"></span><span class="nom">Thème</span></button>' +
       '<div class="pop" role="dialog" aria-label="Thème de cette page"><b>Thème de cette page</b><div class="liste-t" role="radiogroup">' +
       THEMES.map(function (x) { return '<button type="button" role="radio" aria-checked="' + (x[0] === t) + '" data-t="' + x[0] + '"' + (x[0] === t ? ' class="on"' : "") + '><span class="rond" style="background:' + x[2] + '"></span>' + x[1] + "</button>"; }).join("") +
-      "</div><small>Chaque page garde son propre thème. Connecté avec Google, il vous suit sur tous vos écrans.</small>" +
+      "</div>" + '<button type="button" class="cahier-opt" role="switch" aria-checked="' + document.documentElement.classList.contains("cahier") + '">Fond cahier<span class="interr" aria-hidden="true"><i></i></span></button>' +
+      "<small>Chaque page garde son propre thème. Connecté avec Google, il vous suit sur tous vos écrans.</small>" +
       (page === "personnaliser" ? "" : '<a class="tous" href="' + (page === "cours" ? "../" : "") + 'personnaliser.html#' + page + '">Tous les réglages →</a>') + "</div>";
     barre.appendChild(z);
     if (page !== "personnaliser") { var lien = document.createElement("a"); lien.className = "btn-perso"; lien.href = (page === "cours" ? "../" : "") + "personnaliser.html#" + page;
       lien.innerHTML = '<span aria-hidden="true">✎</span> Personnaliser'; lien.title = "Tous les réglages de cette page"; barre.appendChild(lien); }
     var b = z.querySelector("button");
     b.onclick = function (e) { e.stopPropagation(); var o = z.classList.toggle("ouvert"); b.setAttribute("aria-expanded", o); };
-    z.querySelectorAll(".pop button").forEach(function (x) { x.onclick = function () {
+    var bc = z.querySelector(".cahier-opt");
+    bc.onclick = function (e) { e.stopPropagation(); var on = !document.documentElement.classList.contains("cahier");
+      document.documentElement.classList.toggle("cahier", on); bc.setAttribute("aria-checked", on); window.MPB_APPARENCE.choisirCahier(on); };
+    z.querySelectorAll(".pop .liste-t button").forEach(function (x) { x.onclick = function () {
       if (x.dataset.t === t) { z.classList.remove("ouvert"); return; }
       window.MPB_APPARENCE.choisir(x.dataset.t); location.reload(); }; });
     document.addEventListener("click", function (e) { if (!z.contains(e.target)) { z.classList.remove("ouvert"); b.setAttribute("aria-expanded", "false"); } });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") z.classList.remove("ouvert"); });
   }
   window.MPB_APPARENCE.bouton = bouton;
+
+  // Petits dessins au crayon (visibles seulement en mode cahier) : un petit à côté des titres, un plus grand dans les coins vides
+  var S = function (w, h, r, corps, cls) { return '<svg class="' + (cls || "griffon-t") + '" aria-hidden="true" viewBox="0 0 ' + w + " " + h + '" width="' + w + '" height="' + h + '" style="--r:' + r + 'deg">' + corps + "</svg>"; };
+  var PETITS = [
+    S(70, 30, -4, '<path d="M4 24 C18 6 34 26 48 12 L62 6"/><path d="M54 4 L63 6 L59 14"/>'),
+    S(56, 30, -2, '<path d="M4 26 L52 26"/><rect x="8" y="16" width="8" height="10"/><rect x="22" y="9" width="8" height="17"/><rect x="36" y="4" width="8" height="22"/>'),
+    S(60, 30, 4, '<text x="4" y="23" font-size="24">€ $ £</text>'),
+    S(40, 30, 6, '<path d="M20 4 L24 13 L34 14 L26 20 L29 29 L20 24 L11 29 L14 20 L6 14 L16 13 Z"/>'),
+    S(80, 30, -3, '<text x="4" y="23" font-size="22">à suivre !</text>'),
+    S(46, 30, 3, '<circle cx="16" cy="15" r="11"/><path d="M16 4 L16 15 L26 20"/><path d="M34 8 L42 8 M38 4 L38 12"/>')
+  ];
+  var GRANDS = [
+    // Tirelire
+    S(200, 80, -4, '<path d="M30 46 C30 26 52 18 76 20 C98 22 112 34 112 48 C112 60 104 66 98 68 L96 76 L86 76 L84 70 L56 70 L54 76 L44 76 L42 68 C34 64 30 56 30 46 Z"/><path d="M60 22 L66 10 L74 20"/><circle cx="96" cy="38" r="2"/><path d="M112 46 L120 44 L120 52 L112 52"/><path d="M64 28 L84 28"/><circle cx="74" cy="8" r="6"/><text x="70" y="11" font-size="9" stroke="none">€</text><text x="122" y="30" font-size="20">épargne</text>', "griffon-coin"),
+    // Chandeliers
+    S(200, 80, 3, '<path d="M8 72 L142 72"/><path d="M24 20 L24 60"/><rect x="18" y="30" width="12" height="20"/><path d="M50 26 L50 66"/><rect x="44" y="36" width="12" height="22"/><path d="M76 10 L76 50"/><rect x="70" y="16" width="12" height="26"/><path d="M102 4 L102 40"/><rect x="96" y="8" width="12" height="20"/><text x="114" y="22" font-size="18">↗</text>', "griffon-coin"),
+    // Pile de pièces
+    S(200, 80, -2, '<ellipse cx="50" cy="66" rx="26" ry="8"/><path d="M24 66 L24 58 M76 66 L76 58"/><ellipse cx="50" cy="58" rx="26" ry="8"/><path d="M24 58 L24 50 M76 58 L76 50"/><ellipse cx="50" cy="50" rx="26" ry="8"/><path d="M24 50 L24 42 M76 50 L76 42"/><ellipse cx="50" cy="42" rx="26" ry="8"/><text x="45" y="47" font-size="14">€</text><text x="88" y="40" font-size="22">intérêts</text><text x="92" y="62" font-size="22">composés</text>', "griffon-coin"),
+    // Camembert
+    S(200, 80, 4, '<circle cx="42" cy="42" r="30"/><path d="M42 12 L42 42 L68 56"/><path d="M42 42 L16 58"/><text x="82" y="34" font-size="20">ne pas tout</text><text x="82" y="58" font-size="20">miser au même</text><text x="96" y="78" font-size="20">endroit</text>', "griffon-coin"),
+    // Formule
+    S(200, 80, -3, '<text x="6" y="34" font-size="24">PER = cours / BPA</text><path d="M8 44 C40 52 90 38 140 46"/><text x="30" y="72" font-size="20">r = 3 % / an</text>', "griffon-coin"),
+    // Loupe sur une courbe
+    S(200, 80, 2, '<path d="M6 66 L26 54 L40 60 L60 36 L76 44 L96 20"/><circle cx="104" cy="34" r="20"/><path d="M118 48 L134 66"/><text x="94" y="40" font-size="14">?</text>', "griffon-coin"),
+    // Billet
+    S(200, 80, -5, '<rect x="10" y="16" width="110" height="52" rx="6"/><rect x="16" y="22" width="98" height="40" rx="3"/><circle cx="65" cy="42" r="13"/><text x="59" y="49" font-size="20">€</text><text x="22" y="38" font-size="12">100</text><text x="94" y="58" font-size="12">100</text>', "griffon-coin"),
+    // Inflation
+    S(200, 80, 3, '<text x="4" y="30" font-size="22">inflation ↑</text><text x="4" y="60" font-size="22">pouvoir d\'achat ↓</text><path d="M118 10 C130 20 130 40 118 50"/>', "griffon-coin")
+  ];
+  // Le petit chiffre du portefeuille : la vraie variation du jour, mise à jour avec les cours
+  function majChiffre() {
+    var g = document.getElementById("griffon-jour"), src = document.getElementById("t-jourp"); if (!g || !src) return;
+    var v = (src.textContent || "").trim(), txt = g.querySelector("text");
+    txt.textContent = v ? v + " auj." : "… auj.";
+    g.style.color = /^-|^−/.test(v) ? "var(--neg)" : /^\+/.test(v) ? "var(--pos)" : "";
+  }
+  function griffons() {
+    if (page === "accueil" || page === "cours" || page === "mentions-legales" || page === "confidentialite") return;
+    var h = document.querySelectorAll("main .tete h2"), k = 0;
+    Array.prototype.forEach.call(h, function (x) {
+      if (x.id === "titre-detail" || x.querySelector(".griffon-t") || k >= 6) return;
+      var html = PETITS[k % PETITS.length];
+      if (page === "portefeuille" && k === 1) html = '<svg class="griffon-t" id="griffon-jour" aria-hidden="true" viewBox="0 0 120 30" width="120" height="30" style="--r:3deg"><text x="4" y="23" font-size="24">… auj.</text></svg>';
+      x.insertAdjacentHTML("beforeend", html); k++;
+    });
+    // Grands dessins dans les en-têtes de section qui n'ont rien à droite
+    var t = document.querySelectorAll("main .tete"), n = 0, depart = ["bourse", "crypto", "portefeuille", "macro", "simulateur", "personnaliser"].indexOf(page) * 3;
+    Array.prototype.forEach.call(t, function (x) {
+      if (x.children.length !== 1 || x.querySelector("button, input, select, a, .griffon-coin") || x.querySelector("#titre-detail")) return;
+      return; // remplacés par les grands schémas derrière les cartes
+    });
+    majChiffre();
+  }
+  window.MPB_APPARENCE.majChiffre = majChiffre;
+
+  // Grands schémas d'économie au crayon, glissés DERRIÈRE les cartes (on ne les voit qu'en partie, entre les blocs)
+  var F = function (titre, corps) { return '<svg viewBox="0 0 380 270" width="380" height="270" aria-hidden="true">' + corps + '<text x="190" y="262" font-size="22" text-anchor="middle">' + titre + "</text></svg>"; };
+  var AXES = function (x, y) { return '<path d="M40 20 L40 220 L360 220"/><path d="M34 30 L40 20 L46 30 M350 214 L360 220 L350 226"/><text x="8" y="22" font-size="20">' + y + '</text><text x="318" y="246" font-size="20">' + x + "</text>"; };
+  var SCHEMAS = [
+    F("courbe de Phillips", AXES("u", "π") + '<path d="M70 40 C90 150 160 190 340 200"/><circle cx="120" cy="140" r="4"/><path d="M120 140 L120 220 M40 140 L120 140" stroke-dasharray="5 6"/><text x="128" y="134" font-size="18">court terme</text><path d="M250 30 L250 210" stroke-dasharray="2 8"/><text x="256" y="48" font-size="18">NAIRU</text>'),
+    F("règle de Taylor", '<text x="12" y="60" font-size="26">i = r* + π + ½(π − π*) + ½(y − y*)</text><path d="M14 74 C120 84 250 66 370 78"/>' + '<path d="M40 110 L40 220 L360 220"/><path d="M50 200 C110 180 150 120 210 140 S300 120 350 100"/><path d="M50 210 C110 190 150 150 210 160 S300 140 350 130" stroke-dasharray="6 6"/><text x="300" y="96" font-size="18">taux BCE</text><text x="292" y="160" font-size="18">Taylor</text>'),
+    F("IS – LM", AXES("Y", "r") + '<path d="M70 50 C140 120 220 170 340 200"/><path d="M70 200 C160 180 250 120 340 50"/><text x="330" y="192" font-size="20">IS</text><text x="330" y="44" font-size="20">LM</text><path d="M204 136 L204 220 M40 136 L204 136" stroke-dasharray="5 6"/><text x="196" y="242" font-size="18">Y*</text><text x="12" y="142" font-size="18">r*</text>'),
+    F("offre et demande", AXES("Q", "P") + '<path d="M70 50 L330 200"/><path d="M70 200 L330 50"/><text x="334" y="206" font-size="20">D</text><text x="334" y="50" font-size="20">O</text><circle cx="200" cy="125" r="4"/><path d="M200 125 L200 220 M40 125 L200 125" stroke-dasharray="5 6"/><text x="12" y="130" font-size="18">P*</text><text x="192" y="242" font-size="18">Q*</text>'),
+    F("courbe de Laffer", AXES("t", "recettes") + '<path d="M40 220 C110 20 250 20 350 220"/><path d="M195 70 L195 220" stroke-dasharray="5 6"/><text x="186" y="242" font-size="18">t*</text><text x="70" y="60" font-size="18">trop d\'impôt</text><text x="80" y="80" font-size="18">tue l\'impôt</text>'),
+    F("courbe des taux", AXES("maturité", "taux") + '<path d="M60 170 C120 110 220 90 340 80"/><path d="M60 90 C120 120 220 140 340 150" stroke-dasharray="6 6"/><text x="56" y="242" font-size="16">2 a</text><text x="190" y="242" font-size="16">10 a</text><text x="320" y="242" font-size="16">30 a</text><text x="250" y="70" font-size="18">normale</text><text x="250" y="172" font-size="18">inversée !</text>'),
+    F("frontière efficiente", AXES("σ", "E(r)") + '<path d="M150 210 C90 170 90 110 140 80 C200 50 270 40 350 34"/><path d="M40 170 L350 40"/><circle cx="210" cy="96" r="4"/><text x="218" y="118" font-size="18">portefeuille tangent</text><circle cx="250" cy="150" r="3"/><circle cx="290" cy="120" r="3"/><circle cx="220" cy="170" r="3"/><text x="44" y="164" font-size="16">r<tspan font-size="12" dy="4">f</tspan></text>'),
+    F("cycle économique", '<path d="M20 220 L370 220"/><path d="M20 160 C60 100 90 60 130 60 C170 60 200 200 240 200 C280 200 320 70 370 60"/><path d="M20 190 L370 90" stroke-dasharray="4 8"/><text x="112" y="48" font-size="18">pic</text><text x="222" y="214" font-size="18">creux</text><text x="40" y="96" font-size="18">expansion</text><text x="150" y="150" font-size="18">récession</text><text x="290" y="120" font-size="16">tendance</text>'),
+    F("Black-Scholes", '<text x="14" y="70" font-size="26">C = S·N(d₁) − K·e<tspan dy="-10" font-size="16">−rT</tspan><tspan dy="10">·N(d₂)</tspan></text><text x="14" y="120" font-size="22">d₁ = [ln(S/K) + (r + σ²/2)T] / σ√T</text><path d="M60 220 C120 220 150 150 190 150 C230 150 260 220 320 220"/><path d="M190 150 L190 220" stroke-dasharray="4 6"/>'),
+    F("intérêts composés", AXES("t", "€") + '<path d="M40 200 C160 196 260 150 350 30"/><path d="M40 200 L350 150" stroke-dasharray="6 6"/><text x="16" y="60" font-size="22">C·(1 + r)ⁿ</text><text x="280" y="140" font-size="16">simples</text>')
+  ];
+  function fondSchemas() {
+    var main = document.querySelector("main");
+    if (!main || page === "accueil" || page === "cours" || page === "mentions-legales" || page === "confidentialite") return;
+    var fond = document.createElement("div"); fond.className = "fond-schemas"; fond.setAttribute("aria-hidden", "true");
+    main.insertBefore(fond, main.firstChild);
+    var depart = ["bourse", "crypto", "portefeuille", "macro", "simulateur", "personnaliser"].indexOf(page) * 2, dernier = "";
+    // Cherche les zones vides de la page (ni carte, ni texte, ni bouton) et y pose les schémas :
+    // la plus grande partie se voit, un bord passe sous une carte (effet « easter egg »)
+    var CASE = 20, LS = 440, HS = 310;
+    function occupe(m, l, h) {
+      var hb = m.getBoundingClientRect(), cols = Math.ceil(l / CASE), lignes = Math.ceil(h / CASE), g = new Uint8Array(cols * lignes);
+      var els = m.querySelectorAll("*");
+      for (var i = 0; i < els.length; i++) {
+        var e = els[i];
+        if (e.closest(".fond-schemas") || e.closest("svg") && e.tagName.toLowerCase() !== "svg") continue;
+        var cs = getComputedStyle(e); if (cs.display === "none" || cs.visibility === "hidden") continue;
+        var plein = (cs.backgroundColor !== "rgba(0, 0, 0, 0)" && cs.backgroundColor !== "transparent") || cs.backgroundImage !== "none" || /^(INPUT|SELECT|TEXTAREA|BUTTON|IMG|CANVAS|IFRAME|TABLE)$/.test(e.tagName) || e.tagName.toLowerCase() === "svg";
+        if (!plein) { for (var n = e.firstChild; n; n = n.nextSibling) if (n.nodeType === 3 && n.nodeValue.trim()) { plein = true; break; } }
+        if (!plein) continue;
+        var r = e.getBoundingClientRect(); if (!r.width || !r.height) continue;
+        var x0 = Math.max(0, Math.floor((r.left - hb.left - 6) / CASE)), x1 = Math.min(cols, Math.ceil((r.right - hb.left + 6) / CASE));
+        var y0 = Math.max(0, Math.floor((r.top - hb.top - 6) / CASE)), y1 = Math.min(lignes, Math.ceil((r.bottom - hb.top + 6) / CASE));
+        for (var y = y0; y < y1; y++) for (var x = x0; x < x1; x++) g[y * cols + x] = 1;
+      }
+      return { g: g, cols: cols, lignes: lignes };
+    }
+    function placer() {
+      // hauteur réelle du contenu (certaines vues débordent de <main>, comme l'accueil de la page Macro)
+      var hb = main.getBoundingClientRect(), h = main.scrollHeight, l = main.clientWidth;
+      Array.prototype.forEach.call(main.children, function (e) { if (e !== fond) h = Math.max(h, e.getBoundingClientRect().bottom - hb.top); });
+      h = Math.round(h); var cle = h + ":" + l; if (cle === dernier) return; dernier = cle;
+      fond.innerHTML = ""; fond.style.height = h + "px";
+      var o = occupe(main, l, h), cols = o.cols, lignes = o.lignes, g = o.g;
+      var html = "", vus = 0, max = Math.max(2, Math.round(h / 480)), tailles = [1, .72], ti = 0;
+      while (vus < max && ti < tailles.length) {
+        var k = tailles[ti], cw = Math.ceil(LS * k / CASE), ch = Math.ceil(HS * k / CASE);
+        // sommes cumulées pour compter vite les cases occupées sous chaque emplacement possible
+        var P = new Uint32Array((cols + 1) * (lignes + 1));
+        for (var y = 0; y < lignes; y++) for (var x = 0; x < cols; x++) P[(y + 1) * (cols + 1) + x + 1] = g[y * cols + x] + P[y * (cols + 1) + x + 1] + P[(y + 1) * (cols + 1) + x] - P[y * (cols + 1) + x];
+        var mieux = null, note = 0, total = cw * ch;
+        for (var y = 0; y + ch <= lignes; y++) for (var x = 0; x + cw <= cols; x++) {
+          var pris = P[(y + ch) * (cols + 1) + x + cw] - P[y * (cols + 1) + x + cw] - P[(y + ch) * (cols + 1) + x] + P[y * (cols + 1) + x];
+          var vu = 1 - pris / total, n = vu >= .97 ? .8 : vu; // on préfère qu'un petit bout soit caché
+          if (n > note) { note = n; mieux = [x, y]; }
+        }
+        if (!mieux || note < .5) { ti++; continue; }
+        var r = [-5, 4, -3, 6, -4, 3][vus % 6];
+        html += '<div class="schema" style="left:' + mieux[0] * CASE + "px;top:" + mieux[1] * CASE + "px;transform:rotate(" + r + 'deg)">' + SCHEMAS[(depart + vus) % SCHEMAS.length].replace('width="380" height="270"', 'width="' + Math.round(LS * k) + '" height="' + Math.round(HS * k) + '"') + "</div>";
+        // la zone prise ne sert plus (pas deux schémas l'un sur l'autre)
+        for (var yy = Math.max(0, mieux[1] - 2); yy < Math.min(lignes, mieux[1] + ch + 2); yy++) for (var xx = Math.max(0, mieux[0] - 2); xx < Math.min(cols, mieux[0] + cw + 2); xx++) g[yy * cols + xx] = 1;
+        vus++;
+      }
+      fond.innerHTML = html;
+    }
+    var attente; function plus_tard() { clearTimeout(attente); attente = setTimeout(placer, 400); }
+    plus_tard(); window.addEventListener("load", function () { dernier = ""; plus_tard(); });
+    if (window.ResizeObserver) new ResizeObserver(plus_tard).observe(main); else setInterval(placer, 3000);
+  }
+  window.MPB_APPARENCE.fondSchemas = fondSchemas;
+  window.MPB_APPARENCE.griffons = griffons;
 })();
 // Comptes Google + sauvegarde en ligne (Firebase Auth + Firestore)
 // Les données restent aussi dans le navigateur (localStorage) : le site marche sans compte.
@@ -233,6 +369,6 @@
       .catch(function (e) { alert("Suppression impossible : " + ((e && e.message) || e)); });
   }
 
-  function init() { construire(); if (window.MPB_APPARENCE) window.MPB_APPARENCE.bouton(); if (config && enLigne) demarrer().catch(function () {}); }
+  function init() { construire(); if (window.MPB_APPARENCE) { window.MPB_APPARENCE.bouton(); window.MPB_APPARENCE.griffons(); window.MPB_APPARENCE.fondSchemas(); } if (config && enLigne) demarrer().catch(function () {}); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();

@@ -348,3 +348,60 @@ header .choix-theme { margin-right:10px; }
 .logo .logo-mpb { width:36px; height:36px; flex:none; display:block; }
 html[data-theme="neon"] .logo .logo-mpb { filter:drop-shadow(0 0 5px rgba(255,43,214,.7)); }
 html[data-theme="vert"] .logo .logo-mpb { filter:drop-shadow(0 0 5px rgba(57,255,136,.6)); }
+
+/* ===== Mode cahier sur toutes les pages (même réglage que l'accueil et les cours) ===== */
+html { --crayon:#f5a524; --grille:rgba(255,255,255,.05); --marge:rgba(245,165,36,.35); }
+html[data-theme="clair"] { --crayon:#1d4ed8; --grille:rgba(60,50,35,.10); --marge:rgba(220,38,38,.35); }
+html[data-theme="doux"] { --crayon:#2f4fb5; --grille:rgba(14,122,96,.11); --marge:rgba(194,65,12,.35); }
+html[data-theme="neon"] { --crayon:#00e5ff; --grille:rgba(190,120,255,.08); --marge:rgba(255,43,214,.4); }
+html[data-theme="ocean"] { --crayon:#93c5fd; --grille:rgba(148,197,255,.07); --marge:rgba(45,212,191,.35); }
+html[data-theme="vert"] { --crayon:#39ff88; --grille:rgba(57,255,136,.07); --marge:rgba(57,255,136,.35); }
+html.cahier body {
+  background-color:var(--bg) !important;
+  background-image:linear-gradient(var(--grille) 1px, transparent 1px), linear-gradient(90deg, var(--grille) 1px, transparent 1px) !important;
+  background-size:26px 26px, 26px 26px !important; background-position:-1px -1px !important; background-attachment:scroll !important;
+}
+html.cahier body::before { content:""; position:fixed; top:0; bottom:0; left:max(28px, calc(50% - 736px)); width:2px; background:var(--marge); pointer-events:none; z-index:0; }
+html.cahier main, html.cahier footer { position:relative; z-index:1; }
+.griffon-t { display:none; color:var(--crayon); pointer-events:none; flex:none; margin-left:6px; opacity:.85; transform:rotate(var(--r, -3deg)); }
+.griffon-t text { font-family:"Caveat", cursive; fill:currentColor; }
+.griffon-t path, .griffon-t rect, .griffon-t circle { fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+html.cahier .griffon-t { display:block; }
+html[data-theme="neon"] .griffon-t, html[data-theme="vert"] .griffon-t { filter:drop-shadow(0 0 4px currentColor); }
+/* Interrupteur « Fond cahier » dans le menu Thème */
+.choix-theme .pop .cahier-opt { display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%; margin:10px 0 0; padding:10px 2px 0; border:0; border-top:1px solid var(--border); border-radius:0; background:none; min-height:0; font:600 13px "Plus Jakarta Sans", "Inter", system-ui, sans-serif; color:var(--text); cursor:pointer; }
+.choix-theme .pop .cahier-opt .interr { width:36px; height:20px; border-radius:999px; background:var(--border); position:relative; transition:background .15s; flex:none; }
+.choix-theme .pop .cahier-opt .interr i { position:absolute; top:2px; left:2px; width:16px; height:16px; border-radius:50%; background:#fff; box-shadow:0 1px 2px rgba(0,0,0,.25); transition:left .15s; }
+.choix-theme .pop .cahier-opt[aria-checked="true"] .interr { background:var(--accent); }
+.choix-theme .pop .cahier-opt[aria-checked="true"] .interr i { left:18px; }
+@media (max-width:700px) { html.cahier body::before { display:none; } .griffon-t { display:none !important; } }
+.griffon-coin { display:none; color:var(--crayon); pointer-events:none; flex:none; align-self:center; opacity:.75; transform:rotate(var(--r, -3deg)); margin-right:clamp(0px, 4vw, 60px); overflow:visible; }
+.griffon-coin text { font-family:"Caveat", cursive; fill:currentColor; }
+.griffon-coin path, .griffon-coin rect, .griffon-coin circle, .griffon-coin ellipse { fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+.griffon-coin text[stroke="none"] { stroke:none; }
+html.cahier .griffon-coin { display:block; }
+html[data-theme="neon"] .griffon-coin, html[data-theme="vert"] .griffon-coin { filter:drop-shadow(0 0 4px currentColor); }
+@media (max-width:1100px) { .griffon-coin { display:none !important; } }
+/* Grands schémas derrière les cartes (mode cahier) : z-index négatif = sous les cartes, au-dessus du quadrillage */
+.fond-schemas { display:none; }
+html.cahier .fond-schemas { display:block; position:absolute; top:0; left:0; right:0; z-index:-1; overflow:hidden; pointer-events:none; color:var(--crayon); opacity:.4; }
+html[data-theme="clair"].cahier .fond-schemas, html[data-theme="doux"].cahier .fond-schemas { opacity:.34; }
+.fond-schemas .schema { position:absolute; transform-origin:center; }
+.fond-schemas svg { display:block; overflow:visible; }
+.fond-schemas text { font-family:"Caveat", cursive; fill:currentColor; }
+.fond-schemas path, .fond-schemas circle { fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+@media (max-width:900px) { html.cahier .fond-schemas { display:none; } }
+/* Mini-courbes des cartes « Mes valeurs » / « Mes cryptos » */
+.mini-courbe { display:block; }
+.mini-courbe .mc-ax { font:500 9.5px var(--mono); fill:var(--faint); }
+.mini-courbe .mc-prix { font:700 13px var(--mono); fill:var(--text); }
+.mini-courbe .mc-perf { font:600 11px var(--mono); }
+
+/* Trous de perforation à gauche de la marge (mode cahier) */
+html.cahier { --trou:rgba(60,50,35,.16); --trou-bord:rgba(60,50,35,.22); }
+html.cahier[data-theme="terminal"], html.cahier[data-theme="neon"], html.cahier[data-theme="ocean"], html.cahier[data-theme="vert"],
+html.cahier[data-accueil="terminal"], html.cahier[data-accueil="neon"], html.cahier[data-accueil="ocean"], html.cahier[data-accueil="vert"] { --trou:rgba(0,0,0,.55); --trou-bord:rgba(255,255,255,.10); }
+html.cahier body::after { content:""; position:fixed; top:0; bottom:0; left:max(4px, calc(50% - 768px)); width:18px; pointer-events:none; z-index:0;
+  background-image:radial-gradient(circle at 9px 9px, var(--trou) 0 6.5px, var(--trou-bord) 6.5px 8px, transparent 8.5px);
+  background-size:18px 112px; background-position:0 40px; background-repeat:repeat-y; }
+@media (max-width:700px) { html.cahier body::after { display:none; } }

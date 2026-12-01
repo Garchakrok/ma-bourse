@@ -532,7 +532,7 @@ function afficher(){
   if (!vues.length) {
     t.innerHTML = `<div class="vide"><b>${LIGNES.length ? "Aucune ligne sur ce compte" : "Votre portefeuille est vide"}</b>Cliquez sur « + Ajouter une ligne » pour saisir ${LIGNES.length ? "une position" : "votre première position"}.</div>`;
     ["t-valeur","t-investi","t-pv","t-jour"].forEach(id => document.getElementById(id).textContent = "–");
-    ["t-pvp","t-jourp"].forEach(id => document.getElementById(id).textContent = "");
+    ["t-pvp","t-jourp"].forEach(id => document.getElementById(id).textContent = ""); if (window.MPB_APPARENCE && MPB_APPARENCE.majChiffre) MPB_APPARENCE.majChiffre();
     donut("d-lignes", "l-lignes", []); donut("d-types", "l-types", []); afficherDivers(); afficherCourbes(); afficherObjectifs(); return;
   }
   let valeur = 0, investi = 0, jour = 0, complet = true;
@@ -572,6 +572,7 @@ function afficher(){
   const ePvp = document.getElementById("t-pvp"); ePvp.textContent = investi ? pct(pv / investi * 100) : ""; ePvp.className = "s " + sig(pv);
   const eJ = document.getElementById("t-jour"); eJ.textContent = plus(jour); eJ.className = "v " + sig(jour);
   const avant = valeur - jour, eJp = document.getElementById("t-jourp"); eJp.textContent = avant ? pct(jour / avant * 100) : ""; eJp.className = "s " + sig(jour);
+  if (window.MPB_APPARENCE && MPB_APPARENCE.majChiffre) MPB_APPARENCE.majChiffre();
 
   const parLigne = rows.filter(r => r.val).sort((a, b) => b.val - a.val);
   donut("d-lignes", "l-lignes", parLigne.map(r => ({ n: r.l.nom + (rows.filter(x => x.l.tv === r.l.tv).length > 1 ? " · " + COMPTES[compteDe(r.l)] : ""), v: r.val })));

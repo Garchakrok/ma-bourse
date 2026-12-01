@@ -11,7 +11,7 @@
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml"><link rel="icon" href="favicon.ico?v=2" sizes="any"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=2"><meta name="theme-color" content="#0a0a0b">
 <!-- /seo -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg:#0a0a0b; --card:#111113; --card2:#251d52; --text:#ededed; --muted:#9b9ba1; --faint:#6b6b72;
@@ -192,6 +192,7 @@
 </style>
 <script src="compte-config.js"></script>
 <script src="compte.js"></script>
+<script src="mini-courbes.js"></script>
 <link rel="stylesheet" href="theme.css">
 <link rel="stylesheet" href="moderne.css" id="mix-accueil">
 <script>
@@ -364,7 +365,7 @@ function rangerAutres(){
 }
 
 // Petites fenêtres : un clic affiche le détail sur cette page
-const apercu = document.getElementById("apercu");
+const apercu = document.getElementById("apercu"), LISTE_COURBES = [];
 VALEURS.forEach((v, i) => {
   const c = document.createElement("div"); c.className = "card bloque"; c.title = "Voir le détail de " + v.nom;
   const nomEl = document.createElement("div"); nomEl.className = "nom"; nomEl.textContent = v.nom;
@@ -380,8 +381,10 @@ VALEURS.forEach((v, i) => {
   c.addEventListener("click", () => { if (glisseFini) { glisseFini = false; return; }
     choisir(VALEURS.indexOf(v)); document.getElementById("detail").scrollIntoView({ behavior: "smooth" }); });
   activerGlisser(c);
-  widget(zone, "mini-symbol-overview", { symbol: v.tv, width: "100%", height: "100%", dateRange: "12M", noTimeScale: true });
+  LISTE_COURBES.push({ tv: v.tv, zone });
 });
+// Mini-courbes sur 1 an avec échelle (dates et valeurs) ; si les cours ne viennent pas, ancien widget TradingView avec les dates
+MiniCourbes.charger(LISTE_COURBES, (zone, tv) => widget(zone, "mini-symbol-overview", { symbol: tv, width: "100%", height: "100%", dateRange: "12M", noTimeScale: false }));
 
 // Actualités de mes valeurs (onglets)
 // Partie retirée pour l'instant (1er décembre) : le code reste, mais ne s'exécute que si la partie est sur la page

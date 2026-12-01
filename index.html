@@ -236,6 +236,16 @@
   .marge-bas .griffon { height:64px; }
 
 
+
+  /* Trous de perforation à gauche de la marge (mode cahier) */
+  html.cahier { --trou:rgba(60,50,35,.16); --trou-bord:rgba(60,50,35,.22); }
+  html.cahier[data-theme="terminal"], html.cahier[data-theme="neon"], html.cahier[data-theme="ocean"], html.cahier[data-theme="vert"],
+  html.cahier[data-accueil="terminal"], html.cahier[data-accueil="neon"], html.cahier[data-accueil="ocean"], html.cahier[data-accueil="vert"] { --trou:rgba(0,0,0,.55); --trou-bord:rgba(255,255,255,.10); }
+  @media (min-width:1320px) {
+  html.cahier body::after { content:""; position:fixed; top:0; bottom:0; left:calc(50% - 650px); width:18px; pointer-events:none; z-index:0;
+    background-image:radial-gradient(circle at 9px 9px, var(--trou) 0 6.5px, var(--trou-bord) 6.5px 8px, transparent 8.5px);
+    background-size:18px 112px; background-position:0 40px; background-repeat:repeat-y; }
+  }
   /* ===== Petits dessins en plus (mode cahier) ===== */
   .griffons-haut { display:none; align-items:center; gap:22px; margin-right:auto; }
   html.cahier .griffons-haut { display:flex; }
