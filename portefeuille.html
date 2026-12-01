@@ -8,7 +8,7 @@
 <meta name="description" content="Suivez la valeur de votre portefeuille en euros : plus-values, répartition et évolution, pour vos actions, ETF et cryptos. Vos données restent dans votre navigateur.">
 <link rel="canonical" href="https://www.mapetitebourse.fr/portefeuille.html">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Ma Petite Bourse"><meta property="og:title" content="Suivi de portefeuille gratuit : PEA, compte-titres et crypto · Ma Petite Bourse"><meta property="og:description" content="Suivez la valeur de votre portefeuille en euros : plus-values, répartition et évolution, pour vos actions, ETF et cryptos. Vos données restent dans votre navigateur."><meta property="og:url" content="https://www.mapetitebourse.fr/portefeuille.html"><meta property="og:image" content="https://www.mapetitebourse.fr/apercu-partage.png"><meta property="og:locale" content="fr_FR"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="any"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#0a0a0b">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml"><link rel="icon" href="favicon.ico?v=2" sizes="any"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=2"><meta name="theme-color" content="#0a0a0b">
 <!-- /seo -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
@@ -198,6 +198,8 @@
   table.pf th { text-align:right; color:var(--faint); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:.05em; padding:12px 14px; white-space:nowrap; }
   table.pf td { text-align:right; padding:12px 14px; border-top:1px solid var(--border); white-space:nowrap; }
   table.pf th:first-child, table.pf td:first-child { text-align:left; }
+  table.pf td .spark { display:inline-block; width:64px; height:20px; vertical-align:middle; margin-right:10px; }
+  table.pf td .spark svg { display:block; width:64px; height:20px; overflow:visible; }
   table.pf td .n { font-weight:700; } table.pf td .c { color:var(--muted); font-size:12px; }
   table.pf tr:hover td { background:rgba(255,255,255,.025); }
   table.pf tr.groupe td { text-align:left; padding:16px 14px 8px; background:transparent !important; border-top:1px solid var(--border); }
@@ -465,6 +467,26 @@ async function majCours(){
   afficher();
 }
 
+// Mini-courbe de la journée pour chaque ligne (cours récupérés par /api/jour, mis en cache 5 min)
+let JOUR = {}, JOUR_T = 0;
+function spark(d, v){
+  if (!d || !d.p || d.p.length < 2) return "";
+  const p = d.p, ref = d.pc != null ? d.pc : p[0], min = Math.min(ref, ...p), max = Math.max(ref, ...p), h = max - min || 1;
+  const X = i => (i / (p.length - 1) * 64).toFixed(1), Y = y => (18 - (y - min) / h * 16).toFixed(1);
+  const coul = (v != null ? v : p[p.length - 1] - ref) >= 0 ? "var(--pos)" : "var(--neg)";
+  return `<svg viewBox="0 0 64 20" aria-hidden="true"><line x1="0" x2="64" y1="${Y(ref)}" y2="${Y(ref)}" stroke="var(--muted)" stroke-width="1" stroke-dasharray="2 2" opacity=".5"/>`
+    + `<polyline fill="none" stroke="${coul}" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" points="${p.map((y, i) => X(i) + "," + Y(y)).join(" ")}"/></svg>`;
+}
+async function majJour(){
+  if (!LIGNES.length || location.protocol === "file:" || Date.now() - JOUR_T < 290000) return;
+  JOUR_T = Date.now();
+  try {
+    const tvs = [...new Set(LIGNES.map(l => l.tv))].join(",");
+    const r = await fetch("/api/jour?tv=" + encodeURIComponent(tvs));
+    if (r.ok) { JOUR = await r.json(); afficher(); }
+  } catch (e) {}
+}
+
 const COULEURS = ["#f5a524","#e4e4e7","#38bdf8","#c084fc","#22c55e","#fb923c","#818cf8","#f43f5e","#14b8a6","#facc15","#71717a","#f0abfc"];
 function donut(svgId, legId, parts){
   const total = parts.reduce((s, p) => s + p.v, 0), svg = document.getElementById(svgId), leg = document.getElementById(legId);
@@ -512,7 +534,7 @@ function afficher(){
       <td>${r.c.prix != null ? r.c.prix.toLocaleString("fr-FR", { maximumFractionDigits: 2 }) + " " + (sym[r.c.devise] || r.c.devise || "") : "…"}</td>
       <td><b>${eur(r.val)}</b></td>
       <td class="${sig(r.pv)}">${r.pv != null ? plus(r.pv) : "–"}<div class="c ${sig(r.pv)}">${r.pv != null && r.inv ? pct(r.pv / r.inv * 100) : ""}</div></td>
-      <td class="cache-tel ${sig(r.c.var)}">${pct(r.c.var)}</td>
+      <td class="cache-tel jour ${sig(r.c.var)}"><span class="spark">${spark(JOUR[r.l.tv], r.c.var)}</span>${pct(r.c.var)}</td>
       <td class="cache-tel">${r.poids != null ? r.poids.toLocaleString("fr-FR", { maximumFractionDigits: 1 }) + " %" : "–"}</td>
       <td><div class="act"><button title="Modifier" data-mod="${r.i}">✎</button><button title="Supprimer" data-sup="${r.i}">×</button></div></td></tr>`).join("")
     + `</tbody></table>`;
@@ -706,7 +728,7 @@ function enregistrer(){
   if (indexModif < 0) indexModif = LIGNES.findIndex(l => l.tv === ligne.tv && compteDe(l) === ligne.compte);
   ligne.depuis = (indexModif >= 0 && LIGNES[indexModif].depuis) || enCours.depuis || jourISO();
   if (indexModif >= 0) LIGNES[indexModif] = ligne; else LIGNES.push(ligne);
-  ecrire(LIGNES); fermer(); deplier(true); majCours();
+  ecrire(LIGNES); fermer(); deplier(true); majCours(); JOUR_T = 0; majJour();
 }
 document.getElementById("f-ok").onclick = enregistrer;
 function prepObjectif(tv, devise, prix){
@@ -761,7 +783,7 @@ fichier.onchange = async () => {
     LIGNES = l.map(x => ({ tv: x.tv, nom: String(x.nom || x.tv), type: ["etf","crypto"].includes(x.type) ? x.type : "action", compte: ["pea","cto","crypto"].includes(x.compte) ? x.compte : undefined, qte: +x.qte, pru: +x.pru, ...(/^\d{4}-\d\d-\d\d$/.test(x.depuis || "") ? { depuis: x.depuis } : {}) }));
     if (brut && brut.liquidites != null) { LIQ = lireLiq(brut.liquidites); ecrireLiq(); afficherLiq(); }
     if (brut && brut.objectifs && typeof brut.objectifs === "object") { OBJ = {}; for (const [k, v] of Object.entries(brut.objectifs)) if (+v > 0) OBJ[k] = +v; ecrireObj(); cleObj = ""; }
-    ecrire(LIGNES); deplier(true); majCours();
+    ecrire(LIGNES); deplier(true); majCours(); JOUR_T = 0; majJour();
   } catch (e) { alert("Ce fichier n'est pas une sauvegarde de portefeuille valide."); }
   fichier.value = "";
 };
@@ -985,6 +1007,7 @@ liqI.onkeydown = e => { if (e.key === "Enter") finLiq(true); else if (e.key === 
 liqI.onblur = () => { if (!liqI.hidden) finLiq(true); };
 afficherLiq();
 afficher(); deplier(false); majCours(); setInterval(majCours, 60000);
+majJour(); setInterval(majJour, 300000);
 </script>
 <script src="theme.js"></script>
 </body>
