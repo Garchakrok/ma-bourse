@@ -8,270 +8,579 @@
 <meta name="description" content="Tableau de bord gratuit en français : cours de bourse et crypto en direct, suivi de portefeuille, indicateurs macro, simulateurs d'épargne et 25 cours pour comprendre l'économie.">
 <link rel="canonical" href="https://www.mapetitebourse.fr/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Ma Petite Bourse"><meta property="og:title" content="Ma Petite Bourse : bourse, crypto et macro en direct, gratuit et en français"><meta property="og:description" content="Tableau de bord gratuit en français : cours de bourse et crypto en direct, suivi de portefeuille, indicateurs macro, simulateurs d'épargne et 25 cours pour comprendre l'économie."><meta property="og:url" content="https://www.mapetitebourse.fr/"><meta property="og:image" content="https://www.mapetitebourse.fr/apercu-partage.png"><meta property="og:locale" content="fr_FR"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="any"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#0a0a0b">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="any"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#eef5f1">
 <!-- /seo -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<script>
+// Ambiance de l'accueil (thème + cahier), appliquée avant l'affichage pour éviter un flash
+(function () {
+  var t = "doux", c = "1";
+  try { t = localStorage.getItem("ma-bourse-theme") || t; c = localStorage.getItem("ma-bourse-cahier") || c; } catch (e) {}
+  if (!/^(doux|terminal|neon|clair|ocean|vert)$/.test(t)) t = "doux";
+  document.documentElement.setAttribute("data-accueil", t);
+  document.documentElement.classList.toggle("cahier", c === "1");
+})();
+</script>
 <style>
-  :root {
-    --bg:#0a0a0b; --card:#111113; --card2:#251d52; --text:#ededed; --muted:#9b9ba1; --faint:#6b6b72;
-    --accent:#f5a524; --accent2:#22d3ee; --accent3:#a78bfa; --border:rgba(255,255,255,.16); --border2:color-mix(in srgb, var(--accent) 45%, transparent);
+  /* ===== Couleurs de chaque thème ===== */
+  html, html[data-accueil="doux"] {
+    --fond:#eef5f1; --carte:#ffffff; --encre:#13261f; --doux:#3d5249; --pale:#dff1e8; --accent:#0e7a60; --accent-f:#0e6b55; --sur-accent:#ffffff;
+    --pos:#0e6b55; --neg:#b42318; --trait:#d5e4dc; --sombre:#13261f; --sombre-txt:#ffffff; --sombre-doux:#c4d8cf; --sombre-bord:#4b6a5d;
+    --crayon:#2f4fb5; --grille:rgba(14,122,96,.11); --marge:rgba(194,65,12,.35); --surligneur:rgba(250,204,21,.45);
+    --p1:#0e6b55; --p2:#9a5b00; --p3:#2f4fb5; --p4:#8a2d6b; --ombre:none; --lueur:none;
   }
+  html[data-accueil="terminal"] {
+    --fond:#0a0a0b; --carte:#111113; --encre:#ededed; --doux:#9b9ba1; --pale:rgba(245,165,36,.14); --accent:#f5a524; --accent-f:#f5a524; --sur-accent:#0a0a0b;
+    --pos:#22c55e; --neg:#ef4444; --trait:rgba(255,255,255,.08); --sombre:#18181b; --sombre-txt:#ededed; --sombre-doux:#9b9ba1; --sombre-bord:rgba(255,255,255,.16);
+    --crayon:#f5a524; --grille:rgba(255,255,255,.045); --marge:rgba(245,165,36,.35); --surligneur:rgba(245,165,36,.3);
+    --p1:#f5a524; --p2:#f5a524; --p3:#f5a524; --p4:#f5a524;
+  }
+  html[data-accueil="neon"] {
+    --fond:#07040f; --carte:#0f0a1c; --encre:#f4eeff; --doux:#c3b8e0; --pale:rgba(255,43,214,.15); --accent:#ff2bd6; --accent-f:#ff6fe3; --sur-accent:#07040f;
+    --pos:#39ff88; --neg:#ff3b6b; --trait:rgba(190,120,255,.18); --sombre:#1a1030; --sombre-txt:#f4eeff; --sombre-doux:#c3b8e0; --sombre-bord:rgba(190,120,255,.35);
+    --crayon:#00e5ff; --grille:rgba(190,120,255,.08); --marge:rgba(255,43,214,.4); --surligneur:rgba(255,43,214,.35);
+    --p1:#ff2bd6; --p2:#00e5ff; --p3:#a78bfa; --p4:#39ff88; --lueur:0 0 14px rgba(255,43,214,.45);
+  }
+  html[data-accueil="clair"] {
+    --fond:#ebe3d3; --carte:#f6f0e4; --encre:#2b2418; --doux:#5c5242; --pale:rgba(180,83,9,.12); --accent:#b45309; --accent-f:#9a4507; --sur-accent:#ffffff;
+    --pos:#15803d; --neg:#dc2626; --trait:rgba(92,70,30,.16); --sombre:#2b2418; --sombre-txt:#f6f0e4; --sombre-doux:#d6ccb8; --sombre-bord:rgba(246,240,228,.3);
+    --crayon:#1d4ed8; --grille:rgba(92,70,30,.10); --marge:rgba(220,38,38,.35); --surligneur:rgba(250,204,21,.5);
+    --p1:#b45309; --p2:#15803d; --p3:#1d4ed8; --p4:#9d174d;
+  }
+  html[data-accueil="ocean"] {
+    --fond:#06111f; --carte:#0b1a2e; --encre:#e6f1ff; --doux:#a9bdd3; --pale:rgba(45,212,191,.14); --accent:#2dd4bf; --accent-f:#2dd4bf; --sur-accent:#06111f;
+    --pos:#34d399; --neg:#f87171; --trait:rgba(148,197,255,.12); --sombre:#102540; --sombre-txt:#e6f1ff; --sombre-doux:#a9bdd3; --sombre-bord:rgba(148,197,255,.25);
+    --crayon:#93c5fd; --grille:rgba(148,197,255,.07); --marge:rgba(45,212,191,.35); --surligneur:rgba(45,212,191,.3);
+    --p1:#2dd4bf; --p2:#fbbf24; --p3:#93c5fd; --p4:#f0abfc;
+  }
+  html[data-accueil="vert"] {
+    --fond:#010603; --carte:#03100a; --encre:#c9ffe0; --doux:#7fe8ad; --pale:rgba(57,255,136,.12); --accent:#39ff88; --accent-f:#39ff88; --sur-accent:#010603;
+    --pos:#39ff88; --neg:#ff4d6d; --trait:rgba(57,255,136,.24); --sombre:#062014; --sombre-txt:#c9ffe0; --sombre-doux:#7fe8ad; --sombre-bord:rgba(57,255,136,.35);
+    --crayon:#39ff88; --grille:rgba(57,255,136,.07); --marge:rgba(57,255,136,.35); --surligneur:rgba(57,255,136,.25);
+    --p1:#39ff88; --p2:#39ff88; --p3:#39ff88; --p4:#39ff88; --lueur:0 0 12px rgba(57,255,136,.55);
+  }
+  html[data-accueil="neon"] h1, html[data-accueil="vert"] h1 { text-shadow:var(--lueur); }
+  html[data-accueil="terminal"] .carte, html[data-accueil="neon"] .carte, html[data-accueil="ocean"] .carte, html[data-accueil="vert"] .carte,
+  html[data-accueil="terminal"] .bloc, html[data-accueil="neon"] .bloc, html[data-accueil="ocean"] .bloc, html[data-accueil="vert"] .bloc { border:1px solid var(--trait); }
+
   * { box-sizing:border-box; }
-  body { margin:0; min-height:100vh; font-family:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--text);
-    background: radial-gradient(900px 600px at 0% 0%, color-mix(in srgb, var(--accent) 25%, transparent), transparent 60%),
-                radial-gradient(900px 700px at 100% 10%, rgba(34,211,238,.18), transparent 60%),
-                radial-gradient(1000px 700px at 50% 100%, rgba(255,255,255,.22), transparent 60%),
-                linear-gradient(160deg, #1a1240 0%, #0a0a0b 45%, #0e1533 100%);
-    background-attachment: fixed; -webkit-font-smoothing:antialiased; display:flex; flex-direction:column; }
-  header { display:flex; align-items:center; justify-content:space-between; padding:20px 32px; }
-  .logo { display:flex; align-items:center; gap:10px; font-weight:800; font-size:18px; letter-spacing:-.02em; }
-  .logo i { width:30px; height:30px; border-radius:10px; background:linear-gradient(135deg,var(--accent),var(--accent3) 55%,var(--accent2));
-    display:grid; place-items:center; font-style:normal; font-size:15px; box-shadow:0 4px 20px color-mix(in srgb, var(--accent) 45%, transparent); }
-  .date { color:var(--muted); font-size:13px; }
-  main { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:20px 32px 60px; }
-  h1 { font-size:clamp(30px, 5vw, 52px); font-weight:800; letter-spacing:-.03em; margin:0; text-align:center; }
-  h1 span { background:linear-gradient(90deg,var(--accent),var(--accent3),var(--accent2)); -webkit-background-clip:text; background-clip:text; color:transparent; }
-  .sous { color:var(--muted); font-size:17px; margin:12px 0 44px; text-align:center; }
-  .choix { display:grid; grid-template-columns:repeat(4, minmax(0, 330px)); gap:22px; width:100%; justify-content:center; }
-  .porte { position:relative; display:flex; flex-direction:column; text-decoration:none; color:var(--text); border-radius:26px; padding:28px 28px 20px;
-    background:linear-gradient(180deg,var(--card2),var(--card)); border:1px solid var(--border); overflow:hidden;
-    box-shadow:0 20px 50px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.06); transition:transform .2s, box-shadow .2s, border-color .2s; }
-  .porte::before { content:""; position:absolute; inset:-40% -20% auto auto; width:260px; height:260px; border-radius:50%; filter:blur(50px); opacity:.45; pointer-events:none; }
-  .porte.bourse::before { background:var(--accent); }
-  .porte.crypto::before { background:var(--accent2); }
-  .porte.pf::before { background:var(--accent3); }
-  .porte.pf .go { color:var(--accent3); }
-  .porte .resume { height:150px; margin:20px 0 6px; display:flex; flex-direction:column; justify-content:center; gap:6px; }
-  .porte .resume .gros { font-size:30px; font-weight:800; letter-spacing:-.02em; }
-  .porte .resume .petit { color:var(--muted); font-size:13.5px; }
-  .porte:hover { transform:translateY(-6px); border-color:var(--border2); box-shadow:0 30px 70px rgba(0,0,0,.65), 0 0 0 1px var(--accent); }
-  .porte .ico { font-size:44px; line-height:1; }
-  .porte h2 { margin:14px 0 6px; font-size:28px; font-weight:800; letter-spacing:-.02em; }
-  .porte p { margin:0; color:var(--muted); font-size:14.5px; line-height:1.5; }
-  .porte .mini { height:150px; margin:20px -10px 6px; pointer-events:none; }
-  .porte .go { margin-top:auto; padding-top:10px; font-weight:700; font-size:15px; color:var(--accent); }
-  .porte.crypto .go { color:var(--accent2); }
-  footer { color:var(--faint); font-size:12px; text-align:center; padding:20px; }
-  @media (max-width:1400px){ .choix { grid-template-columns:repeat(2, minmax(0, 420px)); } }
-  @media (max-width:760px){
-    header { padding:16px; } main { padding:10px 16px 40px; justify-content:flex-start; }
-    .sous { margin-bottom:28px; } .choix { grid-template-columns:1fr; gap:18px; }
-    .porte { padding:22px 22px 16px; } .porte .mini, .porte .resume { height:120px; } .date { display:none; }
+  html { background:var(--fond); }
+  body { margin:0; background:var(--fond); color:var(--encre); font-family:"Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing:antialiased; }
+  a { color:var(--accent-f); } a:hover { color:var(--encre); }
+  .enveloppe { max-width:1180px; margin:0 auto; padding:0 24px; }
+  :focus-visible { outline:3px solid var(--accent); outline-offset:2px; border-radius:8px; }
+  .pos { color:var(--pos); } .neg { color:var(--neg); }
+
+  /* ===== En-tête ===== */
+  header.enveloppe { display:flex; flex-wrap:wrap; gap:12px 16px; align-items:center; justify-content:space-between; padding-top:18px; padding-bottom:18px; }
+  .marque { display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--encre); font-size:19px; font-weight:800; }
+  .marque:hover { color:var(--encre); }
+  .marque circle { fill:var(--accent); } .marque path { stroke:var(--sur-accent); }
+  nav { display:flex; flex-wrap:wrap; gap:2px; font-size:15px; font-weight:600; }
+  nav a { text-decoration:none; color:var(--encre); padding:10px 12px; border-radius:12px; }
+  nav a:hover { background:var(--pale); color:var(--encre); }
+  .droite { display:flex; align-items:center; gap:12px; }
+  .date { color:var(--doux); font-size:14px; }
+  .btn-ambiance { display:grid; place-items:center; width:44px; height:44px; border-radius:14px; background:var(--carte); border:1px solid var(--trait); color:var(--encre); }
+  .btn-ambiance:hover { background:var(--pale); color:var(--encre); }
+
+  /* Compte Google (bouton ajouté par compte.js) */
+  .compte { position:relative; flex:none; }
+  .btn-compte { display:flex; align-items:center; gap:8px; background:var(--encre); color:var(--fond); border:0; border-radius:14px; min-height:44px; padding:0 18px; font-family:inherit; font-size:15px; font-weight:700; cursor:pointer; white-space:nowrap; }
+  .btn-compte svg { background:#fff; border-radius:50%; padding:2px; width:18px; height:18px; }
+  .btn-compte:hover { opacity:.9; }
+  .avatar { position:relative; width:44px; height:44px; border-radius:50%; border:2px solid var(--accent); background:var(--pale); color:var(--accent-f); font-family:inherit; font-size:14px; font-weight:800; cursor:pointer; padding:0; display:grid; place-items:center; }
+  .avatar img { width:100%; height:100%; border-radius:50%; object-fit:cover; }
+  .avatar .sync { position:absolute; right:-2px; bottom:-2px; width:12px; height:12px; border-radius:50%; background:#9aa9a2; border:2px solid var(--fond); }
+  .avatar .sync.ok { background:var(--pos); } .avatar .sync.envoi { background:#c2410c; } .avatar .sync.erreur { background:var(--neg); }
+  .menu-compte { position:absolute; right:0; top:calc(100% + 8px); z-index:80; width:280px; background:var(--carte); border:1px solid var(--trait); border-radius:18px; padding:8px; box-shadow:0 18px 40px rgba(0,0,0,.18); display:flex; flex-direction:column; }
+  .menu-compte .qui { padding:10px 10px 8px; display:flex; flex-direction:column; gap:2px; border-bottom:1px solid var(--trait); }
+  .menu-compte .qui span { color:var(--doux); font-size:13px; overflow:hidden; text-overflow:ellipsis; }
+  .menu-compte .etat-sync { font-size:13px; color:var(--doux); padding:8px 10px; }
+  .menu-compte .etat-sync.ok { color:var(--pos); } .menu-compte .etat-sync.erreur { color:var(--neg); }
+  .menu-compte button, .menu-compte a { text-align:left; background:none; border:0; color:var(--encre); font-family:inherit; font-size:14px; font-weight:500; padding:10px; border-radius:10px; cursor:pointer; text-decoration:none; }
+  .menu-compte button:hover, .menu-compte a:hover { background:var(--pale); }
+  .menu-compte .danger { color:var(--neg); }
+
+  /* ===== Haut de page ===== */
+  main.enveloppe { padding-top:8px; padding-bottom:40px; }
+  .bloc { background:var(--carte); border-radius:28px; }
+  .une { position:relative; padding:clamp(24px, 4vw, 48px); display:flex; flex-wrap:wrap; gap:36px; align-items:center; border-radius:32px; }
+  .une .texte { flex:999 1 460px; min-width:0; }
+  .badge { display:inline-block; background:var(--pale); color:var(--accent-f); font-weight:700; font-size:14px; padding:7px 14px; border-radius:999px; }
+  h1 { margin:18px 0 0; font-size:clamp(34px, 4.6vw, 56px); line-height:1.05; font-weight:800; letter-spacing:-.02em; }
+  .chapeau { margin:16px 0 0; font-size:18px; line-height:1.55; color:var(--doux); max-width:560px; }
+  .actions { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:26px; }
+  .bouton { display:inline-flex; align-items:center; min-height:52px; text-decoration:none; padding:0 24px; border-radius:16px; font-weight:700; font-size:16px; border:0; cursor:pointer; font-family:inherit; }
+  .bouton.plein { background:var(--accent); color:var(--sur-accent); } .bouton.plein:hover { filter:brightness(.92); color:var(--sur-accent); }
+  .bouton.leger { background:var(--fond); color:var(--encre); border:1px solid var(--trait); } .bouton.leger:hover { background:var(--pale); color:var(--encre); }
+
+  .mot { flex:1 1 320px; background:var(--sombre); color:var(--sombre-txt); border-radius:24px; padding:24px; border:1px solid var(--sombre-bord); }
+  .mot .etiq { font-size:14px; color:var(--sombre-doux); font-weight:600; }
+  .mot .titre { font-size:26px; font-weight:800; margin-top:6px; }
+  .mot p { margin:10px 0 0; font-size:16px; line-height:1.55; color:var(--sombre-doux); }
+  .mot strong { color:var(--sombre-txt); }
+  .mot .lire { display:inline-flex; align-items:center; min-height:44px; margin-top:18px; text-decoration:none; background:var(--sombre-txt); color:var(--sombre); padding:0 16px; border-radius:12px; font-weight:700; font-size:14px; }
+  .mot .lire:hover { opacity:.88; color:var(--sombre); }
+
+  h2 { margin:40px 0 16px; font-size:26px; font-weight:800; letter-spacing:-.01em; }
+  .tete-section { display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:6px 16px; margin:40px 0 16px; }
+  .tete-section h2 { margin:0; }
+  .tete-section .info { color:var(--doux); font-size:14px; }
+
+  /* ===== Résumé du matin ===== */
+  .resume { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap:16px; }
+  .sujet { padding:22px; display:flex; flex-direction:column; border-radius:24px; }
+  .sujet .num { display:flex; align-items:center; gap:10px; font-size:14px; font-weight:700; color:var(--doux); }
+  .sujet .num i { font-style:normal; display:grid; place-items:center; width:30px; height:30px; border-radius:50%; background:var(--pale); color:var(--accent-f); font-weight:800; }
+  .sujet h3 { margin:12px 0 0; font-size:19px; line-height:1.3; font-weight:800; }
+  .sujet p { margin:8px 0 0; font-size:15px; line-height:1.55; color:var(--doux); }
+  .sujet p b { color:var(--encre); }
+  .sujet a.suite { margin-top:auto; padding-top:14px; font-weight:700; font-size:14px; text-decoration:none; }
+
+  /* ===== Cartes « Que voulez-vous suivre ? » ===== */
+  .cartes { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap:16px; }
+  .carte { text-decoration:none; color:var(--encre); background:var(--carte); border-radius:24px; padding:22px; display:flex; flex-direction:column; border:2px solid transparent; transition:border-color .15s, transform .15s; }
+  .carte:hover { color:var(--encre); border-color:var(--accent) !important; transform:translateY(-2px); }
+  .pastille { width:48px; height:48px; border-radius:14px; display:grid; place-items:center; flex:none; color:var(--c); background:color-mix(in srgb, var(--c) 15%, transparent); }
+  .c1 { --c:var(--p1); } .c2 { --c:var(--p2); } .c3 { --c:var(--p3); } .c4 { --c:var(--p4); }
+  .carte .nom { font-size:20px; font-weight:800; margin-top:14px; }
+  .carte .desc { font-size:15px; color:var(--doux); margin-top:4px; line-height:1.45; }
+  .lignes { margin-top:14px; display:flex; flex-direction:column; gap:7px; font-size:14px; }
+  .lignes .l { display:flex; justify-content:space-between; gap:10px; }
+  .lignes .l span:first-child { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .lignes .l b { font-weight:700; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .vide { color:var(--doux); font-size:14px; }
+  #l-pf { display:block; }
+  .ajouter { display:block; margin-top:14px; border:2px dashed var(--trait); border-radius:14px; padding:12px; text-align:center; font-weight:700; font-size:14px; color:var(--accent-f); }
+  .grosnb { font-size:30px; font-weight:800; margin-top:8px; color:var(--accent-f); font-variant-numeric:tabular-nums; }
+  .petit { font-size:13px; color:var(--doux); margin-top:2px; }
+  .carte .suite { margin-top:auto; padding-top:14px; font-weight:700; font-size:14px; color:var(--accent-f); }
+
+  /* ===== Compte Google ===== */
+  .avantages { margin-top:28px; padding:clamp(22px, 3vw, 32px); }
+  .avantages .haut { display:flex; flex-wrap:wrap; gap:16px; align-items:center; justify-content:space-between; }
+  .avantages h2 { margin:0; }
+  .avantages .haut p { margin:6px 0 0; color:var(--doux); font-size:16px; }
+  .trois { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap:14px; margin-top:22px; }
+  .trois div { background:var(--fond); border-radius:18px; padding:18px; border:1px solid var(--trait); }
+  .trois b { display:block; font-size:17px; }
+  .trois span { display:block; color:var(--doux); font-size:15px; margin-top:4px; line-height:1.45; }
+  .avantages.connecte .bouton, .avantages.connecte .sans { display:none; }
+  .avantages.connecte .haut p::after { content:" Vous êtes connecté : tout est déjà sauvegardé."; }
+  .sans { font-size:14px; color:var(--doux); margin:16px 0 0; }
+
+  /* ===== Choix de l'ambiance ===== */
+  .ambiance { margin-top:28px; background:var(--sombre); color:var(--sombre-txt); border-radius:28px; padding:clamp(22px, 3vw, 32px); border:1px solid var(--sombre-bord); scroll-margin-top:16px; }
+  .ambiance h2 { margin:0; color:var(--sombre-txt); font-size:24px; }
+  .ambiance > p { margin:6px 0 0; color:var(--sombre-doux); font-size:16px; }
+  .reglages { display:grid; grid-template-columns:1fr auto; gap:20px 32px; margin-top:20px; align-items:end; }
+  .reglage .lab { font-size:14px; font-weight:700; color:var(--sombre-doux); margin-bottom:10px; }
+  .themes, .cahier-choix { display:flex; flex-wrap:wrap; gap:8px; }
+  .themes button, .cahier-choix button { display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:0 14px; border-radius:12px; border:1.5px solid var(--sombre-bord); background:transparent; color:var(--sombre-txt); font-family:inherit; font-size:14px; font-weight:700; cursor:pointer; }
+  .themes button:hover, .cahier-choix button:hover { border-color:var(--sombre-txt); }
+  .themes button.on, .cahier-choix button.on { background:var(--sombre-txt); color:var(--sombre); border-color:var(--sombre-txt); }
+  .themes .rond { width:18px; height:18px; border-radius:50%; border:1px solid rgba(128,128,128,.5); }
+
+  footer { padding:18px 24px 28px; text-align:center; font-size:13px; color:var(--doux); line-height:1.7; }
+
+  /* ===== Fenêtre Bourse ou crypto ===== */
+  .fen-choix { position:fixed; inset:0; z-index:300; background:rgba(0,0,0,.45); display:none; align-items:center; justify-content:center; padding:20px; }
+  .fen-choix.ouverte { display:flex; }
+  .fc-boite { width:min(520px, 100%); background:var(--carte); color:var(--encre); border:1px solid var(--trait); border-radius:24px; padding:22px; display:flex; flex-direction:column; gap:12px; box-shadow:0 24px 60px rgba(0,0,0,.25); }
+  .fc-haut { display:flex; align-items:center; justify-content:space-between; } .fc-haut b { font-size:20px; }
+  .fc-x { background:var(--fond); border:1px solid var(--trait); color:var(--encre); width:44px; height:44px; border-radius:12px; font-size:22px; cursor:pointer; }
+  .fc-opt { display:grid; grid-template-columns:48px 1fr auto; align-items:center; gap:14px; padding:16px; border-radius:18px; text-decoration:none; color:var(--encre); background:var(--fond); border:1px solid var(--trait); }
+  .fc-opt:hover, .fc-opt:focus-visible { background:var(--pale); color:var(--encre); }
+  .fc-opt b { display:block; font-size:17px; } .fc-opt small { display:block; color:var(--doux); font-size:14px; margin-top:3px; line-height:1.4; }
+  .fc-go { font-weight:800; font-size:20px; color:var(--accent-f); }
+
+  /* ===== Mode cahier ===== */
+  .griffon { display:none; color:var(--crayon); pointer-events:none; }
+  .griffon text { font-family:"Caveat", cursive; fill:currentColor; }
+  .griffon path, .griffon line, .griffon circle, .griffon rect, .griffon polyline { fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+  html.cahier .griffon { display:block; }
+  html.cahier body {
+    background-color:var(--fond);
+    background-image:linear-gradient(var(--grille) 1px, transparent 1px), linear-gradient(90deg, var(--grille) 1px, transparent 1px);
+    background-size:26px 26px; background-position:-1px -1px;
+  }
+  html.cahier body::before { content:""; position:fixed; top:0; bottom:0; left:max(10px, calc(50% - 612px)); width:2px; background:var(--marge); pointer-events:none; z-index:0; }
+  html.cahier header, html.cahier main, html.cahier footer { position:relative; z-index:1; }
+  html.cahier .une { background-image:repeating-linear-gradient(transparent 0 31px, var(--grille) 31px 32px); }
+  html.cahier .mot { transform:rotate(-1.2deg); box-shadow:6px 8px 0 rgba(0,0,0,.08); }
+  html.cahier .surligne { background:linear-gradient(transparent 58%, var(--surligneur) 58%, var(--surligneur) 92%, transparent 92%); padding:0 .08em; }
+  html.cahier .sujet .num i { border:2px solid var(--crayon); background:transparent; color:var(--crayon); font-family:"Caveat", cursive; font-size:22px; }
+  .griffon.g-courbe { width:230px; height:92px; margin-left:8px; }
+  .griffon.g-equation { width:300px; height:56px; }
+  .griffon.g-bougies { width:200px; height:70px; }
+  .griffon.g-cloche { width:170px; height:70px; }
+  .tete-section .griffon { margin-bottom:-6px; }
+  .marge-bas { display:none; justify-content:space-around; align-items:center; gap:24px; flex-wrap:wrap; margin-top:30px; }
+  html.cahier .marge-bas { display:flex; }
+  .marge-bas .griffon { height:64px; }
+
+  @media (max-width:1000px) { .reglages { grid-template-columns:1fr; } }
+  @media (max-width:760px) {
+    .enveloppe { padding:0 16px; }
+    header.enveloppe { padding-top:14px; padding-bottom:10px; }
+    nav { order:3; width:100%; flex-wrap:nowrap; overflow-x:auto; margin:0 -6px; }
+    nav a { white-space:nowrap; padding:10px; }
+    .date { display:none; }
+    .btn-compte span { display:none; } .btn-compte { padding:0 12px; }
+    .une { border-radius:24px; }
+    h2 { font-size:22px; } .tete-section { margin-top:32px; }
+    .griffon.g-courbe, .tete-section .griffon { display:none !important; }
+    html.cahier body::before { left:8px; }
   }
 </style>
 <script src="compte-config.js"></script>
 <script src="compte.js"></script>
-<link rel="stylesheet" href="theme.css">
-<style>
-  /* Accueil : cartes colorées et listes en direct */
-  .choix { grid-template-columns:repeat(4, minmax(0, 340px)) !important; gap:18px !important; }
-  .porte { --c:#f5a524; border-top:3px solid var(--c) !important; padding:24px 22px 18px !important;
-    background:linear-gradient(180deg, color-mix(in srgb, var(--c) 9%, var(--card)) 0%, var(--card) 45%) !important; }
-  .porte.bourse { --c:#f5a524; } .porte.crypto { --c:#38bdf8; } .porte.pf { --c:#22c55e; } .porte.macro { --c:#c084fc; } .porte.simu { --c:#2dd4bf; }
-  .porte:hover { border-color:var(--c) !important; box-shadow:0 18px 50px color-mix(in srgb, var(--c) 14%, transparent) !important; transform:translateY(-5px) !important; }
-  .porte .num { color:var(--c) !important; }
-  .porte .num .k { color:var(--c) !important; }
-  .porte::after { background-image:
-    linear-gradient(var(--c),var(--c)), linear-gradient(var(--c),var(--c)), linear-gradient(var(--c),var(--c)), linear-gradient(var(--c),var(--c)),
-    linear-gradient(var(--c),var(--c)), linear-gradient(var(--c),var(--c)), linear-gradient(var(--c),var(--c)), linear-gradient(var(--c),var(--c)) !important; }
-  .choix .porte .go, .choix .porte.crypto .go, .choix .porte.pf .go { color:var(--c) !important; }
-  .porte p { min-height:66px; }
-  .liste { margin:16px 0 10px; min-height:178px; display:flex; flex-direction:column; gap:2px; }
-  .liste .l { display:grid; grid-template-columns:22px 1fr auto auto; align-items:center; gap:8px; padding:4px 6px; border-radius:4px; font-size:13px; }
-  .liste .l:has(.sig) { grid-template-columns:22px 1fr auto auto; }
-  .liste .l:hover { background:rgba(255,255,255,.04); }
-  .lg { width:22px; height:22px; border-radius:50%; background:#1d1d22; object-fit:cover; }
-  .lg.ini { display:grid; place-items:center; font:700 11px var(--mono); color:var(--c); background:color-mix(in srgb, var(--c) 16%, #1a1a1e); }
-  .lg.m { border-radius:5px; font-size:11px; }
-  .liste .nm { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:var(--text); }
-  .liste .px { font:500 12.5px var(--mono); color:var(--text); text-align:right; white-space:nowrap; }
-  .liste .ch { font:600 12px var(--mono); text-align:right; min-width:58px; white-space:nowrap; color:var(--muted); }
-  .liste .sig { display:none; }
-  .pos { color:var(--pos) !important; } .neg { color:var(--neg) !important; } .neu { color:var(--muted) !important; }
-  .liste .vide { margin:auto 0; color:var(--muted); font-size:14px; line-height:1.6; } .liste .vide span { font-size:12.5px; color:var(--faint); }
-  /* signal technique en petite pastille, affiché au survol de la carte */
-  .porte.bourse .liste .l, .porte.crypto .liste .l { grid-template-columns:22px 1fr auto auto; }
-  .porte:hover .liste .sig { display:inline; }
-  .porte:hover .liste .ch { display:none; }
-  .sig { font:600 10.5px var(--mono); text-align:right; min-width:58px; white-space:nowrap; }
-  .astuce { font:500 10.5px var(--mono); color:var(--faint); margin-top:-4px; margin-bottom:6px; }
-  .pf-haut { display:flex; align-items:baseline; justify-content:space-between; gap:8px; }
-  .pf-haut .gros { font:600 22px var(--mono); color:var(--c); }
-  .pf-haut .inv { font:500 12px var(--mono); color:var(--muted); }
-  .puces { display:grid; grid-template-columns:repeat(4, 1fr); gap:8px 6px; margin:12px 0 10px; }
-  .puce { display:flex; flex-direction:column; align-items:center; gap:3px; min-width:0; }
-  .puce .lg { width:30px; height:30px; } .puce .lg.ini { font-size:13px; }
-  .puce .pn { font-size:11px; color:var(--muted); max-width:100%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .puce .pc { font:600 10.5px var(--mono); color:var(--faint); min-height:13px; }
-  .cpts { display:flex; gap:6px; flex-wrap:wrap; margin-top:auto; }
-  .cp { font:600 11px var(--mono); padding:3px 8px; border-radius:4px; border:1px solid var(--border); }
-  .cp.pea { color:#22c55e; } .cp.cto { color:#38bdf8; } .cp.cr { color:#c084fc; }
-  @media (max-width:760px){ .liste { min-height:0; } .porte p { min-height:0; } }
-  /* Carte fusionnée Bourse & crypto + fenêtre de choix */
-  .choix { grid-template-columns:repeat(4, minmax(0, 340px)) !important; }
-  .porte.marches { --c:#f5a524; border-top:3px solid #f5a524 !important; border-image:linear-gradient(90deg,#f5a524,#38bdf8) 1 0 0 0 !important; }
-  .porte.marches .go { background:linear-gradient(90deg,#f5a524,#38bdf8); -webkit-background-clip:text; background-clip:text; color:transparent !important; }
-  .sous-t { font:600 10.5px var(--mono); text-transform:uppercase; letter-spacing:.08em; margin:2px 6px 2px; }
-  .sous-t.b { color:#f5a524; } .sous-t.c { color:#38bdf8; margin-top:8px; }
-  #l-crypto .lg.ini { color:#38bdf8; }
-  .fen-choix { position:fixed; inset:0; z-index:300; background:rgba(0,0,0,.7); backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px); display:none; align-items:center; justify-content:center; padding:20px; }
-  .fen-choix.ouverte { display:flex; }
-  .fc-boite { width:min(520px, 100%); background:var(--card); border:1px solid var(--border2, #2a2a2e); border-radius:10px; padding:18px; display:flex; flex-direction:column; gap:12px; animation:apparition .25s ease; }
-  .fc-haut { display:flex; align-items:center; justify-content:space-between; } .fc-haut b { font-size:18px; }
-  .fc-x { background:none; border:1px solid var(--border); color:var(--text); width:32px; height:32px; border-radius:5px; font-size:18px; cursor:pointer; }
-  .fc-opt { --c:#f5a524; display:grid; grid-template-columns:48px 1fr auto; align-items:center; gap:14px; padding:16px; border-radius:8px; text-decoration:none; color:var(--text);
-    border:1px solid color-mix(in srgb, var(--c) 40%, transparent); border-left:3px solid var(--c); background:color-mix(in srgb, var(--c) 7%, transparent); transition:background .15s, transform .15s; }
-  .fc-opt.c { --c:#38bdf8; }
-  .fc-opt:hover, .fc-opt:focus-visible { background:color-mix(in srgb, var(--c) 15%, transparent); transform:translateX(3px); outline:none; }
-  .fc-ico { font-size:30px; text-align:center; } .fc-opt b { display:block; font-size:17px; color:var(--c); } .fc-opt small { display:block; color:var(--muted); font-size:13px; margin-top:3px; line-height:1.4; }
-  .fc-go { font:700 20px var(--mono); color:var(--c); }
-  @media (max-width:1400px){ .choix { grid-template-columns:repeat(2, minmax(0, 440px)) !important; } }
-  @media (max-width:760px){ .choix { grid-template-columns:minmax(0, 560px) !important; } }
-</style>
 </head>
 <body>
-<header>
-  <div class="logo"><i>◆</i>Ma Petite Bourse</div>
-  <div class="date" id="date"></div>
-</header>
-<main>
-  <h1>Bonjour 👋 Que voulez-vous <span>suivre</span> ?</h1>
-  <p class="sous">Choisissez votre tableau de bord.</p>
-  <div class="themes" role="radiogroup" aria-label="Thème du site"><span class="lab">Thème :</span>
-    <button type="button" data-t="terminal" role="radio"><span class="pastille" style="background:linear-gradient(135deg,#0a0a0b 50%,#f5a524 50%)"></span>Terminal</button>
-    <button type="button" data-t="neon" role="radio"><span class="pastille" style="background:linear-gradient(135deg,#07040f 40%,#ff2bd6 40%,#ff2bd6 70%,#00e5ff 70%)"></span>Néon</button>
-    <button type="button" data-t="clair" role="radio"><span class="pastille" style="background:linear-gradient(135deg,#f6f0e4 50%,#b45309 50%)"></span>Clair</button>
-    <button type="button" data-t="ocean" role="radio"><span class="pastille" style="background:linear-gradient(135deg,#06111f 50%,#2dd4bf 50%)"></span>Océan</button>
-    <button type="button" data-t="vert" role="radio"><span class="pastille" style="background:linear-gradient(135deg,#010603 50%,#39ff88 50%)"></span>Vert</button>
+<header class="enveloppe">
+  <a class="marque" href="./" aria-label="Ma Petite Bourse, accueil">
+    <svg aria-hidden="true" width="34" height="34" viewBox="0 0 34 34"><circle cx="17" cy="17" r="17"/><path d="M10 21c3-6 6 2 9-4s4-3 5-4" fill="none" stroke-width="2.6" stroke-linecap="round"/></svg>
+    Ma Petite Bourse
+  </a>
+  <nav aria-label="Principale">
+    <a href="bourse.html">Bourse</a>
+    <a href="crypto.html">Crypto</a>
+    <a href="portefeuille.html">Portefeuille</a>
+    <a href="macro.html">Macro</a>
+    <a href="simulateur.html">Simulateur</a>
+    <a href="cours/">Cours</a>
+  </nav>
+  <div class="droite">
+    <a class="btn-ambiance" href="#ambiance" aria-label="Changer l'ambiance du site" title="Thème et cahier">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 2-2 0-1.6-1.4-1.9-1.4-3.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-3.9-4-7-9-7z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/></svg>
+    </a>
+    <div class="date" id="date"></div>
   </div>
-  <div class="choix">
-    <a class="porte marches" href="#marches" id="porte-marches" role="button" aria-haspopup="dialog">
-      <div class="ico">📈 🪙</div>
-      <h2>Bourse &amp; crypto</h2>
-      <p>Actions, ETF et cryptomonnaies : cours, graphiques, signaux, agenda, carte du CAC 40 et sentiment du marché.</p>
-      <div class="liste"><div class="sous-t b">Bourse</div><div id="l-bourse"></div><div class="sous-t c">Crypto</div><div id="l-crypto"></div></div><div class="astuce">survolez : signal technique du jour</div>
-      <div class="go">Choisir : bourse ou crypto →</div>
+</header>
+
+<main class="enveloppe">
+  <section class="une bloc">
+    <div class="texte">
+      <span class="badge">Gratuit · en français · sans jargon</span>
+      <h1>Suivez vos placements et <span class="surligne">comprenez enfin</span> ce qui les fait bouger.</h1>
+      <p class="chapeau">Bourse, crypto et macro au même endroit. À côté des chiffres, des mini-cours de 2 minutes pour comprendre.</p>
+      <div class="actions">
+        <a class="bouton plein" href="portefeuille.html">Créer mon portefeuille</a>
+        <a class="bouton leger" href="#marches" id="voir-marches">Voir les marchés</a>
+        <svg class="griffon g-courbe" viewBox="0 0 230 92" aria-hidden="true">
+          <path d="M14 8 L13 80 L222 81"/><path d="M8 16 L14 7 L20 15"/>
+          <path d="M18 70 C40 66 48 52 66 56 C84 60 92 40 110 42 C128 44 134 26 152 30 C168 33 176 16 196 14"/>
+          <circle cx="196" cy="14" r="4"/>
+          <text x="150" y="62" font-size="24" transform="rotate(-6 150 62)">+12 %</text>
+        </svg>
+      </div>
+    </div>
+    <aside class="mot" aria-labelledby="mot-titre">
+      <div class="etiq">Le mot du jour</div>
+      <div class="titre" id="mot-titre">…</div>
+      <p id="mot-texte"></p>
+      <a class="lire" id="mot-lien" href="cours/">Lire le cours (2 min)</a>
+    </aside>
+  </section>
+
+  <div class="tete-section">
+    <h2>Le résumé du matin</h2>
+    <svg class="griffon g-equation" viewBox="0 0 300 56" aria-hidden="true">
+      <text x="8" y="34" font-size="30" transform="rotate(-3 8 34)">r ≈ i − π</text>
+      <path d="M8 46 C60 40 110 50 150 42"/>
+      <text x="170" y="38" font-size="22" transform="rotate(4 170 38)">(Fisher)</text>
+    </svg>
+    <span class="info" id="resume-info">Trois points, deux minutes de lecture.</span>
+  </div>
+  <div class="resume">
+    <article class="sujet bloc">
+      <div class="num"><i>1</i>Bourse</div>
+      <h3 id="r1-titre">Chargement…</h3>
+      <p id="r1-texte"></p>
+      <a class="suite" href="bourse.html">Voir la bourse →</a>
+    </article>
+    <article class="sujet bloc">
+      <div class="num"><i>2</i>Macro</div>
+      <h3 id="r2-titre">Chargement…</h3>
+      <p id="r2-texte"></p>
+      <a class="suite" id="r2-lien" href="macro.html">Comprendre en 2 minutes →</a>
+    </article>
+    <article class="sujet bloc">
+      <div class="num"><i>3</i>À suivre</div>
+      <h3 id="r3-titre">Chargement…</h3>
+      <p id="r3-texte"></p>
+      <a class="suite" href="bourse.html#agenda">Voir l'agenda →</a>
+    </article>
+  </div>
+
+  <div class="tete-section">
+    <h2>Que voulez-vous suivre ?</h2>
+    <svg class="griffon g-equation" viewBox="0 0 300 56" aria-hidden="true">
+      <text x="6" y="36" font-size="30" transform="rotate(-2 6 36)">VF = VA × (1 + r)ⁿ</text>
+      <path d="M250 18 C268 10 284 18 286 30 M278 24 L286 31 L292 22"/>
+    </svg>
+  </div>
+  <div class="cartes">
+    <a class="carte" href="#marches" id="porte-marches" aria-haspopup="dialog">
+      <span class="pastille c1"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span>
+      <span class="nom">Bourse &amp; crypto</span>
+      <span class="desc">Actions, ETF, cryptos, graphiques et carte du CAC 40.</span>
+      <span class="lignes" id="l-marches"><span class="vide">Chargement des cours…</span></span>
+      <span class="suite">Choisir bourse ou crypto →</span>
     </a>
-    <a class="porte pf" href="portefeuille.html">
-      <div class="ico">💼</div>
-      <h2>Mon portefeuille</h2>
-      <p>Vos positions réelles : valeur totale, plus ou moins-values, variation du jour et répartition.</p>
-      <div class="liste pf-zone" id="l-pf"><div class="vide">Pas encore rempli<br><span>Ajoutez vos lignes en quelques clics.</span></div></div>
-      <div class="go">Ouvrir mon portefeuille →</div>
+    <a class="carte" href="portefeuille.html">
+      <span class="pastille c2"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></span>
+      <span class="nom">Mon portefeuille</span>
+      <span class="desc" id="pf-desc">Pas encore rempli. Ajoutez vos lignes PEA, CTO ou crypto.</span>
+      <span id="l-pf"><span class="ajouter">+ Ajouter ma première ligne</span></span>
     </a>
-    <a class="porte macro" href="macro.html">
-      <div class="ico">🌍</div>
-      <h2>Macroéconomie</h2>
-      <p>Santé des pays, taux obligataires, énergie et matières premières, prix à la pompe et grands événements mondiaux.</p>
-      <div class="liste" id="l-macro"></div>
-      <div class="go">Ouvrir la macro →</div>
+    <a class="carte" href="macro.html">
+      <span class="pastille c3"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></svg></span>
+      <span class="nom">Macroéconomie</span>
+      <span class="desc">Taux, énergie, prix à la pompe, santé des pays.</span>
+      <span class="lignes" id="l-macro"><span class="vide">Chargement…</span></span>
+      <span class="suite">Ouvrir la macro →</span>
     </a>
-    <a class="porte simu" href="simulateur.html">
-      <div class="ico">🧮</div>
-      <h2>Simulateur</h2>
-      <p>Intérêts composés, objectif d'épargne et effet de l'inflation : voyez ce que donnent vos placements dans le temps.</p>
-      <div class="liste" id="l-simu"></div>
-      <div class="go">Ouvrir le simulateur →</div>
+    <a class="carte" href="simulateur.html">
+      <span class="pastille c4"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6M9 12h1M14 12h1M9 16h1M14 16h1"/></svg></span>
+      <span class="nom">Simulateur</span>
+      <span class="desc">100 € par mois pendant 20 ans à 5 % par an deviennent</span>
+      <span class="grosnb" id="simu-nb">…</span>
+      <span class="petit">Exemple théorique, avant impôts et frais.</span>
+      <span class="suite">Faire mon calcul →</span>
     </a>
+  </div>
+
+  <section class="avantages bloc" id="avantages" aria-labelledby="av-titre">
+    <div class="haut">
+      <div>
+        <h2 id="av-titre">Pourquoi se connecter avec Google ?</h2>
+        <p>C'est gratuit, et ça prend 10 secondes.</p>
+      </div>
+      <button type="button" class="bouton plein" id="av-connexion">Se connecter avec Google</button>
+    </div>
+    <div class="trois">
+      <div><b>Vos données sur tous vos écrans</b><span>Ordinateur, téléphone, tablette : vous retrouvez le même portefeuille partout.</span></div>
+      <div><b>Rien ne se perd</b><span>Portefeuille, objectifs et valeurs suivies sont sauvegardés en ligne, même si vous videz votre navigateur.</span></div>
+      <div><b>Vous gardez la main</b><span>Vous pouvez vous déconnecter ou supprimer votre compte et vos données en un clic.</span></div>
+    </div>
+    <p class="sans">Sans compte, tout fonctionne aussi : vos données restent simplement dans ce navigateur.</p>
+  </section>
+
+  <section class="ambiance" id="ambiance" aria-labelledby="amb-titre">
+    <h2 id="amb-titre">Choisissez votre ambiance</h2>
+    <p>Votre choix est gardé pour vos prochaines visites.</p>
+    <div class="reglages">
+      <div class="reglage">
+        <div class="lab" id="lab-theme">Thème</div>
+        <div class="themes" role="radiogroup" aria-labelledby="lab-theme">
+          <button type="button" data-t="doux" role="radio"><span class="rond" style="background:linear-gradient(135deg,#eef5f1 50%,#0e7a60 50%)"></span>Doux</button>
+          <button type="button" data-t="terminal" role="radio"><span class="rond" style="background:linear-gradient(135deg,#0a0a0b 50%,#f5a524 50%)"></span>Terminal</button>
+          <button type="button" data-t="neon" role="radio"><span class="rond" style="background:linear-gradient(135deg,#07040f 40%,#ff2bd6 40%,#ff2bd6 70%,#00e5ff 70%)"></span>Néon</button>
+          <button type="button" data-t="clair" role="radio"><span class="rond" style="background:linear-gradient(135deg,#f6f0e4 50%,#b45309 50%)"></span>Clair</button>
+          <button type="button" data-t="ocean" role="radio"><span class="rond" style="background:linear-gradient(135deg,#06111f 50%,#2dd4bf 50%)"></span>Océan</button>
+          <button type="button" data-t="vert" role="radio"><span class="rond" style="background:linear-gradient(135deg,#010603 50%,#39ff88 50%)"></span>Vert</button>
+        </div>
+      </div>
+      <div class="reglage">
+        <div class="lab" id="lab-cahier">Fond cahier</div>
+        <div class="cahier-choix" role="radiogroup" aria-labelledby="lab-cahier">
+          <button type="button" data-c="1" role="radio">Avec</button>
+          <button type="button" data-c="0" role="radio">Sans</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marge-bas" aria-hidden="true">
+    <svg class="griffon g-bougies" viewBox="0 0 200 70">
+      <line x1="20" y1="10" x2="20" y2="60"/><rect x="13" y="22" width="14" height="26"/>
+      <line x1="52" y1="18" x2="52" y2="64"/><rect x="45" y="30" width="14" height="22"/>
+      <line x1="84" y1="6" x2="84" y2="50"/><rect x="77" y="14" width="14" height="24"/>
+      <line x1="116" y1="12" x2="116" y2="58"/><rect x="109" y="20" width="14" height="28"/>
+      <path d="M140 40 C155 36 165 22 190 16"/><path d="M182 12 L191 16 L185 24"/>
+    </svg>
+    <svg class="griffon" viewBox="0 0 220 64" style="width:220px">
+      <text x="4" y="40" font-size="30" transform="rotate(-4 4 40)">PER = cours / BPA</text>
+    </svg>
+    <svg class="griffon g-cloche" viewBox="0 0 170 70">
+      <path d="M6 62 L164 62"/><path d="M14 60 C50 58 58 8 85 8 C112 8 120 58 156 60"/>
+      <path d="M85 10 L85 62" stroke-dasharray="4 5"/><text x="92" y="40" font-size="22">σ</text>
+    </svg>
+    <svg class="griffon" viewBox="0 0 180 64" style="width:180px">
+      <text x="4" y="38" font-size="30" transform="rotate(3 4 38)">Δ% = (b − a) / a</text>
+    </svg>
   </div>
 </main>
+
 <div class="fen-choix" id="fen-choix" role="dialog" aria-modal="true" aria-labelledby="fc-titre">
   <div class="fc-boite">
     <div class="fc-haut"><b id="fc-titre">Que voulez-vous ouvrir ?</b><button type="button" class="fc-x" id="fc-x" aria-label="Fermer">×</button></div>
-    <a class="fc-opt b" href="bourse.html"><span class="fc-ico">📈</span><span><b>Bourse</b><small>Actions et ETF, graphiques, données clés, agenda, carte du CAC 40</small></span><span class="fc-go">→</span></a>
-    <a class="fc-opt c" href="crypto.html"><span class="fc-ico">🪙</span><span><b>Cryptomonnaies</b><small>Bitcoin, Ethereum et les autres, sentiment du marché crypto</small></span><span class="fc-go">→</span></a>
+    <a class="fc-opt" href="bourse.html"><span class="pastille c1"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><span><b>Bourse</b><small>Actions et ETF, graphiques, données clés, agenda, carte du CAC 40</small></span><span class="fc-go">→</span></a>
+    <a class="fc-opt" href="crypto.html"><span class="pastille c2"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 8h4a2 2 0 0 1 0 4h-4zM9.5 12h4.5a2 2 0 0 1 0 4H9.5zM9.5 8v8M11 6v2M11 16v2"/></svg></span><span><b>Cryptomonnaies</b><small>Bitcoin, Ethereum et les autres, sentiment du marché crypto</small></span><span class="fc-go">→</span></a>
   </div>
 </div>
-<footer><a href="cours/" style="color:var(--accent);text-decoration:none">📚 Apprendre la macro : 25 cours gratuits</a> · Page personnelle, à titre d'information uniquement, ne constitue pas un conseil d'investissement. · <a href="mentions-legales.html" style="color:inherit">Mentions légales</a> · <a href="confidentialite.html" style="color:inherit">Confidentialité</a></footer>
+
+<footer>
+  <a href="cours/">Apprendre la macro : 25 cours gratuits</a><br>
+  Informations à titre pédagogique, pas un conseil d'investissement · <a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a>
+</footer>
+
 <script>
-const n = new Date();
-document.getElementById("date").textContent = n.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" }).replace(/^./, c => c.toUpperCase());
+document.getElementById("date").textContent = new Date().toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" }).replace(/^./, c => c.toUpperCase());
 const nf = (v, d) => v == null || isNaN(v) ? "—" : Number(v).toLocaleString("fr-FR", { minimumFractionDigits: d, maximumFractionDigits: d });
-const dec = v => Math.abs(v) >= 1000 ? 0 : Math.abs(v) >= 10 ? 2 : 3;
-const DEV = { EUR: "€", USD: "$", GBP: "£", GBX: "p", CHF: "CHF" };
-const LOGO = id => id ? `https://s3-symbol-logo.tradingview.com/${id}.svg` : "";
 const esc = t => String(t || "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-function logo(id, nom) {
-  const l = (nom || "?").trim()[0] || "?";
-  return id ? `<img class="lg" src="${LOGO(id)}" alt="" loading="lazy" onerror="this.outerHTML='<span class=&quot;lg ini&quot;>${esc(l)}</span>'">` : `<span class="lg ini">${esc(l)}</span>`;
-}
-// Signal technique TradingView (moyennes mobiles + oscillateurs), de -1 à +1
-function signal(r) {
-  if (r == null || r === "") return "";
-  const [t, c] = r >= .5 ? ["Achat fort", "pos"] : r >= .1 ? ["Achat", "pos"] : r > -.1 ? ["Neutre", "neu"] : r > -.5 ? ["Vente", "neg"] : ["Vente forte", "neg"];
-  return `<span class="sig ${c}">${t}</span>`;
-}
+const pct = c => (c > 0 ? "+" : c < 0 ? "−" : "") + nf(Math.abs(c), 2) + " %";
+const varia = c => c == null ? "" : `<b class="${c > 0 ? "pos" : c < 0 ? "neg" : ""}">${pct(c)}</b>`;
+const $ = id => document.getElementById(id);
 async function scan(marche, tickers, cols) {
+  if (!tickers.length) return {};
   try { const r = await fetch("https://scanner.tradingview.com/" + marche + "/scan", { method: "POST", body: JSON.stringify({ symbols: { tickers }, columns: cols }) });
     const j = await r.json(); const m = {}; (j.data || []).forEach(x => m[x.s] = x.d); return m; } catch (e) { return {}; }
 }
-function ligne(nom, logoid, prix, dev, chg, rec) {
-  return `<div class="l">${logo(logoid, nom)}<span class="nm">${esc(nom)}</span><span class="px">${nf(prix, dec(prix || 0))}${dev ? " " + dev : ""}</span>` +
-    `<span class="ch ${chg > 0 ? "pos" : chg < 0 ? "neg" : ""}">${chg == null ? "—" : (chg > 0 ? "+" : "") + nf(chg, 2) + " %"}</span>${rec !== undefined ? signal(rec) : ""}</div>`;
+function lirePf() { try { return JSON.parse(localStorage.getItem("ma-bourse-portefeuille")) || []; } catch (e) { return []; } }
+
+// ---------- Cartes : Bourse & crypto ----------
+const MARCHES = [["MSCI World", "EURONEXT:CW8", "global"], ["S&P 500", "AMEX:SPY", "global"], ["Apple", "NASDAQ:AAPL", "global"], ["Bitcoin", "KRAKEN:BTCEUR", "crypto"], ["Ethereum", "BITSTAMP:ETHEUR", "crypto"]];
+async function marches() {
+  const [a, b] = await Promise.all([scan("global", MARCHES.filter(x => x[2] === "global").map(x => x[1]), ["change"]), scan("crypto", MARCHES.filter(x => x[2] === "crypto").map(x => x[1]), ["change"])]);
+  const d = Object.assign({}, a, b);
+  $("l-marches").innerHTML = MARCHES.map(([nom, s]) => d[s] ? `<span class="l"><span>${nom}</span>${varia(d[s][0])}</span>` : "").join("") || '<span class="vide">Cours indisponibles pour le moment</span>';
 }
 
-// 1. Bourse : grands ETF et GAFAM, avec le signal technique du jour
-const BOURSE = [["S&P 500 (ETF)", "AMEX:SPY"], ["MSCI World", "EURONEXT:CW8"], ["Apple", "NASDAQ:AAPL"], ["Microsoft", "NASDAQ:MSFT"], ["Nvidia", "NASDAQ:NVDA"], ["Amazon", "NASDAQ:AMZN"]];
-async function bourse() {
-  const d = await scan("global", BOURSE.map(x => x[1]), ["close", "change", "currency", "logoid", "Recommend.All"]);
-  document.getElementById("l-bourse").innerHTML = BOURSE.slice(0, 3).map(([nom, s]) => { const x = d[s]; return x ? ligne(nom, x[3], x[0], DEV[x[2]] || x[2], x[1], x[4]) : ""; }).join("") || '<div class="vide">Cours indisponibles</div>';
-}
-// 2. Crypto
-const CRYPTO = [["Bitcoin", "KRAKEN:BTCEUR"], ["Ethereum", "BITSTAMP:ETHEUR"], ["Solana", "COINBASE:SOLEUR"], ["XRP", "BITSTAMP:XRPEUR"], ["BNB", "BINANCE:BNBEUR"], ["Cardano", "KRAKEN:ADAEUR"]];
-async function crypto() {
-  const d = await scan("crypto", CRYPTO.map(x => x[1]), ["close", "change", "currency", "base_currency_logoid", "Recommend.All"]);
-  document.getElementById("l-crypto").innerHTML = CRYPTO.slice(0, 3).map(([nom, s]) => { const x = d[s]; return x ? ligne(nom, x[3], x[0], "€", x[1], x[4]) : ""; }).join("") || '<div class="vide">Cours indisponibles</div>';
-}
-// 3. Portefeuille : les logos de vos lignes, leur variation du jour et la répartition par compte
-async function portefeuille() {
-  let pf = []; try { pf = JSON.parse(localStorage.getItem("ma-bourse-portefeuille")) || []; } catch (e) {}
-  if (!pf.length) return;
-  const z = document.getElementById("l-pf");
-  const cpt = l => l.compte || (l.type === "crypto" ? "crypto" : "cto");
-  const nb = { pea: 0, cto: 0, crypto: 0 }; pf.forEach(l => nb[cpt(l)] = (nb[cpt(l)] || 0) + 1);
-  const investi = pf.reduce((t, l) => t + (+l.qte || 0) * (+l.pru || 0), 0);
-  const tv = pf.map(l => l.tv).filter(Boolean);
-  const [a, b] = await Promise.all([scan("global", tv, ["change", "logoid"]), scan("crypto", tv.filter(t => pf.find(l => l.tv === t && l.type === "crypto")), ["change", "base_currency_logoid"])]);
-  const d = Object.assign({}, a, b);
-  const puces = pf.slice(0, 8).map(l => { const x = d[l.tv] || [];
-    const c = x[0]; return `<div class="puce" title="${esc(l.nom)}">${logo(x[1], l.nom)}<span class="pn">${esc(l.nom)}</span><span class="pc ${c > 0 ? "pos" : c < 0 ? "neg" : ""}">${c == null ? "" : (c > 0 ? "+" : "") + nf(c, 1) + " %"}</span></div>`; }).join("");
-  z.innerHTML = `<div class="pf-haut"><span class="gros">${pf.length} ligne${pf.length > 1 ? "s" : ""}</span><span class="inv">investi ${nf(investi, 0)} €</span></div>` +
-    `<div class="puces">${puces}</div>` +
-    `<div class="cpts">${nb.pea ? `<span class="cp pea">PEA ${nb.pea}</span>` : ""}${nb.cto ? `<span class="cp cto">CTO ${nb.cto}</span>` : ""}${nb.crypto ? `<span class="cp cr">Crypto ${nb.crypto}</span>` : ""}</div>`;
-}
-// 4. Macro : quelques repères
-const MACRO = [["Taux BCE", "ECONOMICS:EUINTR", "%"], ["OAT 10 ans", "TVC:FR10Y", "%"], ["Brent", "ICEEUR:BRN1!", "$"], ["Euro / dollar", "FX_IDC:EURUSD", ""]];
+// ---------- Cartes : Macro + mot du jour + sujet macro du résumé ----------
+const MACRO = [["Taux BCE", "ECONOMICS:EUINTR", " %", 2], ["OAT 10 ans", "TVC:FR10Y", " %", 2], ["Brent", "ICEEUR:BRN1!", " $", 2], ["Euro / dollar", "FX_IDC:EURUSD", "", 4], ["Or", "TVC:GOLD", " $", 0]];
+let macroVals = {};
 async function macro() {
-  const d = await scan("global", MACRO.map(x => x[1]), ["close", "change", "logoid"]);
-  document.getElementById("l-macro").innerHTML = MACRO.map(([nom, s, u]) => { const x = d[s]; if (!x) return "";
-    const chg = s.startsWith("ECONOMICS") ? null : x[1];
-    return `<div class="l"><span class="lg ini m">${u === "%" ? "%" : u === "$" ? "⛽" : "€"}</span><span class="nm">${nom}</span><span class="px">${nf(x[0], s.includes("EURUSD") ? 4 : 2)}${u === "%" ? " %" : u ? " " + u : ""}</span><span class="ch ${chg > 0 ? "pos" : chg < 0 ? "neg" : ""}">${chg == null ? "" : (chg > 0 ? "+" : "") + nf(chg, 2) + " %"}</span></div>`; }).join("") || '<div class="vide">Données indisponibles</div>';
+  macroVals = await scan("global", MACRO.map(x => x[1]), ["close", "change"]);
+  $("l-macro").innerHTML = MACRO.slice(0, 4).map(([nom, s, u, dd]) => macroVals[s] ? `<span class="l"><span>${nom}</span><b>${nf(macroVals[s][0], dd)}${u}</b></span>` : "").join("") || '<span class="vide">Données indisponibles pour le moment</span>';
+  motDuJour(); sujetMacro();
 }
-function tout() { bourse(); crypto(); macro(); }
-tout(); portefeuille(); setInterval(tout, 60000);
-// 5. Simulateur : trois exemples d'intérêts composés (20 ans à 5 % par an)
-(function () {
-  const r = Math.pow(1.05, 1 / 12) - 1, fv = m => m * (Math.pow(1 + r, 240) - 1) / r;
-  document.getElementById("l-simu").innerHTML = '<div class="sous-t" style="color:var(--c)">20 ans à 5 % par an</div>' + [50, 100, 200].map(m =>
-    `<div class="l"><span class="lg ini m">€</span><span class="nm">${m} € par mois</span><span class="px">${nf(fv(m), 0)} €</span><span class="ch pos">+${nf(fv(m) - m * 240, 0)} €</span></div>`).join("") +
-    '<div class="vide" style="margin-top:8px"><span>dont intérêts en vert · exemple théorique</span></div>';
-})();
-// Choix du thème : enregistré dans le navigateur, appliqué à toutes les pages
-function marquerTheme() { const t = document.documentElement.getAttribute("data-theme") || "terminal";
-  document.querySelectorAll(".themes button").forEach(b => { b.classList.toggle("on", b.dataset.t === t); b.setAttribute("aria-checked", b.dataset.t === t); }); }
-document.querySelectorAll(".themes button").forEach(b => b.onclick = () => {
-  document.documentElement.setAttribute("data-theme", b.dataset.t); try { localStorage.setItem("ma-bourse-theme", b.dataset.t); } catch (e) {} marquerTheme(); });
-marquerTheme();
-// Carte Bourse & crypto : fenêtre de choix
-const fc = document.getElementById("fen-choix");
+
+const MOTS = [
+  { t: "Le taux directeur", s: "ECONOMICS:EUINTR", u: " %", d: 2, lien: "cours/taux-directeur.html",
+    x: v => `C'est le taux auquel la BCE prête aux banques. ${v ? `Aujourd'hui : <strong>${v}</strong>. ` : ""}Quand il monte, les crédits coûtent plus cher et les obligations déjà émises perdent de la valeur.` },
+  { t: "Le taux à 10 ans", s: "TVC:FR10Y", u: " %", d: 2, lien: "cours/rendement-obligataire.html",
+    x: v => `C'est ce que la France paie pour emprunter sur 10 ans. ${v ? `Aujourd'hui : <strong>${v}</strong>. ` : ""}Il sert de référence aux taux des crédits immobiliers.` },
+  { t: "Le Brent", s: "ICEEUR:BRN1!", u: " $", d: 2, lien: "cours/brent-wti.html",
+    x: v => `C'est le prix de référence du pétrole en Europe, pour un baril. ${v ? `Aujourd'hui : <strong>${v}</strong>. ` : ""}Il se retrouve, avec un temps de retard, dans le prix à la pompe.` },
+  { t: "L'euro-dollar", s: "FX_IDC:EURUSD", u: " $", d: 4, lien: "cours/euro-dollar.html",
+    x: v => `C'est le nombre de dollars qu'on obtient pour 1 euro. ${v ? `Aujourd'hui : <strong>${v}</strong>. ` : ""}Un euro fort rend les voyages aux États-Unis moins chers, mais pèse sur les exportateurs.` }
+];
+const jourAn = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 864e5);
+function motDuJour() {
+  const m = MOTS[jourAn % MOTS.length], x = macroVals[m.s];
+  $("mot-titre").textContent = m.t;
+  $("mot-texte").innerHTML = m.x(x ? nf(x[0], m.d) + m.u : "");
+  $("mot-lien").href = m.lien;
+}
+
+// ---------- Résumé du matin ----------
+const sens = (c, monte, baisse, stable) => c > 0.05 ? monte : c < -0.05 ? baisse : stable;
+// 2. Sujet macro : ce qui a le plus bougé entre le pétrole, l'or et l'euro
+const SUJETS_MACRO = [
+  { s: "ICEEUR:BRN1!", lien: "cours/brent-wti.html", titre: c => sens(c, "Le pétrole remonte", "Le pétrole recule", "Le pétrole fait une pause"),
+    texte: (v, c) => `Le Brent ${sens(c, "gagne", "perd", "bouge de")} <b>${nf(Math.abs(c), 1)} %</b> à <b>${nf(v, 2)} $</b> le baril. Un pétrole plus cher finit par se voir à la pompe, puis dans l'inflation.` },
+  { s: "TVC:GOLD", lien: "cours/or.html", titre: c => sens(c, "L'or brille", "L'or se replie", "L'or reste stable"),
+    texte: (v, c) => `L'once d'or ${sens(c, "gagne", "perd", "bouge de")} <b>${nf(Math.abs(c), 1)} %</b> à <b>${nf(v, 0)} $</b>. On s'en sert souvent comme valeur refuge quand les marchés s'inquiètent.` },
+  { s: "FX_IDC:EURUSD", lien: "cours/euro-dollar.html", titre: c => sens(c, "L'euro se renforce", "L'euro faiblit", "L'euro ne bouge pas"),
+    texte: (v, c) => `1 euro vaut <b>${nf(v, 4)} $</b> (${pct(c)}). Un euro plus fort rend les produits américains moins chers pour nous, mais complique la vie des exportateurs européens.` }
+];
+function sujetMacro() {
+  const dispo = SUJETS_MACRO.filter(s => macroVals[s.s]);
+  if (!dispo.length) { $("r2-titre").textContent = "Les chiffres macro arrivent"; $("r2-texte").textContent = "Les données ne sont pas disponibles pour le moment. Réessayez dans quelques minutes."; return; }
+  const s = dispo.sort((a, b) => Math.abs(macroVals[b.s][1]) - Math.abs(macroVals[a.s][1]))[0], [v, c] = macroVals[s.s];
+  $("r2-titre").textContent = s.titre(c);
+  $("r2-texte").innerHTML = s.texte(v, c);
+  $("r2-lien").href = s.lien;
+}
+
+// 1. Sujet bourse : le CAC 40 et la grande valeur qui a le plus bougé
+const GRANDES = [["LVMH", "EURONEXT:MC"], ["TotalEnergies", "EURONEXT:TTE"], ["Airbus", "EURONEXT:AIR"], ["L'Oréal", "EURONEXT:OR"], ["Sanofi", "EURONEXT:SAN"], ["BNP Paribas", "EURONEXT:BNP"], ["Hermès", "EURONEXT:RMS"], ["Schneider", "EURONEXT:SU"],
+  ["Apple", "NASDAQ:AAPL"], ["Microsoft", "NASDAQ:MSFT"], ["Nvidia", "NASDAQ:NVDA"], ["Amazon", "NASDAQ:AMZN"], ["Alphabet", "NASDAQ:GOOGL"], ["Meta", "NASDAQ:META"], ["Tesla", "NASDAQ:TSLA"]];
+async function sujetBourse() {
+  const pf = lirePf().filter(l => l.tv && l.type !== "crypto");
+  const liste = GRANDES.concat(pf.filter(l => !GRANDES.some(g => g[1] === l.tv)).map(l => [l.nom, l.tv]));
+  const d = await scan("global", ["EURONEXT:PX1", "SP:SPX"].concat(liste.map(x => x[1])), ["close", "change", "earnings_release_next_date"]);
+  const cac = d["EURONEXT:PX1"], spx = d["SP:SPX"];
+  if (!cac) { $("r1-titre").textContent = "Les cours arrivent"; $("r1-texte").textContent = "Les données ne sont pas disponibles pour le moment. Réessayez dans quelques minutes."; }
+  else {
+    const top = liste.filter(x => d[x[1]]).sort((a, b) => Math.abs(d[b[1]][1]) - Math.abs(d[a[1]][1]))[0];
+    $("r1-titre").textContent = "Le CAC 40 " + sens(cac[1], "termine en hausse", "termine en baisse", "fait du surplace");
+    $("r1-texte").innerHTML = `Sur la dernière séance, l'indice parisien ${sens(cac[1], "gagne", "perd", "bouge de")} <b>${nf(Math.abs(cac[1]), 2)} %</b> à <b>${nf(cac[0], 0)} points</b>.` +
+      (spx ? ` À New York, le S&P 500 fait <b>${pct(spx[1])}</b>.` : "") +
+      (top ? ` La grande valeur qui a le plus bougé : <b>${esc(top[0])}</b> (<span class="${d[top[1]][1] > 0 ? "pos" : "neg"}">${pct(d[top[1]][1])}</span>).` : "");
+  }
+  pointASuivre(d, liste, pf);
+}
+
+// 3. Point à suivre : la prochaine publication de résultats (vos valeurs d'abord), sinon l'ouverture des marchés
+function pointASuivre(d, liste, pf) {
+  const maintenant = Date.now() / 1000, dans15 = maintenant + 15 * 86400;
+  const ev = liste.map(x => ({ nom: x[0], tv: x[1], t: d[x[1]] && d[x[1]][2] })).filter(e => e.t && e.t > maintenant - 43200 && e.t < dans15).sort((a, b) => a.t - b.t);
+  const miennes = ev.filter(e => pf.some(l => l.tv === e.tv));
+  const e = miennes[0] || ev[0];
+  if (e) {
+    const j = new Date(e.t * 1000), auj = new Date();
+    const quand = j.toDateString() === auj.toDateString() ? "aujourd'hui" : j.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
+    $("r3-titre").textContent = `${e.nom} publie ses résultats ${quand}`;
+    $("r3-texte").innerHTML = (miennes[0] ? "C'est une de vos valeurs. " : "") + "Les résultats trimestriels font souvent bouger le cours de plusieurs pour cent dans la journée : on compare le chiffre d'affaires et le bénéfice à ce que les analystes attendaient." +
+      (ev.length > 1 ? ` Ensuite : ${ev.filter(x => x !== e).slice(0, 2).map(x => esc(x.nom)).join(" et ")}.` : "");
+  } else {
+    $("r3-titre").textContent = "Les horaires des marchés";
+    $("r3-texte").innerHTML = "Paris ouvre à <b>9 h</b> et ferme à <b>17 h 30</b>. New York prend le relais de <b>15 h 30</b> à <b>22 h</b>, heure de Paris. Les cryptos, elles, s'échangent 24 h/24.";
+  }
+}
+const h = new Date().getHours();
+$("resume-info").textContent = (h < 9 ? "Avant l'ouverture de Paris" : h < 17.5 ? "Pendant la séance" : "Après la clôture de Paris") + " · trois points, deux minutes de lecture.";
+
+// ---------- Carte portefeuille ----------
+function portefeuille() {
+  const pf = lirePf(); if (!pf.length) return;
+  const investi = pf.reduce((t, l) => t + (+l.qte || 0) * (+l.pru || 0), 0);
+  $("pf-desc").textContent = `${pf.length} ligne${pf.length > 1 ? "s" : ""} · ${nf(investi, 0)} € investis`;
+  $("l-pf").innerHTML = '<span class="lignes">' + pf.slice(0, 4).map(l => `<span class="l"><span>${esc(l.nom)}</span><b>${nf((+l.qte || 0) * (+l.pru || 0), 0)} €</b></span>`).join("") + '</span><span class="suite">Ouvrir mon portefeuille →</span>';
+}
+
+// ---------- Carte simulateur ----------
+(function () { const r = Math.pow(1.05, 1 / 12) - 1; $("simu-nb").textContent = nf(100 * (Math.pow(1 + r, 240) - 1) / r, 0) + " €"; })();
+
+motDuJour(); marches(); macro(); sujetBourse(); portefeuille();
+setInterval(() => { marches(); macro(); }, 60000);
+
+// ---------- Compte Google ----------
+$("av-connexion").onclick = () => { const b = document.querySelector(".btn-compte"); if (b) b.click(); };
+function etatCompte() {
+  const bloc = $("avantages");
+  bloc.classList.toggle("connecte", !!document.querySelector(".compte .avatar"));
+  bloc.hidden = !document.querySelector(".compte");
+}
+new MutationObserver(etatCompte).observe(document.querySelector("header"), { childList: true, subtree: true });
+etatCompte();
+
+// ---------- Ambiance : thème + cahier ----------
+function lire(k, def) { try { return localStorage.getItem(k) || def; } catch (e) { return def; } }
+function ecrire(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+function marquer() {
+  const t = document.documentElement.getAttribute("data-accueil"), c = document.documentElement.classList.contains("cahier") ? "1" : "0";
+  document.querySelectorAll(".themes button").forEach(b => { b.classList.toggle("on", b.dataset.t === t); b.setAttribute("aria-checked", b.dataset.t === t); });
+  document.querySelectorAll(".cahier-choix button").forEach(b => { b.classList.toggle("on", b.dataset.c === c); b.setAttribute("aria-checked", b.dataset.c === c); });
+}
+document.querySelectorAll(".themes button").forEach(b => b.onclick = () => { document.documentElement.setAttribute("data-accueil", b.dataset.t); ecrire("ma-bourse-theme", b.dataset.t); marquer(); });
+document.querySelectorAll(".cahier-choix button").forEach(b => b.onclick = () => { document.documentElement.classList.toggle("cahier", b.dataset.c === "1"); ecrire("ma-bourse-cahier", b.dataset.c); marquer(); });
+marquer();
+
+// ---------- Fenêtre de choix Bourse ou crypto ----------
+const fc = $("fen-choix");
 function ouvrirChoix(e) { if (e) e.preventDefault(); fc.classList.add("ouverte"); fc.querySelector(".fc-opt").focus(); }
 function fermerChoix() { fc.classList.remove("ouverte"); }
-document.getElementById("porte-marches").addEventListener("click", ouvrirChoix);
+$("porte-marches").addEventListener("click", ouvrirChoix);
+$("voir-marches").addEventListener("click", ouvrirChoix);
 fc.addEventListener("click", e => { if (e.target === fc || e.target.id === "fc-x") fermerChoix(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape") fermerChoix(); });
 if (location.hash === "#marches") ouvrirChoix();
 </script>
-<script src="theme.js"></script>
 </body>
 </html>
