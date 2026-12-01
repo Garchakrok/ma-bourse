@@ -1,15 +1,71 @@
-// Thème choisi sur l'accueil (terminal, néon, clair, océan), appliqué avant l'affichage
+// Apparence : un thème par page (accueil, bourse, crypto, portefeuille, macro, simulateur), appliqué avant l'affichage.
+// Tout est rangé dans « ma-bourse-apparence » (sauvegardé avec le compte Google) : {"themes":{"accueil":"clair",...},"cahier":"1"}
 (function () {
-  var t = "clair"; try { t = localStorage.getItem("ma-bourse-theme") || t; } catch (e) {}
-  if (!/^(terminal|neon|clair|ocean|vert)$/.test(t)) t = "clair";
+  var THEMES = [["clair", "Clair", "linear-gradient(135deg,#fcfbf8 50%,#b45309 50%)"], ["doux", "Doux", "linear-gradient(135deg,#eef5f1 50%,#0e7a60 50%)"],
+    ["ocean", "Océan", "linear-gradient(135deg,#06111f 50%,#2dd4bf 50%)"], ["terminal", "Terminal", "linear-gradient(135deg,#0a0a0b 50%,#f5a524 50%)"],
+    ["neon", "Néon", "linear-gradient(135deg,#07040f 40%,#ff2bd6 40%,#ff2bd6 70%,#00e5ff 70%)"], ["vert", "Vert", "linear-gradient(135deg,#010603 50%,#39ff88 50%)"]];
+  var FONDS = { terminal: "#111113", neon: "#0f0a1c", clair: "#fcfbf8", doux: "#ffffff", ocean: "#0b1a2e", vert: "#03100a" };
+  var valide = function (t) { return /^(doux|terminal|neon|clair|ocean|vert)$/.test(t || ""); };
+  var chemin = location.pathname.toLowerCase();
+  var nomFichier = (chemin.split("/").pop() || "index.html").replace(".html", "") || "index";
+  var page = /\/cours\//.test(chemin) ? "cours" : nomFichier === "index" ? "accueil" : nomFichier;
+  var AVEC_CHOIX = ["accueil", "bourse", "crypto", "portefeuille", "macro", "simulateur"];
+  function lireApp() {
+    var a = null; try { a = JSON.parse(localStorage.getItem("ma-bourse-apparence")); } catch (e) {}
+    if (!a || typeof a !== "object") a = {};
+    if (!a.themes || typeof a.themes !== "object") a.themes = {};
+    return a;
+  }
+  function ancien() { var t = null; try { t = localStorage.getItem("ma-bourse-theme"); } catch (e) {} return valide(t) ? t : null; }
+  function themeDe(p) {
+    var a = lireApp(), t = a.themes[p];
+    if (!valide(t) && p === "cours") t = a.themes.accueil; // les cours suivent l'accueil
+    if (!valide(t)) t = ancien() || "clair";
+    if (p === "cours" && t === "doux") t = "clair";
+    return t;
+  }
+  function ecrireApp(a) { try { localStorage.setItem("ma-bourse-apparence", JSON.stringify(a)); } catch (e) {} }
+  var t = themeDe(page);
   document.documentElement.setAttribute("data-theme", t);
-  window.TV_THEME = t === "clair" ? "light" : "dark";
-  window.TV_FOND = { terminal: "#111113", neon: "#0f0a1c", clair: "#f6f0e4", ocean: "#0b1a2e", vert: "#03100a" }[t];
+  window.TV_THEME = (t === "clair" || t === "doux") ? "light" : "dark";
+  window.TV_FOND = FONDS[t];
+
+  window.MPB_APPARENCE = {
+    page: page, themes: THEMES, theme: function (p) { return themeDe(p || page); },
+    choisir: function (nouveau, p) {
+      if (!valide(nouveau)) return; var a = lireApp(); a.themes[p || page] = nouveau; ecrireApp(a);
+      if ((p || page) === "accueil") { try { localStorage.setItem("ma-bourse-theme", nouveau === "doux" ? "clair" : nouveau); } catch (e) {} }
+    },
+    cahier: function () { var a = lireApp(); if (a.cahier == null) { try { a.cahier = localStorage.getItem("ma-bourse-cahier") || "1"; } catch (e) { a.cahier = "1"; } } return a.cahier === "1"; },
+    choisirCahier: function (on) { var a = lireApp(); a.cahier = on ? "1" : "0"; ecrireApp(a); }
+  };
+
+  // Petit bouton « Thème » dans la barre du haut des pages Bourse, Crypto, Portefeuille, Macro et Simulateur
+  function bouton() {
+    if (page === "accueil" || AVEC_CHOIX.indexOf(page) < 0 || document.querySelector(".choix-theme")) return;
+    var ancre = document.querySelector(".compte") || document.querySelector(".date"); if (!ancre) return;
+    var actuel = THEMES.filter(function (x) { return x[0] === t; })[0] || THEMES[0];
+    var z = document.createElement("div"); z.className = "choix-theme";
+    z.innerHTML = '<button type="button" aria-haspopup="true" aria-expanded="false" title="Thème de cette page"><span class="rond" style="background:' + actuel[2] + '"></span><span class="nom">Thème</span></button>' +
+      '<div class="pop" role="dialog" aria-label="Thème de cette page"><b>Thème de cette page</b><div class="liste-t" role="radiogroup">' +
+      THEMES.map(function (x) { return '<button type="button" role="radio" aria-checked="' + (x[0] === t) + '" data-t="' + x[0] + '"' + (x[0] === t ? ' class="on"' : "") + '><span class="rond" style="background:' + x[2] + '"></span>' + x[1] + "</button>"; }).join("") +
+      "</div><small>Chaque page garde son propre thème. Connecté avec Google, il vous suit sur tous vos écrans.</small></div>";
+    ancre.parentNode.insertBefore(z, ancre);
+    var b = z.querySelector("button");
+    b.onclick = function (e) { e.stopPropagation(); var o = z.classList.toggle("ouvert"); b.setAttribute("aria-expanded", o); };
+    z.querySelectorAll(".pop button").forEach(function (x) { x.onclick = function () {
+      if (x.dataset.t === t) { z.classList.remove("ouvert"); return; }
+      window.MPB_APPARENCE.choisir(x.dataset.t); location.reload(); }; });
+    document.addEventListener("click", function (e) { if (!z.contains(e.target)) { z.classList.remove("ouvert"); b.setAttribute("aria-expanded", "false"); } });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") z.classList.remove("ouvert"); });
+  }
+  window.MPB_APPARENCE.bouton = bouton;
 })();
 // Comptes Google + sauvegarde en ligne (Firebase Auth + Firestore)
 // Les données restent aussi dans le navigateur (localStorage) : le site marche sans compte.
 (function () {
-  var CLES = ["ma-bourse-portefeuille", "ma-bourse-objectifs", "ma-bourse-liquidites", "ma-bourse-valeurs"];
+  var DONNEES = ["ma-bourse-portefeuille", "ma-bourse-objectifs", "ma-bourse-liquidites", "ma-bourse-valeurs"];
+  var CLES = DONNEES.concat(["ma-bourse-apparence"]); // l'apparence est sauvegardée aussi, mais ne compte pas comme « données »
   var CLE_MAJ = "ma-bourse-maj", VERSION_SDK = "10.14.1";
   var config = window.FIREBASE_CONFIG;
   var enLigne = /^https?:$/.test(location.protocol);
@@ -40,12 +96,12 @@
     applique = true;
     try {
       CLES.forEach(function (k) { var v = donnees[k.replace("ma-bourse-", "")];
-        if (v == null) removeOrig.call(ls, k); else setOrig.call(ls, k, v); });
+        if (v == null) { if (DONNEES.indexOf(k) >= 0) removeOrig.call(ls, k); } else setOrig.call(ls, k, v); });
       setOrig.call(ls, CLE_MAJ, String(maj));
     } catch (e) {}
     applique = false;
   }
-  function viderLocal() { applique = true; try { CLES.concat([CLE_MAJ]).forEach(function (k) { removeOrig.call(ls, k); }); } catch (e) {} applique = false; }
+  function viderLocal() { applique = true; try { DONNEES.concat([CLE_MAJ]).forEach(function (k) { removeOrig.call(ls, k); }); } catch (e) {} applique = false; }
 
   // 2. Interface : bouton / menu du compte
   var zone, menu;
@@ -118,7 +174,7 @@
       var localMaj = +(ls.getItem(CLE_MAJ) || 0);
       if (doc.exists && doc.data() && doc.data().donnees) {
         var d = doc.data(), distant = +(d.maj || 0);
-        var vide = function (o) { return !o || CLES.every(function (k) { var v = o[k.replace("ma-bourse-", "")]; return v == null || v === "[]" || v === "{}" || v === "" || v === "0"; }); };
+        var vide = function (o) { return !o || DONNEES.every(function (k) { var v = o[k.replace("ma-bourse-", "")]; return v == null || v === "[]" || v === "{}" || v === "" || v === "0"; }); };
         if (vide(d.donnees) && !vide(donneesLocales())) envoyer(); // en ligne vide : on garde ce qui est sur l'appareil
         else if (vide(donneesLocales()) && !vide(d.donnees) || distant > localMaj || !localMaj) {
           var avant = JSON.stringify(donneesLocales());
@@ -162,6 +218,6 @@
       .catch(function (e) { alert("Suppression impossible : " + ((e && e.message) || e)); });
   }
 
-  function init() { construire(); if (config && enLigne) demarrer().catch(function () {}); }
+  function init() { construire(); if (window.MPB_APPARENCE) window.MPB_APPARENCE.bouton(); if (config && enLigne) demarrer().catch(function () {}); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();
