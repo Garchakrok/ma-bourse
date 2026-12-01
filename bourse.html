@@ -259,11 +259,6 @@
     <div class="card carte"><div id="carte"></div><div class="legende"><span>−2 %</span><i style="background:#b91c1c"></i><i style="background:#7f1d1d"></i><i style="background:#2a2f3a"></i><i style="background:#14532d"></i><i style="background:#15803d"></i><span>+2 %</span></div></div>
   </section>
 
-  <section id="actus-section">
-    <div class="tete"><div><h2>Actualités de mes valeurs <span class="em">📰</span></h2><p class="aide">Les dernières nouvelles de chaque valeur. Cliquez sur un nom pour changer.</p></div></div>
-    <div class="onglets" id="onglets-actus"></div>
-    <div class="card actus" id="actus"></div>
-  </section>
 </main>
 <footer>Données TradingView et CNN · Page personnelle, à titre d'information uniquement, ne constitue pas un conseil d'investissement.</footer>
 
@@ -389,7 +384,8 @@ VALEURS.forEach((v, i) => {
 });
 
 // Actualités de mes valeurs (onglets)
-const ongletsActus = document.getElementById("onglets-actus");
+// Partie retirée pour l'instant (1er décembre) : le code reste, mais ne s'exécute que si la partie est sur la page
+const ongletsActus = document.getElementById("onglets-actus") || document.createElement("div");
 // Le fil TradingView ne couvre que les grandes valeurs américaines : pour les autres, liens vers des actualités en français.
 const YAHOO = { EURONEXT: ".PA", BME: ".MC", XETR: ".DE", MIL: ".MI", LSE: ".L", SIX: ".SW", AMS: ".AS", OMXSTO: ".ST", OMXCOP: ".CO" };
 function actus(i){ const v = VALEURS[i];
@@ -413,7 +409,7 @@ function actus(i){ const v = VALEURS[i];
   widget(document.getElementById("fil-general"), "timeline", { feedMode: "all_symbols", displayMode: "compact", width: "100%", height: "100%" });
 }
 VALEURS.forEach(v => { const b = document.createElement("button"); b.textContent = v.nom; b.dataset.tv = v.tv; b.onclick = () => actus(VALEURS.indexOf(v)); ongletsActus.appendChild(b); });
-actus(0);
+if (document.getElementById("actus")) actus(0);
 
 // Carte du CAC 40 (treemap maison)
 const SECTEURS = { "Electronic Technology":"Technologie", "Technology Services":"Services tech.", "Consumer Non-Durables":"Consommation", "Consumer Durables":"Biens durables",
