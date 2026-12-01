@@ -80,7 +80,9 @@
   header.enveloppe { display:flex; flex-wrap:wrap; gap:12px 16px; align-items:center; justify-content:space-between; padding-top:18px; padding-bottom:18px; }
   .marque { display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--encre); font-size:19px; font-weight:800; }
   .marque:hover { color:var(--encre); }
-  .marque circle { fill:var(--accent); } .marque path { stroke:var(--sur-accent); }
+  .marque { --l-fond:var(--carte); --l-anneau:var(--accent); --l-fleche:var(--pos); --l-texte:var(--encre); }
+  .marque .logo-mpb { flex:none; }
+  html[data-accueil="neon"] .marque .logo-mpb { filter:drop-shadow(0 0 5px rgba(255,43,214,.7)); } html[data-accueil="vert"] .marque .logo-mpb { filter:drop-shadow(0 0 5px rgba(57,255,136,.6)); }
   nav { display:flex; flex-wrap:wrap; gap:2px; font-size:15px; font-weight:600; }
   nav a { text-decoration:none; color:var(--encre); padding:10px 12px; border-radius:12px; }
   nav a:hover { background:var(--pale); color:var(--encre); }
@@ -331,7 +333,7 @@
 </div>
 <header class="enveloppe">
   <a class="marque" href="./" aria-label="Ma Petite Bourse, accueil">
-    <svg aria-hidden="true" width="34" height="34" viewBox="0 0 34 34"><circle cx="17" cy="17" r="17"/><path d="M10 21c3-6 6 2 9-4s4-3 5-4" fill="none" stroke-width="2.6" stroke-linecap="round"/></svg>
+    <svg class="logo-mpb" viewBox="0 0 100 100" width="40" height="40" aria-hidden="true"><defs><clipPath id="mpb-c"><circle cx="50" cy="50" r="40"/></clipPath></defs><circle cx="50" cy="50" r="40" style="fill:var(--l-fond)"/><g clip-path="url(#mpb-c)" style="stroke:var(--l-anneau)" stroke-opacity=".22" stroke-width="1"><path d="M10 20H90M10 30H90M10 40H90M10 50H90M10 60H90M10 70H90M10 80H90M20 10V90M30 10V90M40 10V90M50 10V90M60 10V90M70 10V90M80 10V90"/></g><circle cx="50" cy="50" r="40" fill="none" style="stroke:var(--l-anneau)" stroke-width="5"/><path d="M14 86 L38 60 L50 68 L81 25" fill="none" style="stroke:var(--l-fleche)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M93 8 L66 17 L86 37 Z" style="fill:var(--l-fleche)" stroke-linejoin="round"/><text x="50" y="59" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-weight="800" font-size="27" style="fill:var(--l-texte);stroke:var(--l-fond)" stroke-width="5" paint-order="stroke" letter-spacing="-.5">MPB</text></svg>
     Ma Petite Bourse
   </a>
   <nav class="selecteur" aria-label="Pages du site">
