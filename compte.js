@@ -40,7 +40,10 @@
     // Blocs affichés ou masqués, page par page (ex. accueil : resume, mot, cartes, google)
     bloc: function (p, nom) { var a = lireApp(); return !(a.blocs && a.blocs[p] && a.blocs[p][nom] === false); },
     choisirBloc: function (p, nom, on) { var a = lireApp(); a.blocs = a.blocs || {}; a.blocs[p] = a.blocs[p] || {}; a.blocs[p][nom] = !!on; ecrireApp(a); },
-    reinitialiser: function (p) { var a = lireApp(); delete a.themes[p]; if (a.blocs) delete a.blocs[p]; if (p === "accueil") delete a.cahier; ecrireApp(a); }
+    // Style de la page (portefeuille : « moderne », mélange avec l'accueil, ou « terminal », l'ancien)
+    style: function (p) { var a = lireApp(); return (a.styles && a.styles[p]) || "moderne"; },
+    choisirStyle: function (p, s) { var a = lireApp(); a.styles = a.styles || {}; a.styles[p] = s; ecrireApp(a); },
+    reinitialiser: function (p) { var a = lireApp(); delete a.themes[p]; if (a.blocs) delete a.blocs[p]; if (a.styles) delete a.styles[p]; if (p === "accueil") delete a.cahier; ecrireApp(a); }
   };
 
   // Petit bouton « Thème » dans la barre du haut des pages Bourse, Crypto, Portefeuille, Macro et Simulateur

@@ -139,6 +139,10 @@
         <div class="nom"><b>Thème</b><span>Les couleurs de cette page uniquement.</span></div>
         <div class="liste-themes" id="opt-themes" role="radiogroup" aria-label="Thème de la page"></div>
       </div>
+      <div class="reglage" id="opt-styles-zone">
+        <div class="nom"><b>Style</b><span>L'allure générale de la page : police, cartes, titres.</span></div>
+        <div class="liste-themes" id="opt-styles" role="radiogroup" aria-label="Style de la page"></div>
+      </div>
       <div class="reglage" id="opt-blocs-zone">
         <div class="nom"><b>Ce qui s'affiche</b><span>Masquez ce qui ne vous sert pas.</span></div>
         <div class="interrupteurs" id="opt-blocs"></div>
@@ -166,10 +170,11 @@ const PAGES = [
     blocs: [["cahier", "Fond cahier, avec ses petits dessins"], ["resume", "Le résumé du matin"], ["mot", "Le mot du jour"], ["cartes", "Les cartes « Que voulez-vous suivre ? »"], ["google", "Le bloc « Pourquoi se connecter avec Google ? »"]],
     bientot: ["Choisir les chiffres affichés sur les cartes", "Réordonner les blocs"] },
   { id: "bourse", nom: "Bourse", url: "bourse.html", sous: "Vos actions et ETF, l'agenda et la carte du CAC 40.", blocs: [],
-    bientot: ["Masquer l'agenda, la carte du CAC 40 ou les actualités", "Choisir la durée des graphiques"] },
+    bientot: ["Style « moderne » comme l'accueil (au choix avec le style terminal)", "Masquer l'agenda, la carte du CAC 40 ou les actualités", "Choisir la durée des graphiques"] },
   { id: "crypto", nom: "Crypto", url: "crypto.html", sous: "Bitcoin, Ethereum et les autres.", blocs: [],
-    bientot: ["Afficher les prix en euros ou en dollars", "Masquer la carte ou les actualités"] },
+    bientot: ["Style « moderne » comme l'accueil (au choix avec le style terminal)", "Afficher les prix en euros ou en dollars", "Masquer la carte"] },
   { id: "portefeuille", nom: "Portefeuille", url: "portefeuille.html", sous: "Vos lignes, vos objectifs et vos liquidités.", blocs: [],
+    styles: [["moderne", "Moderne (comme l'accueil)", "Police de l'accueil, cartes arrondies, chiffres façon terminal"], ["terminal", "Terminal (l'ancien)", "Le style d'origine : police à chasse fixe, coins façon viseur"]],
     bientot: ["Masquer les montants (mode discret)", "Choisir les graphiques de répartition"] },
   { id: "macro", nom: "Macro", url: "macro.html", sous: "Taux, énergie et santé des pays.", blocs: [],
     bientot: ["Ouvrir les cours en niveau Avancé par défaut", "Choisir les indicateurs affichés"] },
@@ -195,6 +200,10 @@ function dessinerOptions() {
     A.choisir(b.dataset.t, p.id); signaler();
     if (p.id === "personnaliser") location.reload(); else { dessinerPages(); dessinerOptions(); }
   });
+  const st = p.styles || []; $("opt-styles-zone").hidden = !st.length;
+  const stActuel = A.style ? A.style(p.id) : "moderne";
+  $("opt-styles").innerHTML = st.map(([id, nom, aide]) => `<button type="button" role="radio" aria-checked="${id === stActuel}" class="${id === stActuel ? "on" : ""}" data-s="${id}" title="${esc(aide)}">${esc(nom)}</button>`).join("");
+  $("opt-styles").querySelectorAll("button").forEach(b => b.onclick = () => { A.choisirStyle(p.id, b.dataset.s); signaler(); dessinerOptions(); });
   $("opt-blocs-zone").hidden = !p.blocs.length;
   $("opt-blocs").innerHTML = p.blocs.map(([k, nom]) => { const on = k === "cahier" ? A.cahier() : A.bloc(p.id, k);
     return `<button type="button" class="inter" role="switch" aria-checked="${on}" data-k="${k}"><span class="rail"><i></i></span>${esc(nom)}</button>`; }).join("");
