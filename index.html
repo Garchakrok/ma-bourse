@@ -242,9 +242,9 @@
   html.cahier[data-theme="terminal"], html.cahier[data-theme="neon"], html.cahier[data-theme="ocean"], html.cahier[data-theme="vert"],
   html.cahier[data-accueil="terminal"], html.cahier[data-accueil="neon"], html.cahier[data-accueil="ocean"], html.cahier[data-accueil="vert"] { --trou:rgba(0,0,0,.55); --trou-bord:rgba(255,255,255,.10); }
   @media (min-width:1300px) {
-  html.cahier body::after { content:""; position:fixed; top:0; bottom:0; left:calc(max(10px, 50% - 612px) / 2 - 9px); width:18px; pointer-events:none; z-index:0;
+  html.cahier body { position:relative; } html.cahier body::after { content:""; position:absolute; top:0; bottom:0; left:calc(max(10px, 50% - 612px) / 2 - 9px); width:18px; pointer-events:none; z-index:0;
     background-image:radial-gradient(circle at 9px 9px, var(--trou) 0 6.5px, var(--trou-bord) 6.5px 8px, transparent 8.5px);
-    background-size:18px 112px; background-position:0 40px; background-repeat:repeat-y; }
+    background-size:18px 280px; background-position:0 120px; background-repeat:repeat-y; }
   }
   /* ===== Petits dessins en plus (mode cahier) ===== */
   .griffons-haut { display:none; align-items:center; gap:22px; margin-right:auto; }
@@ -253,7 +253,7 @@
   .gouttieres { position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
   body { position:relative; }
   .griffon.cote { position:absolute; opacity:.75; transform:translateX(-50%) rotate(var(--r)); }
-  .griffon.cote.g { left:calc((50% - 612px) * .66 + 16px); } /* à droite des trous de perforation */
+  .griffon.cote.g { left:calc((50% - 612px) * .7 + 26px); } /* à droite des trous de perforation */
   .griffon.cote.d { left:calc(100% - (50% - 590px) / 2); }
   @media (max-width:1499px) { .griffon.cote { display:none !important; } }
   @media (max-width:1500px) { .griffons-haut .griffon:nth-child(n+3) { display:none; } }
