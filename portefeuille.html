@@ -242,6 +242,15 @@
   .repart { display:grid; grid-template-columns:1fr 1fr minmax(300px, .85fr); gap:16px; align-items:stretch; }
   .donut { display:grid; grid-template-columns:170px 1fr; gap:20px; align-items:center; padding:20px 22px; }
   .donut h3 { grid-column:1 / -1; margin:0; font-size:15px; color:var(--muted); font-weight:600; }
+  .par-compte { grid-column:1 / 3; grid-row:2; padding:20px 22px; }
+  .par-compte[hidden] { display:none; }
+  .par-compte h3 { margin:0 0 14px; font-size:15px; color:var(--muted); font-weight:600; }
+  .pc-grille { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:22px; }
+  .pc h4 { margin:0 0 10px; font-size:14px; font-weight:800; padding-left:10px; border-left:4px solid var(--gc); }
+  .pc.pea { --gc:#22c55e; } .pc.cto { --gc:#38bdf8; } .pc.crypto { --gc:#c084fc; }
+  .pc-corps { display:grid; grid-template-columns:110px 1fr; gap:14px; align-items:center; }
+  .pc-corps svg { width:110px; height:110px; }
+  .pc .leg { font-size:13px; gap:6px; }
   .leg { display:flex; flex-direction:column; gap:8px; font-size:13.5px; }
   .leg div { display:grid; grid-template-columns:12px 1fr auto; gap:10px; align-items:center; }
   .leg i { width:12px; height:12px; border-radius:4px; }
@@ -305,7 +314,9 @@
   @media (max-width:700px){ .liq .info { margin-left:0; width:100%; } }
   .info-tr { padding:18px 22px; color:var(--muted); font-size:13.5px; line-height:1.6; }
   .info-tr b { color:var(--text); }
-  @media (min-width:1101px) and (max-width:1350px){ .repart { grid-template-columns:1fr 1fr; } .divers { grid-column:1 / -1; } }
+  @media (min-width:1351px){ .divers { grid-column:3; grid-row:1 / span 2; } }
+  @media (min-width:1101px) and (max-width:1350px){ .repart { grid-template-columns:1fr 1fr; } .divers { grid-column:1 / -1; } .par-compte { grid-column:1 / -1; grid-row:auto; } }
+  @media (max-width:1100px){ .par-compte { grid-column:1 / -1; grid-row:auto; } }
   @media (max-width:1100px){ .tuiles { grid-template-columns:repeat(2,1fr); } .repart { grid-template-columns:1fr; } }
   @media (max-width:700px){
     .tuile { padding:14px 16px; } .tuile .v { font-size:21px; }
@@ -384,6 +395,7 @@
     <div class="repart">
       <div class="card donut"><h3>Par ligne</h3><svg id="d-lignes" viewBox="0 0 200 200" width="100%"></svg><div class="leg" id="l-lignes"></div></div>
       <div class="card donut"><h3>Par compte</h3><svg id="d-types" viewBox="0 0 200 200" width="100%"></svg><div class="leg" id="l-types"></div></div>
+      <div class="card par-compte" id="par-compte" hidden><h3>Dans chaque compte</h3><div class="pc-grille" id="pc-grille"></div></div>
       <div class="card divers" id="diversification">
         <h3>Diversification</h3>
         <div class="d-score"><svg id="d-anneau" viewBox="0 0 120 120" width="76" height="76"></svg><div><div class="d-note" id="d-note">–</div><div class="d-lab" id="d-lab">Ajoutez des lignes pour obtenir une note.</div></div></div>
@@ -487,10 +499,21 @@ async function majJour(){
   } catch (e) {}
 }
 
-const COULEURS = ["#f5a524","#e4e4e7","#38bdf8","#c084fc","#22c55e","#fb923c","#818cf8","#f43f5e","#14b8a6","#facc15","#71717a","#f0abfc"];
+// Couleurs bien visibles sur fond clair comme sur fond sombre (pas de gris clair ni de jaune pâle)
+// Un petit camembert par compte (PEA, compte-titres, crypto) : la répartition à l'intérieur de chaque compte
+function afficherParCompte(parLigne, coulTv){
+  const zone = document.getElementById("par-compte"), grille = document.getElementById("pc-grille");
+  const comptes = ["pea", "cto", "crypto"].filter(k => parLigne.some(r => compteDe(r.l) === k));
+  zone.hidden = !comptes.length;
+  grille.innerHTML = comptes.map(k => `<div class="pc ${k}"><h4>${COMPTES[k]}</h4><div class="pc-corps"><svg viewBox="0 0 200 200"></svg><div class="leg"></div></div></div>`).join("");
+  comptes.forEach((k, i) => { const b = grille.children[i];
+    donut(b.querySelector("svg"), b.querySelector(".leg"), parLigne.filter(r => compteDe(r.l) === k).map(r => ({ n: r.l.nom, v: r.val, c: coulTv[r.l.tv] }))); });
+}
+
+const COULEURS = ["#f5a524","#2563eb","#38bdf8","#c084fc","#22c55e","#fb923c","#818cf8","#f43f5e","#14b8a6","#db2777","#a16207","#64748b"];
 function donut(svgId, legId, parts){
-  const total = parts.reduce((s, p) => s + p.v, 0), svg = document.getElementById(svgId), leg = document.getElementById(legId);
-  if (!total) { svg.innerHTML = `<circle cx="100" cy="100" r="70" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="26"/>`; leg.innerHTML = `<span style="color:var(--muted)">Aucune donnée pour l'instant.</span>`; return; }
+  const total = parts.reduce((s, p) => s + p.v, 0), svg = typeof svgId === "string" ? document.getElementById(svgId) : svgId, leg = typeof legId === "string" ? document.getElementById(legId) : legId;
+  if (!total) { svg.innerHTML = `<circle cx="100" cy="100" r="70" fill="none" stroke="var(--border)" stroke-width="26"/>`; leg.innerHTML = `<span style="color:var(--muted)">Aucune donnée pour l'instant.</span>`; return; }
   let a = -Math.PI / 2, s = "";
   parts.forEach((p, i) => {
     const f = p.v / total, b = a + f * Math.PI * 2, c = p.c || COULEURS[i % COULEURS.length];
@@ -498,7 +521,7 @@ function donut(svgId, legId, parts){
     else s += `<path d="M${100 + 70 * Math.cos(a)},${100 + 70 * Math.sin(a)} A70,70 0 ${f > .5 ? 1 : 0} 1 ${100 + 70 * Math.cos(b)},${100 + 70 * Math.sin(b)}" fill="none" stroke="${c}" stroke-width="26"/>`;
     a = b; p.c = c;
   });
-  s += `<text x="100" y="96" text-anchor="middle" fill="#9b9ba1" font-size="12" font-family="Inter">Total</text><text x="100" y="116" text-anchor="middle" fill="#ededed" font-size="16" font-weight="800" font-family="Inter">${eur(total).replace(/,\d\d\s/, " ")}</text>`;
+  s += `<text x="100" y="96" text-anchor="middle" fill="var(--muted)" font-size="12" font-family="Inter">Total</text><text x="100" y="116" text-anchor="middle" fill="var(--text)" font-size="16" font-weight="800" font-family="Inter">${eur(total).replace(/,\d\d\s/, " ")}</text>`;
   svg.innerHTML = s;
   leg.innerHTML = parts.map(p => `<div><i style="background:${p.c}"></i><span>${esc(p.n)}</span><span>${(p.v / total * 100).toLocaleString("fr-FR", { maximumFractionDigits: 1 })} %</span></div>`).join("");
 }
@@ -550,7 +573,11 @@ function afficher(){
   const eJ = document.getElementById("t-jour"); eJ.textContent = plus(jour); eJ.className = "v " + sig(jour);
   const avant = valeur - jour, eJp = document.getElementById("t-jourp"); eJp.textContent = avant ? pct(jour / avant * 100) : ""; eJp.className = "s " + sig(jour);
 
-  donut("d-lignes", "l-lignes", rows.filter(r => r.val).sort((a, b) => b.val - a.val).map(r => ({ n: r.l.nom + (rows.filter(x => x.l.tv === r.l.tv).length > 1 ? " · " + COMPTES[compteDe(r.l)] : ""), v: r.val })));
+  const parLigne = rows.filter(r => r.val).sort((a, b) => b.val - a.val);
+  donut("d-lignes", "l-lignes", parLigne.map(r => ({ n: r.l.nom + (rows.filter(x => x.l.tv === r.l.tv).length > 1 ? " · " + COMPTES[compteDe(r.l)] : ""), v: r.val })));
+  // Une couleur par valeur, la même dans « Par ligne » et dans chaque compte
+  const coulTv = {}; parLigne.forEach(r => { if (!coulTv[r.l.tv]) coulTv[r.l.tv] = COULEURS[Object.keys(coulTv).length % COULEURS.length]; });
+  afficherParCompte(parLigne, coulTv);
   const g = {}, coul = { pea: "#22c55e", cto: "#38bdf8", crypto: "#c084fc" };
   rows.filter(r => r.val).forEach(r => { const k = compteDe(r.l); g[k] = (g[k] || 0) + r.val; });
   donut("d-types", "l-types", Object.entries(g).sort((a, b) => b[1] - a[1]).map(([k, v]) => ({ n: COMPTES[k], v, c: coul[k] })));
