@@ -89,7 +89,7 @@
   var PETITS = [
     S(70, 30, -4, '<path d="M4 24 C18 6 34 26 48 12 L62 6"/><path d="M54 4 L63 6 L59 14"/>'),
     S(56, 30, -2, '<path d="M4 26 L52 26"/><rect x="8" y="16" width="8" height="10"/><rect x="22" y="9" width="8" height="17"/><rect x="36" y="4" width="8" height="22"/>'),
-    S(72, 34, 4, '<text x="4" y="25" font-size="24">€ $</text><circle cx="54" cy="17" r="13.5"/><g transform="rotate(14 54 17)"><path d="M50 9 V25 M50 9 H55.5 C59.5 9 59.5 16.6 55.5 16.6 H50 M50 16.6 H56.5 C61 16.6 61 25 56.5 25 H50 M52 6 V9 M55 6 V9 M52 25 V28 M55 25 V28"/></g>'), // euro, dollar et un petit bitcoin dessiné
+    S(72, 34, 4, '<text x="4" y="25" font-size="24">€ $</text><g transform="translate(36.5 -0.5) scale(.875)"><circle cx="20" cy="20" r="16"/><g transform="rotate(12 20 20)"><path d="M15 10 V30 M13 10 H22 C26.5 10 26.5 19.6 22 19.6 H15 M15 19.6 H23 C28.2 19.6 28.2 30 23 30 H13 M17.5 7 V10 M21 7 V10 M17.5 30 V33 M21 30 V33"/></g></g>'), // euro, dollar et un petit bitcoin dessiné
     S(40, 30, 6, '<path d="M20 4 L24 13 L34 14 L26 20 L29 29 L20 24 L11 29 L14 20 L6 14 L16 13 Z"/>'),
     S(80, 30, -3, '<text x="4" y="23" font-size="22">à suivre !</text>'),
     S(46, 30, 3, '<circle cx="16" cy="15" r="11"/><path d="M16 4 L16 15 L26 20"/><path d="M34 8 L42 8 M38 4 L38 12"/>')
@@ -217,7 +217,7 @@
 // Comptes Google + sauvegarde en ligne (Firebase Auth + Firestore)
 // Les données restent aussi dans le navigateur (localStorage) : le site marche sans compte.
 (function () {
-  var DONNEES = ["ma-bourse-portefeuille", "ma-bourse-objectifs", "ma-bourse-liquidites", "ma-bourse-valeurs", "ma-bourse-cryptos"];
+  var DONNEES = ["ma-bourse-portefeuille", "ma-bourse-objectifs", "ma-bourse-liquidites", "ma-bourse-mouvements", "ma-bourse-valeurs", "ma-bourse-cryptos"];
   var CLES = DONNEES.concat(["ma-bourse-apparence", "ma-bourse-journal"]); // l'apparence est sauvegardée aussi, mais ne compte pas comme « données »
   var CLE_MAJ = "ma-bourse-maj", VERSION_SDK = "10.14.1";
   var config = window.FIREBASE_CONFIG;

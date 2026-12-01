@@ -211,6 +211,26 @@
   .act button { background:rgba(255,255,255,.06); border:0; color:var(--muted); border-radius:8px; width:30px; height:30px; cursor:pointer; font-size:14px; }
   .act button:hover { background:color-mix(in srgb, var(--accent) 25%, transparent); color:#fff; }
   .table-pf.replie { display:none; }
+  /* Achats et ventes */
+  .op-boite .op-tete { width:100%; display:flex; flex-wrap:wrap; gap:4px 12px; align-items:baseline; }
+  .op-boite .op-tete span { color:var(--muted); font-size:13px; }
+  .op-boite .op-sens { width:auto; }
+  .op-boite .op-sens button.on[data-sens="a"] { background:color-mix(in srgb, var(--pos) 22%, transparent); color:var(--pos); }
+  .op-boite .op-sens button.on[data-sens="v"] { background:color-mix(in srgb, var(--neg) 22%, transparent); color:var(--neg); }
+  .op-boite input[type="date"] { color-scheme:light dark; }
+  .historique { padding:14px 18px; margin-top:16px; }
+  .historique .h-l1 { display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center; justify-content:space-between; }
+  .historique .h-bouton { background:none; border:0; padding:0; color:var(--text); font:700 15px "Inter",system-ui,sans-serif; cursor:pointer; text-align:left; }
+  .historique .h-real { font-size:13px; color:var(--muted); }
+  .historique .h-real b { font-variant-numeric:tabular-nums; }
+  .historique .h-aide { color:var(--muted); font-size:13px; margin:6px 0 0; }
+  .historique .h-corps { overflow-x:auto; margin:8px -18px -6px; }
+  .historique .h-corps[hidden] { display:none; }
+  .historique table.pf th:nth-child(2), .historique table.pf td:nth-child(2), .historique table.pf th:nth-child(3), .historique table.pf td:nth-child(3) { text-align:left; }
+  @media (max-width:700px) { .historique table.pf td { white-space:normal; } .historique table.pf td:first-child { white-space:nowrap; } .historique .tel-seul { margin-top:3px; } }
+  .historique .sens { display:inline-block; font-size:11.5px; font-weight:700; padding:2px 8px; border-radius:20px; }
+  .historique .sens.a { background:color-mix(in srgb, var(--pos) 16%, transparent); color:var(--pos); }
+  .historique .sens.v { background:color-mix(in srgb, var(--neg) 16%, transparent); color:var(--neg); }
   #deplier { color:var(--text); }
   .vide { padding:40px 20px; text-align:center; color:var(--muted); }
   .vide b { color:var(--text); display:block; font-size:18px; margin-bottom:6px; }
@@ -275,6 +295,8 @@
   .grande .delta { font-size:14px; font-weight:600; margin-top:2px; font-variant-numeric:tabular-nums; }
   .periodes { display:flex; gap:2px; padding:3px; border-radius:12px; background:rgba(255,255,255,.04); border:1px solid var(--border); }
   .periodes button { background:none; border:0; color:var(--muted); font:600 12.5px "Inter",system-ui,sans-serif; padding:6px 10px; border-radius:9px; cursor:pointer; }
+  .periodes button { white-space:nowrap; }
+  @media (max-width:700px) { .periodes { flex-wrap:wrap; max-width:100%; } .periodes button { flex:1 0 auto; padding:6px 8px; } } /* téléphone : les boutons passent sur 2 lignes au lieu de déborder */
   .periodes button.on { background:color-mix(in srgb, var(--accent) 22%, transparent); color:#fff; }
   .zone-g { position:relative; flex:1; min-height:200px; margin-top:12px; }
   .zone-g svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
@@ -300,6 +322,22 @@
   .barre { height:6px; border-radius:4px; background:rgba(255,255,255,.08); overflow:hidden; width:90px; display:inline-block; vertical-align:middle; }
   .barre i { display:block; height:100%; border-radius:4px; background:linear-gradient(90deg,var(--accent),var(--accent3)); }
   .tel-seul { display:none; }
+
+  /* Objectifs de prix sur téléphone : une carte par valeur au lieu d'un tableau trop large */
+  @media (max-width:700px) {
+    .obj-table { overflow:visible !important; padding:0 !important; background:none !important; border:0 !important; box-shadow:none !important; }
+    .obj-table table, .obj-table tbody { display:block; width:100%; }
+    .obj-table thead { display:none; }
+    .obj-table tr { display:grid; grid-template-columns:1fr 1fr; gap:10px 14px; background:var(--card); border:1px solid var(--border); border-radius:16px; padding:14px; margin-bottom:10px; }
+    .obj-table td { display:block !important; border:0 !important; padding:0 !important; text-align:left !important; white-space:normal !important; min-width:0 !important; }
+    .obj-table td:first-child { grid-column:1 / -1; }
+    .obj-table td[data-k="prog"] .barre { width:100%; max-width:130px; }
+    .obj-table td[data-l="Objectif"] { white-space:nowrap !important; }
+    .obj-table td[data-k="prog"]:empty { display:none !important; }
+    .obj-table td[data-l]::before { content:attr(data-l); display:block; font:500 11px "Plus Jakarta Sans", "Inter", sans-serif; color:var(--muted); margin-bottom:3px; }
+    .obj-table .tel-seul { display:none; }
+    .obj-table input { width:calc(100% - 26px) !important; max-width:150px; text-align:left; }
+  }
   .obj-table .atteint { color:var(--pos); font-weight:700; font-size:12px; }
   @media (max-width:1100px){ .obj-res { grid-template-columns:1fr 1fr; } }
   @media (max-width:700px){ .obj-res { grid-template-columns:1fr; gap:10px; } .obj-table input { width:84px; font-size:13px; padding:7px 6px; } .obj-table td:first-child { white-space:normal; min-width:96px; } .obj-table .cpt { margin:2px 4px 0 0; } .obj-table .dev { margin-left:3px; } .obj-table th, .obj-table td { padding:10px 6px; } .tel-seul { display:block; } .barre { width:50px; } }
@@ -380,6 +418,7 @@
         <label>Compte<select id="f-compte"><option value="cto">Compte-titres</option><option value="pea">PEA</option><option value="crypto">Crypto</option></select></label>
         <label>Quantité<input id="f-qte" type="number" inputmode="decimal" min="0" step="any" placeholder="ex. 12,5"></label>
         <label>Prix d'achat moyen (€)<input id="f-pru" type="number" inputmode="decimal" min="0" step="any" placeholder="ex. 98,40"></label>
+        <label>Acheté le (facultatif)<input id="f-achat" type="date"></label>
         <label><span>Objectif de prix <span id="f-obj-dev"></span></span><input id="f-obj" type="number" inputmode="decimal" min="0" step="any" placeholder="facultatif"></label>
         <button class="btn" id="f-ok">Enregistrer</button>
         <button class="btn sec" id="f-annuler">Annuler</button>
@@ -387,7 +426,20 @@
       </div>
       <div class="msg" id="ajout-msg">Tapez au moins 2 lettres, puis choisissez dans la liste.</div>
     </div>
+    <div class="card ajout op-boite" id="op-boite">
+      <div class="op-tete"><b id="op-titre"></b><span id="op-detient"></span></div>
+      <div class="periodes op-sens" id="op-sens"><button type="button" data-sens="a" class="on">Achat</button><button type="button" data-sens="v">Vente</button></div>
+      <div class="champs ouvert">
+        <label>Quantité<input id="op-qte" type="number" inputmode="decimal" min="0" step="any" placeholder="ex. 3"></label>
+        <label>Prix unitaire (€)<input id="op-prix" type="number" inputmode="decimal" min="0" step="any"></label>
+        <label>Date<input id="op-date" type="date"></label>
+        <button class="btn" id="op-ok">Enregistrer</button>
+        <button class="btn sec" id="op-annuler">Annuler</button>
+      </div>
+      <div class="msg" id="op-msg"></div>
+    </div>
     <div class="card table-pf replie" id="table"></div>
+    <div class="card historique" id="historique"></div>
   </section>
 
   <section id="repartition">
@@ -442,6 +494,12 @@ const CLE = "ma-bourse-portefeuille";
 function lire(){ try { const x = JSON.parse(localStorage.getItem(CLE)); return Array.isArray(x) ? x : []; } catch (e) { return []; } }
 function ecrire(l){ try { localStorage.setItem(CLE, JSON.stringify(l)); } catch (e) {} }
 let LIGNES = lire();
+// Historique des achats et ventes : { id, d (date), tv, nom, type, compte, sens ("a" achat / "v" vente), qte, prix (€ par unité), pru (prix d'achat moyen au moment de l'opération) }
+const CLE_MVT = "ma-bourse-mouvements";
+function lireMvt(x){ return (Array.isArray(x) ? x : []).filter(o => o && typeof o.tv === "string" && /^\d{4}-\d\d-\d\d$/.test(o.d) && (o.sens === "a" || o.sens === "v") && o.qte > 0 && o.prix >= 0)
+  .map(o => ({ id: String(o.id || Math.random().toString(36).slice(2)), d: o.d, tv: o.tv, nom: String(o.nom || o.tv), type: ["etf", "crypto"].includes(o.type) ? o.type : "action", compte: ["pea", "cto", "crypto"].includes(o.compte) ? o.compte : "cto", sens: o.sens, qte: +o.qte, prix: +o.prix, pru: +o.pru || 0 })); }
+let MVT = (() => { try { return lireMvt(JSON.parse(localStorage.getItem(CLE_MVT))); } catch (e) { return []; } })();
+const ecrireMvt = () => { try { localStorage.setItem(CLE_MVT, JSON.stringify(MVT)); } catch (e) {} };
 let COURS = {}; // tv -> { prix, var, devise, eur }
 let FILTRE = "tout";
 const COMPTES = { pea: "PEA", cto: "Compte-titres", crypto: "Crypto" };
@@ -463,7 +521,8 @@ async function scan(marche, tickers, cols){
 async function majCours(){
   if (!LIGNES.length) { afficher(); return; }
   try {
-    const tCrypto = [...new Set(LIGNES.filter(l => l.type === "crypto").map(l => l.tv))], tAutres = [...new Set(LIGNES.filter(l => l.type !== "crypto").map(l => l.tv))];
+    const toutes = LIGNES.concat(MVT); // les valeurs vendues comptent encore dans le passé de la courbe
+    const tCrypto = [...new Set(toutes.filter(l => l.type === "crypto").map(l => l.tv))], tAutres = [...new Set(toutes.filter(l => l.type !== "crypto").map(l => l.tv))];
     const [q1, q2] = await Promise.all([tAutres.length ? scan("global", tAutres, PERF_COLS.concat(["sector"])) : {}, tCrypto.length ? scan("crypto", tCrypto, PERF_COLS) : {}]);
     const q = { ...q1, ...q2 };
     const devises = [...new Set(Object.values(q).map(d => d[2] === "GBX" ? "GBP" : d[2]).filter(d => d && d !== "EUR"))];
@@ -559,9 +618,10 @@ function afficher(){
       <td class="${sig(r.pv)}">${r.pv != null ? plus(r.pv) : "–"}<div class="c ${sig(r.pv)}">${r.pv != null && r.inv ? pct(r.pv / r.inv * 100) : ""}</div></td>
       <td class="cache-tel jour ${sig(r.c.var)}"><span class="spark">${spark(JOUR[r.l.tv], r.c.var)}</span>${pct(r.c.var)}</td>
       <td class="cache-tel">${r.poids != null ? r.poids.toLocaleString("fr-FR", { maximumFractionDigits: 1 }) + " %" : "–"}</td>
-      <td><div class="act"><button title="Modifier" data-mod="${r.i}">✎</button><button title="Supprimer" data-sup="${r.i}">×</button></div></td></tr>`).join("")
+      <td><div class="act"><button title="Noter un achat ou une vente" data-op="${r.i}">⇄</button><button title="Modifier" data-mod="${r.i}">✎</button><button title="Supprimer" data-sup="${r.i}">×</button></div></td></tr>`).join("")
     + `</tbody></table>`;
   t.querySelectorAll("[data-mod]").forEach(b => b.onclick = () => modifier(+b.dataset.mod));
+  t.querySelectorAll("[data-op]").forEach(b => b.onclick = () => ouvrirOp(+b.dataset.op));
   t.querySelectorAll("[data-sup]").forEach(b => b.onclick = () => { const l = LIGNES[+b.dataset.sup];
     if (confirm("Retirer " + l.nom + " de votre portefeuille ?")) { LIGNES.splice(+b.dataset.sup, 1); ecrire(LIGNES); afficher();  deplier(true); } });
 
@@ -582,7 +642,7 @@ function afficher(){
   const g = {}, coul = { pea: "#22c55e", cto: "#38bdf8", crypto: "#c084fc" };
   rows.filter(r => r.val).forEach(r => { const k = compteDe(r.l); g[k] = (g[k] || 0) + r.val; });
   donut("d-types", "l-types", Object.entries(g).sort((a, b) => b[1] - a[1]).map(([k, v]) => ({ n: COMPTES[k], v, c: coul[k] })));
-  afficherDivers(); afficherCourbes(); afficherObjectifs();
+  afficherDivers(); afficherCourbes(); afficherObjectifs(); afficherHistorique();
 }
 
 
@@ -679,7 +739,7 @@ document.getElementById("d-pourquoi").onclick = () => { const d = document.getEl
 const PLACES = ["EURONEXT","NASDAQ","NYSE","AMEX","XETR","BME","MIL","LSE","SIX","GETTEX","TRADEGATE"];
 const NOMS_PLACES = { EURONEXT: "Euronext", NASDAQ: "Nasdaq", NYSE: "NYSE", AMEX: "NYSE American", XETR: "Francfort", BME: "Madrid", MIL: "Milan", LSE: "Londres", SIX: "Zurich" };
 const boite = document.getElementById("ajout"), champ = document.getElementById("ajout-code"), sugg = document.getElementById("sugg"),
-  msg = document.getElementById("ajout-msg"), champs = document.getElementById("champs"), fQte = document.getElementById("f-qte"), fPru = document.getElementById("f-pru"), fObj = document.getElementById("f-obj");
+  msg = document.getElementById("ajout-msg"), champs = document.getElementById("champs"), fQte = document.getElementById("f-qte"), fPru = document.getElementById("f-pru"), fObj = document.getElementById("f-obj"), fAchat = document.getElementById("f-achat");
 let resultats = [], choix = -1, minuterie = null, num = 0, enCours = null, indexModif = -1;
 const nomCourt = s => s.replace(/,?\s+(SE|S\.?A\.?|Inc\.?|Corporation|Corp\.?|N\.?V\.?|AG|plc|PLC|Ltd\.?|Class [A-Z])$/i, "").trim();
 
@@ -731,7 +791,7 @@ function selection(r){
   indexModif = ex;
   champ.style.display = "none"; sugg.innerHTML = ""; champs.classList.add("ouvert");
   document.getElementById("choisi").textContent = enCours.nom + " (" + r.code + ")";
-  fQte.value = ex >= 0 ? LIGNES[ex].qte : ""; fPru.value = ex >= 0 ? LIGNES[ex].pru : "";
+  fQte.value = ex >= 0 ? LIGNES[ex].qte : ""; fPru.value = ex >= 0 ? LIGNES[ex].pru : ""; fAchat.value = ex >= 0 && LIGNES[ex].achat || ""; fAchat.max = jourISO();
   prepObjectif(r.tv, r.devise, r.prix);
   msg.textContent = ex >= 0 ? "Cette valeur est déjà dans votre portefeuille : vous modifiez sa ligne." : "Indiquez la quantité détenue et votre prix d'achat moyen en euros.";
   fQte.focus();
@@ -740,7 +800,7 @@ function modifier(i){
   const l = LIGNES[i]; ouvrir(); enCours = { tv: l.tv, nom: l.nom, type: l.type }; indexModif = i;
   champ.style.display = "none"; champs.classList.add("ouvert");
   document.getElementById("choisi").textContent = l.nom;
-  fCompte.value = compteDe(l); regleCompte(); fQte.value = l.qte; fPru.value = l.pru; prepObjectif(l.tv, (COURS[l.tv] || {}).devise, (COURS[l.tv] || {}).prix);
+  fCompte.value = compteDe(l); regleCompte(); fQte.value = l.qte; fPru.value = l.pru; fAchat.value = l.achat || ""; fAchat.max = jourISO(); prepObjectif(l.tv, (COURS[l.tv] || {}).devise, (COURS[l.tv] || {}).prix);
   msg.textContent = "Modifiez la quantité, le prix d'achat moyen ou l'objectif, puis Enregistrer.";
   boite.scrollIntoView({ behavior: "smooth", block: "center" }); fQte.focus();
 }
@@ -752,7 +812,9 @@ function enregistrer(){
   if (objTxt && !(obj > 0)) { msg.textContent = "L'objectif de prix doit être un nombre positif (ou laissez la case vide)."; fObj.focus(); return; }
   if (obj > 0) OBJ[enCours.tv] = obj; else delete OBJ[enCours.tv];
   ecrireObj(); cleObj = "";
+  const achat = /^\d{4}-\d\d-\d\d$/.test(fAchat.value) && fAchat.value <= jourISO() ? fAchat.value : null;
   const ligne = { ...enCours, compte: fCompte.value, qte, pru };
+  delete ligne.achat; if (achat) ligne.achat = achat;
   if (indexModif < 0) indexModif = LIGNES.findIndex(l => l.tv === ligne.tv && compteDe(l) === ligne.compte);
   ligne.depuis = (indexModif >= 0 && LIGNES[indexModif].depuis) || enCours.depuis || jourISO();
   if (indexModif >= 0) LIGNES[indexModif] = ligne; else LIGNES.push(ligne);
@@ -798,7 +860,7 @@ champ.addEventListener("keydown", e => {
 // Sauvegarde / chargement
 document.getElementById("exporter").onclick = () => {
   const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([JSON.stringify({ lignes: LIGNES, objectifs: OBJ, liquidites: LIQ }, null, 2)], { type: "application/json" }));
+  a.href = URL.createObjectURL(new Blob([JSON.stringify({ lignes: LIGNES, objectifs: OBJ, liquidites: LIQ, mouvements: MVT }, null, 2)], { type: "application/json" }));
   a.download = "mon-portefeuille.json"; document.body.appendChild(a); a.click(); a.remove();
 };
 const fichier = document.getElementById("fichier");
@@ -808,7 +870,8 @@ fichier.onchange = async () => {
     const brut = JSON.parse(await fichier.files[0].text()), l = Array.isArray(brut) ? brut : brut && brut.lignes;
     if (!Array.isArray(l) || !l.every(x => x && typeof x.tv === "string" && x.qte > 0 && x.pru >= 0)) throw 0;
     if (LIGNES.length && !confirm("Remplacer vos " + LIGNES.length + " lignes actuelles par celles du fichier ?")) return;
-    LIGNES = l.map(x => ({ tv: x.tv, nom: String(x.nom || x.tv), type: ["etf","crypto"].includes(x.type) ? x.type : "action", compte: ["pea","cto","crypto"].includes(x.compte) ? x.compte : undefined, qte: +x.qte, pru: +x.pru, ...(/^\d{4}-\d\d-\d\d$/.test(x.depuis || "") ? { depuis: x.depuis } : {}) }));
+    LIGNES = l.map(x => ({ tv: x.tv, nom: String(x.nom || x.tv), type: ["etf","crypto"].includes(x.type) ? x.type : "action", compte: ["pea","cto","crypto"].includes(x.compte) ? x.compte : undefined, qte: +x.qte, pru: +x.pru, ...(/^\d{4}-\d\d-\d\d$/.test(x.depuis || "") ? { depuis: x.depuis } : {}), ...(/^\d{4}-\d\d-\d\d$/.test(x.achat || "") ? { achat: x.achat } : {}) }));
+    if (brut && Array.isArray(brut.mouvements)) { MVT = lireMvt(brut.mouvements); ecrireMvt(); }
     if (brut && brut.liquidites != null) { LIQ = lireLiq(brut.liquidites); ecrireLiq(); afficherLiq(); }
     if (brut && brut.objectifs && typeof brut.objectifs === "object") { OBJ = {}; for (const [k, v] of Object.entries(brut.objectifs)) if (+v > 0) OBJ[k] = +v; ecrireObj(); cleObj = ""; }
     ecrire(LIGNES); deplier(true); majCours(); JOUR_T = 0; majJour();
@@ -816,6 +879,65 @@ fichier.onchange = async () => {
   fichier.value = "";
 };
 
+// Achats et ventes : on note l'opération, et la ligne est mise à jour (quantité et prix d'achat moyen)
+const opBoite = document.getElementById("op-boite"), opQte = document.getElementById("op-qte"), opPrix = document.getElementById("op-prix"), opDate = document.getElementById("op-date"), opMsg = document.getElementById("op-msg");
+let opIndex = -1, opSens = "a";
+const nb = n => n.toLocaleString("fr-FR", { maximumFractionDigits: 6 });
+function choisirSens(s){ opSens = s; document.querySelectorAll("#op-sens button").forEach(b => b.classList.toggle("on", b.dataset.sens === s));
+  opMsg.textContent = s === "a" ? "Le prix d'achat moyen de la ligne sera recalculé." : "La plus-value réalisée sera notée dans l'historique."; }
+document.querySelectorAll("#op-sens button").forEach(b => b.onclick = () => choisirSens(b.dataset.sens));
+function ouvrirOp(i){
+  const l = LIGNES[i], c = COURS[l.tv] || {}; opIndex = i; fermer();
+  document.getElementById("op-titre").textContent = l.nom + " · " + COMPTES[compteDe(l)];
+  document.getElementById("op-detient").textContent = "Vous en avez " + nb(l.qte) + ", prix d'achat moyen " + eur(l.pru);
+  opQte.value = ""; opPrix.value = c.eur != null ? Math.round(c.eur * 100) / 100 : ""; opDate.value = opDate.max = jourISO();
+  choisirSens("a"); opBoite.classList.add("ouvert");
+  opBoite.scrollIntoView({ behavior: "smooth", block: "center" }); opQte.focus();
+}
+function fermerOp(){ opBoite.classList.remove("ouvert"); opIndex = -1; }
+document.getElementById("op-annuler").onclick = fermerOp;
+document.getElementById("ouvrir-ajout").addEventListener("click", fermerOp);
+document.getElementById("op-ok").onclick = () => {
+  const l = LIGNES[opIndex]; if (!l) return fermerOp();
+  const q = parseFloat(String(opQte.value).replace(",", ".")), p = parseFloat(String(opPrix.value).replace(",", ".")), d = opDate.value;
+  if (!(q > 0)) { opMsg.textContent = "Indiquez une quantité supérieure à 0."; opQte.focus(); return; }
+  if (!(p >= 0)) { opMsg.textContent = "Indiquez le prix payé (ou reçu) par unité, en euros."; opPrix.focus(); return; }
+  if (!/^\d{4}-\d\d-\d\d$/.test(d) || d > jourISO()) { opMsg.textContent = "Choisissez une date passée (ou aujourd'hui)."; opDate.focus(); return; }
+  if (opSens === "v" && q > l.qte + 1e-9) { opMsg.textContent = "Vous ne pouvez pas vendre plus que les " + nb(l.qte) + " que vous avez."; opQte.focus(); return; }
+  MVT.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 5), d, tv: l.tv, nom: l.nom, type: l.type, compte: compteDe(l), sens: opSens, qte: q, prix: p, pru: l.pru });
+  if (opSens === "a") { l.pru = Math.round((l.qte * l.pru + q * p) / (l.qte + q) * 10000) / 10000; l.qte = +(l.qte + q).toFixed(10); }
+  else { l.qte = +(l.qte - q).toFixed(10); if (l.qte <= 1e-9) LIGNES.splice(opIndex, 1); }
+  ecrireMvt(); ecrire(LIGNES); fermerOp(); HIST_OUVERT = true; afficher(); deplier(true);
+};
+// Supprimer une opération : la ligne est remise comme avant
+function annulerOp(id){
+  const o = MVT.find(x => x.id === id); if (!o) return;
+  if (!confirm("Supprimer " + (o.sens === "a" ? "cet achat" : "cette vente") + " de " + o.nom + " ? La ligne sera remise comme avant l'opération.")) return;
+  const i = LIGNES.findIndex(l => l.tv === o.tv && compteDe(l) === o.compte), l = LIGNES[i];
+  if (o.sens === "a") { if (l) { const reste = +(l.qte - o.qte).toFixed(10);
+      if (reste > 1e-9) { l.pru = Math.max(0, Math.round((l.qte * l.pru - o.qte * o.prix) / reste * 10000) / 10000); l.qte = reste; } else LIGNES.splice(i, 1); } }
+  else if (l) { l.pru = Math.round((l.qte * l.pru + o.qte * o.pru) / (l.qte + o.qte) * 10000) / 10000; l.qte = +(l.qte + o.qte).toFixed(10); }
+  else LIGNES.push({ tv: o.tv, nom: o.nom, type: o.type, compte: o.compte, qte: o.qte, pru: o.pru, depuis: jourISO() });
+  MVT = MVT.filter(x => x !== o); ecrireMvt(); ecrire(LIGNES); afficher(); majCours();
+}
+let HIST_OUVERT = false;
+function afficherHistorique(){
+  const h = document.getElementById("historique");
+  if (!LIGNES.length && !MVT.length) { h.hidden = true; return; } h.hidden = false;
+  const ops = MVT.slice().sort((a, b) => b.d.localeCompare(a.d) || b.id.localeCompare(a.id));
+  const real = MVT.filter(o => o.sens === "v").reduce((a, o) => a + (o.prix - o.pru) * o.qte, 0), nVentes = MVT.filter(o => o.sens === "v").length;
+  const dt = d => new Date(d + "T12:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "short", year: "numeric" });
+  h.innerHTML = `<div class="h-l1"><button type="button" class="h-bouton" aria-expanded="${HIST_OUVERT}">${HIST_OUVERT ? "▾" : "▸"} Historique des achats et ventes${ops.length ? " (" + ops.length + ")" : ""}</button>`
+    + (nVentes ? `<span class="h-real">Plus-values réalisées : <b class="${sig(real)}">${plus(real)}</b></span>` : "") + `</div>`
+    + `<div class="h-corps" ${HIST_OUVERT ? "" : "hidden"}>` + (ops.length
+      ? `<table class="pf"><thead><tr><th>Date</th><th>Valeur</th><th class="cache-tel">Opération</th><th class="cache-tel">Quantité</th><th class="cache-tel">Prix unitaire</th><th>Montant</th><th class="cache-tel">+/- value réalisée</th><th></th></tr></thead><tbody>`
+        + ops.map(o => { const pv = o.sens === "v" ? (o.prix - o.pru) * o.qte : null;
+          return `<tr><td>${dt(o.d)}</td><td><div class="n">${esc(o.nom)}</div><div class="c"><span class="cpt ${o.compte}">${COMPTES[o.compte]}</span></div><div class="c tel-seul"><span class="sens ${o.sens}">${o.sens === "a" ? "Achat" : "Vente"}</span> ${nb(o.qte)} × ${eur(o.prix)}</div></td><td class="cache-tel"><span class="sens ${o.sens}">${o.sens === "a" ? "Achat" : "Vente"}</span></td><td class="cache-tel">${nb(o.qte)}</td><td class="cache-tel">${eur(o.prix)}</td><td><b>${eur(o.qte * o.prix)}</b>${pv != null ? `<div class="c tel-seul ${sig(pv)}">${plus(pv)}</div>` : ""}</td><td class="cache-tel ${sig(pv)}">${pv != null ? plus(pv) : "–"}</td><td><div class="act"><button title="Supprimer cette opération" data-annul="${o.id}">×</button></div></td></tr>`; }).join("")
+        + `</tbody></table>`
+      : `<p class="h-aide" style="padding:0 18px 12px">Rien de noté pour l'instant. Utilisez le bouton ⇄ d'une ligne pour noter un achat ou une vente, avec sa date : la courbe « Évolution » en tiendra compte, et vos plus-values réalisées s'afficheront ici.</p>`) + `</div>`;
+  h.querySelector(".h-bouton").onclick = () => { HIST_OUVERT = !HIST_OUVERT; afficherHistorique(); };
+  h.querySelectorAll("[data-annul]").forEach(b => b.onclick = () => annulerOp(b.dataset.annul));
+}
 
 // Objectifs de prix
 const CLE_OBJ = "ma-bourse-objectifs";
@@ -840,9 +962,9 @@ function afficherObjectifs(){
     else t.innerHTML = `<table class="pf"><thead><tr><th>Valeur</th><th class="cache-tel">Cours actuel</th><th>Objectif</th><th class="cache-tel">Écart</th><th class="cache-tel">Progression</th><th class="cache-tel">Montant à l'objectif</th><th>Gain<span class="cache-tel"> vs aujourd'hui</span></th><th class="cache-tel">+/- value à l'objectif</th></tr></thead><tbody>`
       + groupes.map(x => { const c = COURS[x.tv] || {}, dev = sym[c.devise] || c.devise || "";
         return `<tr data-tv="${esc(x.tv)}"><td><div class="n">${esc(x.nom)}</div><div class="c">${x.qte.toLocaleString("fr-FR", { maximumFractionDigits: 6 })} × ${[...x.comptes].map(k => `<span class="cpt ${k}">${k === "cto" ? "CTO" : COMPTES[k]}</span>`).join("")}</div></td>
-          <td class="cache-tel" data-k="cours">…</td>
-          <td><input type="number" inputmode="decimal" min="0" step="any" placeholder="–" value="${OBJ[x.tv] != null ? OBJ[x.tv] : ""}" aria-label="Objectif pour ${esc(x.nom)}"><span class="dev">${dev}</span></td>
-          <td class="cache-tel" data-k="ecart">–</td><td class="cache-tel" data-k="prog"></td><td class="cache-tel" data-k="montant">–</td><td data-k="gain">–</td><td class="cache-tel" data-k="pv">–</td></tr>`; }).join("")
+          <td class="cache-tel" data-k="cours" data-l="Cours actuel">…</td>
+          <td data-l="Objectif"><input type="number" inputmode="decimal" min="0" step="any" placeholder="–" value="${OBJ[x.tv] != null ? OBJ[x.tv] : ""}" aria-label="Objectif pour ${esc(x.nom)}"><span class="dev">${dev}</span></td>
+          <td class="cache-tel" data-k="ecart" data-l="Écart">–</td><td class="cache-tel" data-k="prog" data-l="Progression"></td><td class="cache-tel" data-k="montant" data-l="Montant à l'objectif">–</td><td data-k="gain" data-l="Gain vs aujourd'hui">–</td><td class="cache-tel" data-k="pv" data-l="+/- value à l'objectif">–</td></tr>`; }).join("")
       + `</tbody></table>`;
     t.querySelectorAll("input").forEach(inp => inp.oninput = () => {
       const tv = inp.closest("tr").dataset.tv, v = parseFloat(String(inp.value).replace(",", "."));
@@ -887,8 +1009,24 @@ const PERF_COLS = ["close", "change", "currency", "Perf.W", "Perf.1M", "Perf.3M"
 let VUE = "tout", PERIODE = "365";
 const COUL_CPT = { tout: "#f5a524", cto: "#38bdf8", pea: "#22c55e", crypto: "#c084fc" };
 function joursDepuisJanvier(){ const n = new Date(); return Math.round((n - new Date(n.getFullYear(), 0, 1)) / 864e5); }
+// Positions pour la courbe : les lignes actuelles + celles vendues entièrement (d'après l'historique)
+function positions(compte){
+  const ps = LIGNES.map(l => ({ tv: l.tv, cpt: compteDe(l), qte: l.qte, pru: l.pru, achat: l.achat, actuelle: true }));
+  MVT.forEach(o => { if (!ps.some(p => p.tv === o.tv && p.cpt === o.compte)) ps.push({ tv: o.tv, cpt: o.compte, qte: 0, pru: 0 }); });
+  return ps.filter(p => compte === "tout" || p.cpt === compte).map(p => {
+    p.ops = MVT.filter(o => o.tv === p.tv && o.compte === p.cpt);
+    // quantité détenue avant tout achat ou vente noté (ce qui n'est pas expliqué par l'historique)
+    p.init = Math.max(0, p.qte - p.ops.reduce((a, o) => a + (o.sens === "a" ? o.qte : -o.qte), 0));
+    return p;
+  });
+}
+function qteAu(p, iso){
+  let q = p.achat && iso < p.achat ? 0 : p.init;
+  p.ops.forEach(o => { if (o.d <= iso) q += o.sens === "a" ? o.qte : -o.qte; });
+  return Math.max(0, q);
+}
 function serie(compte){
-  const lignes = LIGNES.filter(l => compte === "tout" || compteDe(l) === compte);
+  const lignes = positions(compte);
   if (!lignes.length) return null;
   const ytd = joursDepuisJanvier();
   // [jours en arrière, index de la colonne de performance] ; -1 = cours actuel, -2 = variation du jour
@@ -896,8 +1034,10 @@ function serie(compte){
   const uniq = []; pts.sort((a, b) => b[0] - a[0]).forEach(p => { if (!uniq.some(u => u[0] === p[0])) uniq.push(p); });
   let investi = 0;
   const vals = uniq.map(() => 0);
+  const auj = new Date(); auj.setHours(12, 0, 0, 0);
+  const isos = uniq.map(([j]) => jourISO(new Date(auj - j * 864e5)));
   for (const l of lignes) {
-    const c = COURS[l.tv]; if (!c || c.eur == null) return null;
+    const c = COURS[l.tv]; if (!c || c.eur == null) { if (l.actuelle) return null; continue; }
     investi += l.pru * l.qte;
     const facteurs = uniq.map(([, k]) => {
       if (k === -1) return 1;
@@ -905,9 +1045,8 @@ function serie(compte){
       return p == null || isNaN(p) ? null : 1 / (1 + p / 100);
     });
     for (let i = facteurs.length - 1; i >= 0; i--) if (facteurs[i] == null) facteurs[i] = i < facteurs.length - 1 ? facteurs[i + 1] : 1;
-    facteurs.forEach((fct, i) => vals[i] += l.qte * c.eur * fct);
+    facteurs.forEach((fct, i) => vals[i] += (i === facteurs.length - 1 ? l.qte : qteAu(l, isos[i])) * c.eur * fct);
   }
-  const auj = new Date(); auj.setHours(12, 0, 0, 0);
   return { investi, points: uniq.map(([j], i) => ({ t: new Date(auj - j * 864e5), j, v: vals[i] })) };
 }
 function filtrePeriode(points){
@@ -977,7 +1116,9 @@ function afficherCourbes(){
   const petites = document.getElementById("petites");
   document.getElementById("note-g").textContent = PERIODE === "debut"
     ? "Valeur réelle de votre portefeuille, notée chaque jour où vous ouvrez le site (avec votre compte Google, ce journal vous suit sur tous vos écrans). Les jours sans visite sont reliés en ligne droite. Pointillés : montant investi."
-    : "Estimation : quantités actuelles × cours passés (1 an, 6 mois, 3 mois, 1 mois, début d'année, 1 semaine, hier), au taux de change du jour. Les achats et ventes passés ne sont pas pris en compte. Pointillés : montant investi.";
+    : MVT.length || LIGNES.some(l => l.achat)
+      ? "Estimation : quantités détenues à chaque date (d'après vos achats et ventes notés) × cours passés (1 an, 6 mois, 3 mois, 1 mois, début d'année, 1 semaine, hier), au taux de change du jour. Pointillés : montant investi aujourd'hui."
+      : "Estimation : quantités actuelles × cours passés (1 an, 6 mois, 3 mois, 1 mois, début d'année, 1 semaine, hier), au taux de change du jour. Pour une courbe exacte, notez vos achats et ventes avec le bouton ⇄ de chaque ligne. Pointillés : montant investi.";
   if (VUE !== "tout" && !serie(VUE)) VUE = "tout";
   // petites courbes
   petites.innerHTML = "";

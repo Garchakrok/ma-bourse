@@ -26,13 +26,16 @@ body {
 .logo i { background:var(--accent) !important; color:#0a0a0b !important; box-shadow:none !important; border-radius:4px !important; font-size:13px !important; }
 nav a { font-family:var(--mono); font-size:12px !important; text-transform:uppercase; letter-spacing:.06em; border-radius:4px !important; }
 nav a:hover { background:rgba(255,255,255,.06) !important; color:var(--accent) !important; }
-.switch { border:1px solid var(--border) !important; background:transparent !important; border-radius:6px !important; }
-.switch a { border-radius:4px !important; font-family:var(--mono); font-size:12px !important; letter-spacing:.02em; }
-.switch a:hover { background:rgba(255,255,255,.06) !important; }
+/* Barre des pages : exactement le même style que sur l'accueil et les cours */
+.switch { display:flex !important; gap:2px; padding:4px !important; border:1px solid var(--border) !important; background:var(--card) !important; border-radius:16px !important; }
+.switch a { display:flex !important; align-items:center; gap:6px; font:600 13.5px "Plus Jakarta Sans", "Inter", system-ui, sans-serif !important; letter-spacing:0 !important; text-transform:none !important; padding:5px 10px !important; border-radius:12px !important; color:var(--muted) !important; }
+.switch a:hover { background:rgba(255,255,255,.06) !important; color:var(--text) !important; }
 .switch a.on { background:var(--accent) !important; color:#0a0a0b !important; box-shadow:none !important; }
-.switch a .k, .porte .k { display:inline-grid; place-items:center; min-width:15px; height:15px; padding:0 3px; margin-right:6px; border-radius:3px;
-  font:600 10px var(--mono); border:1px solid currentColor; opacity:.55; vertical-align:1px; }
-.switch a.on .k { opacity:.7; }
+.switch a .k, .porte .k { display:inline-grid; place-items:center; min-width:17px; height:17px; padding:0 3px; border-radius:5px;
+  font:700 10.5px "Plus Jakarta Sans", "Inter", sans-serif; border:1px solid currentColor; opacity:.55; }
+.switch a .k { margin-right:0; }
+.porte .k { margin-right:6px; vertical-align:1px; }
+.switch a.on .k { opacity:.8; }
 .date { font-family:var(--mono); font-size:12px !important; }
 #bandeau { background:rgba(17,17,19,.7) !important; }
 
@@ -124,10 +127,9 @@ h1::after { content:"▍"; color:var(--accent); margin-left:4px; animation:curse
   .etat { gap:12px; padding:0 12px; font-size:10.5px; }
   .etat .raccourcis, .etat .detail { display:none; }
   .etat .horloge { display:none; }
-  .switch a .k { display:none; }
   .switch { max-width:100%; overflow-x:auto; scrollbar-width:none; }
   .switch::-webkit-scrollbar { display:none; }
-  .switch a { font-size:11px !important; padding:5px 7px !important; letter-spacing:0 !important; }
+  .switch a { font-size:12.5px !important; padding:5px 9px !important; }
   nav a { font-size:11px !important; }
 }
 @media (prefers-reduced-motion: reduce) {

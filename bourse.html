@@ -11,7 +11,7 @@
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml"><link rel="icon" href="favicon.ico?v=2" sizes="any"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=2"><meta name="theme-color" content="#0a0a0b">
 <!-- /seo -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg:#0a0a0b; --card:#111113; --card2:#251d52; --text:#ededed; --muted:#9b9ba1; --faint:#6b6b72;
@@ -151,7 +151,8 @@
   .badge.action { background:rgba(34,211,238,.15); color:var(--accent2); } .badge.etf { background:rgba(255,255,255,.18); color:var(--accent3); }
   .sugg .deja { opacity:.45; cursor:default; }
   .grid .card .suppr { position:absolute; top:6px; right:8px; z-index:5; width:24px; height:24px; border-radius:50%; border:0; cursor:pointer;
-    background:rgba(0,0,0,.6); color:var(--muted); font-size:15px; line-height:24px; opacity:0; transition:opacity .15s; }
+    background:var(--card); border:1px solid var(--border); color:var(--muted); font-size:14px; line-height:22px; padding:0; opacity:0; transition:opacity .15s; }
+  .grid .card .nom { padding-right:34px; } /* le nom ne passe pas sous le × */
   .grid .card:hover .suppr { opacity:1; }
   .grid .card .suppr:hover { color:#fff; background:var(--neg); }
 

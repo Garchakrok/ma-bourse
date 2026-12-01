@@ -50,6 +50,13 @@
     s += '<text x="' + gauche + '" y="17" class="mc-prix">' + esc(nombre(der, der)) + (dev ? " " + esc(dev) : "") + "</text>";
     s += '<text x="' + (W - 4) + '" y="17" text-anchor="end" class="mc-perf" fill="' + coul + '">' + (perf > 0 ? "+" : "") + perf.toLocaleString("fr-FR", { maximumFractionDigits: 1 }) + " % sur 1 an</text>";
     zone.innerHTML = '<svg class="mini-courbe" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + " " + H + '" aria-label="Évolution sur 1 an">' + s + "</svg>";
+    // Petite carte (téléphone) : si le prix et la variation se touchent, on raccourcit « sur 1 an », puis on réduit la taille
+    try {
+      var tp = zone.querySelector(".mc-prix"), tv = zone.querySelector(".mc-perf"), touche = function () { return tp.getComputedTextLength() + 8 > W - 4 - gauche - tv.getComputedTextLength(); };
+      if (touche()) tv.textContent = tv.textContent.replace(" sur 1 an", " / 1 an");
+      if (touche()) tv.textContent = tv.textContent.replace(" / 1 an", "");
+      if (touche()) { tp.style.fontSize = "11.5px"; tv.style.fontSize = "10px"; }
+    } catch (e) {}
   }
   function charger(liste, secours) {
     // liste : [{ tv, zone }] ; secours(zone, tv) affiche l'ancien widget si les cours ne viennent pas
