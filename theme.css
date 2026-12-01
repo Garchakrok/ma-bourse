@@ -361,7 +361,7 @@ html.cahier body {
   background-image:linear-gradient(var(--grille) 1px, transparent 1px), linear-gradient(90deg, var(--grille) 1px, transparent 1px) !important;
   background-size:26px 26px, 26px 26px !important; background-position:-1px -1px !important; background-attachment:scroll !important;
 }
-html.cahier body::before { content:""; position:fixed; top:0; bottom:0; left:max(28px, calc(50% - 736px)); width:2px; background:var(--marge); pointer-events:none; z-index:0; }
+html.cahier body::before { content:""; position:fixed; top:0; bottom:0; left:max(12px, calc(50% - 736px)); width:2px; background:var(--marge); pointer-events:none; z-index:0; }
 html.cahier main, html.cahier footer { position:relative; z-index:1; }
 .griffon-t { display:none; color:var(--crayon); pointer-events:none; flex:none; margin-left:6px; opacity:.85; transform:rotate(var(--r, -3deg)); }
 .griffon-t text { font-family:"Caveat", cursive; fill:currentColor; }
@@ -397,11 +397,3 @@ html[data-theme="clair"].cahier .fond-schemas, html[data-theme="doux"].cahier .f
 .mini-courbe .mc-prix { font:700 13px var(--mono); fill:var(--text); }
 .mini-courbe .mc-perf { font:600 11px var(--mono); }
 
-/* Trous de perforation à gauche de la marge (mode cahier) */
-html.cahier { --trou:rgba(60,50,35,.16); --trou-bord:rgba(60,50,35,.22); }
-html.cahier[data-theme="terminal"], html.cahier[data-theme="neon"], html.cahier[data-theme="ocean"], html.cahier[data-theme="vert"],
-html.cahier[data-accueil="terminal"], html.cahier[data-accueil="neon"], html.cahier[data-accueil="ocean"], html.cahier[data-accueil="vert"] { --trou:rgba(0,0,0,.55); --trou-bord:rgba(255,255,255,.10); }
-html.cahier body::after { content:""; position:fixed; top:0; bottom:0; left:max(4px, calc(50% - 768px)); width:18px; pointer-events:none; z-index:0;
-  background-image:radial-gradient(circle at 9px 9px, var(--trou) 0 6.5px, var(--trou-bord) 6.5px 8px, transparent 8.5px);
-  background-size:18px 112px; background-position:0 40px; background-repeat:repeat-y; }
-@media (max-width:700px) { html.cahier body::after { display:none; } }
