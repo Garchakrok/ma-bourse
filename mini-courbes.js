@@ -127,7 +127,7 @@
   function afficher(x, plage) {
     x.plage = plage; marquer(x);
     var d = DONNEES[plage][x.tv];
-    if (d) { x.zone.innerHTML = ""; dessiner(x.zone, d, plage); return; }
+    if (d) { x.zone.style.opacity = ""; x.zone.innerHTML = ""; dessiner(x.zone, d, plage); return; }
     x.zone.style.opacity = ".45";
     recuperer(plage, [x.tv]).then(function () {
       x.zone.style.opacity = ""; if (x.plage !== plage) return;

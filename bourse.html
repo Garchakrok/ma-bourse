@@ -166,6 +166,15 @@
   .rdv .d b { display:block; font-size:20px; } .rdv .d small { color:var(--muted); font-size:11px; text-transform:uppercase; }
   .rdv .t { font-weight:600; } .rdv .s { color:var(--muted); font-size:13px; }
   .rdv .vide { color:var(--faint); font-size:13px; margin-top:14px; line-height:1.5; }
+  .rdv-l1 { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:6px; } .rdv-l1 h3 { margin:0; }
+  .rdv-vue { display:flex; gap:2px; padding:3px; border-radius:10px; border:1px solid var(--border); }
+  .rdv-vue button { border:0; background:none; color:var(--muted); font:600 12.5px "Inter", system-ui, sans-serif; padding:5px 10px; border-radius:8px; cursor:pointer; white-space:nowrap; }
+  .rdv-vue button.on { background:var(--accent); color:#fff; }
+  .rdv .e.passe .d { background:transparent; border-color:var(--border); opacity:.75; }
+  .rdv .x { font-size:13px; margin-top:3px; color:var(--text); }
+  .rdv .liens { display:flex; gap:12px; flex-wrap:wrap; margin-top:5px; }
+  .rdv .liens a { color:var(--accent); font-size:12.5px; font-weight:600; text-decoration:none; }
+  .rdv .liens a:hover { text-decoration:underline; }
 
   footer { color:var(--faint); font-size:12px; text-align:center; padding:40px 20px 30px; border-top:1px solid var(--border); margin-top:56px; }
 
@@ -249,7 +258,7 @@
   </section>
 
   <section id="agenda">
-    <div class="tete"><div><h2>Agenda <span class="em">📅</span></h2><p class="aide">À gauche, les prochaines dates de résultats et de dividendes de vos valeurs. À droite, les grands rendez-vous économiques (France, zone euro, États-Unis…).</p></div></div>
+    <div class="tete"><div><h2>Agenda <span class="em">📅</span></h2><p class="aide">À gauche, les dates de résultats et de dividendes de vos valeurs, à venir ou passées, avec un lien vers les résultats publiés. À droite, les grands rendez-vous économiques (France, zone euro, États-Unis…).</p></div></div>
     <div class="agenda">
       <div class="card"><div class="rdv" id="rdv"><h3>Mes valeurs</h3>Chargement…</div></div>
       <div class="card" id="eco"></div>
@@ -618,22 +627,60 @@ champ.addEventListener("keydown", e => {
 
 // Agenda : dates de mes valeurs + calendrier économique
 widget(document.getElementById("eco"), "events", { width: "100%", height: "100%", importanceFilter: "0,1", countryFilter: "fr,eu,us,de,es,gb,cn" });
+// Champs TradingView : une requête groupée ; si un champ est refusé, on les demande un par un (les inconnus sont ignorés)
+async function champsTV(tickers, cols){
+  const scanTV = c => fetch("https://scanner.tradingview.com/global/scan", { method: "POST", body: JSON.stringify({ symbols: { tickers }, columns: c }) })
+    .then(r => { if (!r.ok) throw 0; return r.json(); }).then(j => { if (!j || !j.data) throw 0; return j.data; });
+  const out = {}; tickers.forEach(t => out[t] = {});
+  try { (await scanTV(cols)).forEach(x => cols.forEach((c, k) => out[x.s][c] = x.d[k])); return out; } catch (e) {}
+  await Promise.all(cols.map(c => scanTV([c]).then(d => d.forEach(x => out[x.s][c] = x.d[0])).catch(() => {})));
+  return out;
+}
+let AGENDA_VUE = "venir";
 async function chargerAgenda(){
   const el = document.getElementById("rdv");
   try {
-    const cols = ["earnings_release_next_date","ex_dividend_date_upcoming","dividend_payment_date_upcoming"];
-    const r = await fetch("https://scanner.tradingview.com/global/scan", { method: "POST",
-      body: JSON.stringify({ symbols: { tickers: VALEURS.map(v => v.tv) }, columns: cols }) }).then(r => r.json());
-    const lib = ["Publication des résultats","Détachement du dividende","Versement du dividende"];
-    const maintenant = Date.now() / 1000 - 86400, ev = [];
-    (r.data || []).forEach(x => { const v = VALEURS.find(v => v.tv === x.s);
-      x.d.forEach((t, k) => { if (t && t > maintenant) ev.push({ t, nom: v ? v.nom : x.s, quoi: lib[k] }); }); });
-    ev.sort((a, b) => a.t - b.t);
-    const sans = VALEURS.filter(v => !ev.some(e => e.nom === v.nom)).map(v => v.nom);
-    el.innerHTML = "<h3>Mes valeurs</h3>" + (ev.length ? ev.map(e => { const d = new Date(e.t * 1000);
-      return `<div class="e"><div class="d"><b>${d.getDate()}</b><small>${d.toLocaleDateString("fr-FR", { month: "short" })}</small></div>
-        <div><div class="t">${esc(e.nom)}</div><div class="s">${e.quoi} · ${d.toLocaleDateString("fr-FR", { weekday: "long", year: "numeric" })}</div></div></div>`; }).join("") : "")
-      + (sans.length ? `<div class="vide">Pas de date annoncée pour l'instant : ${sans.join(", ")}.</div>` : "");
+    const tickers = VALEURS.map(v => v.tv);
+    const [r, passe] = await Promise.all([
+      champsTV(tickers, ["earnings_release_next_date", "ex_dividend_date_upcoming", "dividend_payment_date_upcoming", "dividend_amount_upcoming", "currency"]),
+      champsTV(tickers, ["earnings_release_date", "ex_dividend_date_recent", "dividend_payment_date_recent", "dividend_amount_recent", "earnings_per_share_fq", "earnings_per_share_forecast_fq", "eps_surprise_percent_fq"])
+    ]);
+    const auj = Date.now() / 1000 - 86400, venir = [], passes = [];
+    const SYM = { EUR: "€", USD: "$", GBP: "£", GBX: "p", CHF: "CHF" };
+    tickers.forEach(tv => { const v = VALEURS.find(x => x.tv === tv), a = r[tv] || {}, b = passe[tv] || {}, nom = v ? v.nom : tv, dev = SYM[a.currency] || a.currency || "";
+      const mt = x => x != null && !isNaN(x) ? (+x).toLocaleString("fr-FR", { maximumFractionDigits: 3 }) + " " + dev : null;
+      const add = (t, quoi, extra, res) => { if (!t) return; (t > auj ? venir : passes).push({ t, tv, nom, quoi, extra, res }); };
+      add(a.earnings_release_next_date, "Publication des résultats", null, true);
+      add(a.ex_dividend_date_upcoming, "Détachement du dividende", mt(a.dividend_amount_upcoming) && "Montant : " + mt(a.dividend_amount_upcoming));
+      add(a.dividend_payment_date_upcoming, "Versement du dividende", mt(a.dividend_amount_upcoming) && "Montant : " + mt(a.dividend_amount_upcoming));
+      // événements passés : les plus récents connus
+      let bpa = null;
+      if (b.earnings_per_share_fq != null) { bpa = "Bénéfice par action : " + mt(b.earnings_per_share_fq);
+        if (b.earnings_per_share_forecast_fq != null) bpa += " (attendu " + mt(b.earnings_per_share_forecast_fq) + ")";
+        if (b.eps_surprise_percent_fq != null) bpa += `, <span class="${b.eps_surprise_percent_fq >= 0 ? "pos" : "neg"}">${b.eps_surprise_percent_fq >= 0 ? "meilleur" : "moins bon"} que prévu (${b.eps_surprise_percent_fq > 0 ? "+" : ""}${(+b.eps_surprise_percent_fq).toLocaleString("fr-FR", { maximumFractionDigits: 1 })} %)</span>`; }
+      add(b.earnings_release_date, "Publication des résultats", bpa, true);
+      add(b.ex_dividend_date_recent, "Détachement du dividende", mt(b.dividend_amount_recent) && "Montant : " + mt(b.dividend_amount_recent));
+      add(b.dividend_payment_date_recent, "Versement du dividende", mt(b.dividend_amount_recent) && "Montant : " + mt(b.dividend_amount_recent));
+    });
+    // un même événement peut venir des deux listes : on garde un exemplaire
+    const uniq = l => l.filter((e, i) => l.findIndex(f => f.tv === e.tv && f.quoi === e.quoi && Math.abs(f.t - e.t) < 86400) === i);
+    const V = uniq(venir).sort((x, y) => x.t - y.t), P = uniq(passes).sort((x, y) => y.t - x.t);
+    const lienRes = e => { const slug = e.tv.replace(":", "-");
+      return `<div class="liens"><a href="https://fr.tradingview.com/symbols/${encodeURIComponent(slug)}/financials-earnings/" target="_blank" rel="noopener">${e.t > auj ? "Résultats précédents" : "Voir les résultats"} ↗</a>`
+        + `<a href="https://www.google.com/search?q=${encodeURIComponent(e.nom + " résultats communiqué de presse investisseurs")}" target="_blank" rel="noopener">Communiqué de l'entreprise ↗</a></div>`; };
+    const ligne = e => { const d = new Date(e.t * 1000);
+      return `<div class="e${e.t > auj ? "" : " passe"}"><div class="d"><b>${d.getDate()}</b><small>${d.toLocaleDateString("fr-FR", { month: "short" })}</small></div>
+        <div><div class="t">${esc(e.nom)}</div><div class="s">${e.quoi} · ${d.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</div>`
+        + (e.extra ? `<div class="x">${e.extra}</div>` : "") + (e.res ? lienRes(e) : "") + `</div></div>`; };
+    const sans = VALEURS.filter(v => !V.some(e => e.nom === v.nom)).map(v => v.nom);
+    const dessiner = () => {
+      el.innerHTML = `<div class="rdv-l1"><h3>Mes valeurs</h3><div class="rdv-vue"><button type="button" data-v="venir" class="${AGENDA_VUE === "venir" ? "on" : ""}">À venir${V.length ? " (" + V.length + ")" : ""}</button><button type="button" data-v="passe" class="${AGENDA_VUE === "passe" ? "on" : ""}">Passés${P.length ? " (" + P.length + ")" : ""}</button></div></div>`
+        + (AGENDA_VUE === "venir"
+          ? (V.length ? V.map(ligne).join("") : "") + (sans.length ? `<div class="vide">Pas de date annoncée pour l'instant : ${sans.map(esc).join(", ")}.</div>` : "")
+          : (P.length ? P.map(ligne).join("") + `<div class="vide">Les derniers événements connus de chaque valeur.</div>` : `<div class="vide">Aucun événement passé trouvé pour vos valeurs.</div>`));
+      el.querySelectorAll(".rdv-vue button").forEach(b => b.onclick = () => { AGENDA_VUE = b.dataset.v; dessiner(); });
+    };
+    dessiner();
   } catch (e) { el.innerHTML = "<h3>Mes valeurs</h3><div class='vide'>Agenda indisponible pour le moment.</div>"; }
 }
 chargerAgenda();
