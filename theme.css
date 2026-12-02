@@ -440,3 +440,12 @@ html[data-theme="clair"].cahier .fond-schemas, html[data-theme="doux"].cahier .f
   .cl-per button { background:none; border:0; color:var(--muted); font:600 12.5px "Inter",system-ui,sans-serif; padding:6px 10px; border-radius:9px; cursor:pointer; white-space:nowrap; }
   .cl-per button.on { background:color-mix(in srgb, var(--accent) 22%, transparent); color:var(--text); }
   .cl-lien { margin:10px 2px 0; } .cl-lien a { color:var(--accent); font-weight:700; text-decoration:none; font-size:14px; }
+
+/* Mini-courbes : petit bouton 1J / 1A en bas à gauche de chaque carte, sous la courbe */
+.grid .card .mc-plage { position:absolute; bottom:3px; left:6px; z-index:5; display:flex; gap:1px; padding:2px; border-radius:8px; background:color-mix(in srgb, var(--card) 85%, transparent); border:1px solid var(--border); opacity:.8; transition:opacity .15s; }
+.grid .card:hover .mc-plage, .grid .card .mc-plage:focus-within { opacity:1; }
+.grid .card .mc-plage button { border:0; background:none; color:var(--muted); font:700 10px "Inter", system-ui, sans-serif; padding:1px 5px; border-radius:6px; cursor:pointer; line-height:1.3; }
+.grid .card .mc-plage button:hover { color:var(--text); }
+.grid .card .mc-plage button.on { background:var(--accent); color:#fff; }
+html[data-theme="terminal"] .grid .card .mc-plage button.on, html[data-theme="neon"] .grid .card .mc-plage button.on, html[data-theme="vert"] .grid .card .mc-plage button.on, html[data-theme="ocean"] .grid .card .mc-plage button.on { color:#0a0a0b; }
+.mc-vide { display:grid; place-items:center; height:100%; color:var(--muted); font-size:12px; text-align:center; padding:0 12px; }

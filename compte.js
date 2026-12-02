@@ -218,7 +218,7 @@
 // Les données restent aussi dans le navigateur (localStorage) : le site marche sans compte.
 (function () {
   var DONNEES = ["ma-bourse-portefeuille", "ma-bourse-objectifs", "ma-bourse-liquidites", "ma-bourse-mouvements", "ma-bourse-valeurs", "ma-bourse-cryptos"];
-  var CLES = DONNEES.concat(["ma-bourse-apparence", "ma-bourse-journal", "ma-bourse-classement"]); // l'apparence est sauvegardée aussi, mais ne compte pas comme « données »
+  var CLES = DONNEES.concat(["ma-bourse-apparence", "ma-bourse-journal", "ma-bourse-classement", "ma-bourse-plages"]); // l'apparence est sauvegardée aussi, mais ne compte pas comme « données »
   var CLE_MAJ = "ma-bourse-maj", VERSION_SDK = "10.14.1";
   var config = window.FIREBASE_CONFIG;
   var enLigne = /^https?:$/.test(location.protocol);
