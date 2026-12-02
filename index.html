@@ -19,9 +19,10 @@
   try { a = JSON.parse(localStorage.getItem("ma-bourse-apparence")) || {}; } catch (e) {}
   t = a.themes && a.themes.accueil; c = a.cahierPages && a.cahierPages.accueil; if (c == null) c = a.cahier;
   try { if (!t) t = localStorage.getItem("ma-bourse-theme"); if (c == null) c = localStorage.getItem("ma-bourse-cahier"); } catch (e) {}
-  if (!/^(doux|terminal|neon|clair|ocean|vert)$/.test(t || "")) t = "clair";
+  // Par défaut (première visite) : thème Doux, sans le fond cahier
+  if (!/^(doux|terminal|neon|clair|ocean|vert)$/.test(t || "")) t = "doux";
   document.documentElement.setAttribute("data-accueil", t);
-  document.documentElement.classList.toggle("cahier", (c || "1") === "1");
+  document.documentElement.classList.toggle("cahier", (c || "0") === "1");
   var bl = (a.blocs && a.blocs.accueil) || {};
   ["resume", "mot", "cartes", "google"].forEach(function (k) { if (bl[k] === false) document.documentElement.classList.add("sans-" + k); });
 })();

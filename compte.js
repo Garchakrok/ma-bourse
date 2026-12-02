@@ -20,7 +20,7 @@
   function themeDe(p) {
     var a = lireApp(), t = a.themes[p];
     if (!valide(t) && p === "cours") t = a.themes.accueil; // les cours suivent l'accueil
-    if (!valide(t)) t = ancien() || "clair";
+    if (!valide(t)) t = ancien() || "doux"; // première visite : thème Doux sur toutes les pages
     return t;
   }
   function ecrireApp(a) { try { localStorage.setItem("ma-bourse-apparence", JSON.stringify(a)); } catch (e) {} }
@@ -29,14 +29,13 @@
   window.TV_THEME = (t === "clair" || t === "doux") ? "light" : "dark";
   window.TV_FOND = FONDS[t];
   // Fond cahier : un réglage par page (cahierPages), sinon l'ancien réglage commun, sinon activé
-  function cahierDe(p) { var a = lireApp(), c = a.cahierPages && a.cahierPages[p]; if (c == null) c = a.cahier; if (c == null) { try { c = localStorage.getItem("ma-bourse-cahier"); } catch (e) {} } return (c || "1") === "1"; }
+  function cahierDe(p) { var a = lireApp(), c = a.cahierPages && a.cahierPages[p]; if (c == null) c = a.cahier; if (c == null) { try { c = localStorage.getItem("ma-bourse-cahier"); } catch (e) {} } return (c || "0") === "1"; } // première visite : sans le fond cahier
   if (page !== "accueil" && page !== "cours") document.documentElement.classList.toggle("cahier", cahierDe(page));
 
   window.MPB_APPARENCE = {
     page: page, themes: THEMES, theme: function (p) { return themeDe(p || page); },
     choisir: function (nouveau, p) {
       if (!valide(nouveau)) return; var a = lireApp(); a.themes[p || page] = nouveau; ecrireApp(a);
-      if ((p || page) === "accueil") { try { localStorage.setItem("ma-bourse-theme", nouveau === "doux" ? "clair" : nouveau); } catch (e) {} }
     },
     cahier: function (p) { return cahierDe(p || page); },
     choisirCahier: function (on, p) { var a = lireApp(); a.cahierPages = a.cahierPages || {}; a.cahierPages[p || page] = on ? "1" : "0"; ecrireApp(a); },

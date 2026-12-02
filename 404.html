@@ -21,7 +21,7 @@
   .liens a:hover { border-color:var(--accent); }
 </style>
 <link rel="stylesheet" href="/theme.css">
-<script>try { var t = localStorage.getItem("ma-bourse-theme"); if (/^(terminal|neon|clair|ocean|vert)$/.test(t)) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<script>try { var a = JSON.parse(localStorage.getItem("ma-bourse-apparence")) || {}, t = (a.themes && a.themes.accueil) || localStorage.getItem("ma-bourse-theme"); if (!/^(doux|terminal|neon|clair|ocean|vert)$/.test(t || "")) t = "doux"; document.documentElement.setAttribute("data-theme", t); } catch (e) { document.documentElement.setAttribute("data-theme", "doux"); }</script>
 </head>
 <body class="page-texte">
 <main>
