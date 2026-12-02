@@ -242,7 +242,10 @@
   .live button { background:none; border:1px solid color-mix(in srgb, var(--c) 50%, transparent); color:var(--text); font-family:inherit; font-size:12.5px; font-weight:500; padding:6px 10px; border-radius:999px; cursor:pointer; }
   .live button:hover { border-color:var(--c); color:var(--c); }
   .page-complete { display:inline-block; margin-top:18px; font-size:13.5px; color:var(--c); text-decoration:none; border-bottom:1px dashed color-mix(in srgb, var(--c) 60%, transparent); }
-  .tous-cours { margin:0 0 12px; } .tous-cours a { color:#2dd4bf; text-decoration:none; font-weight:600; font-size:14px; }
+  .tous-cours { display:flex; align-items:center; gap:14px; margin:0 0 14px; padding:14px 18px; border-radius:14px; border:1px solid var(--border2); background:color-mix(in srgb, var(--accent) 8%, var(--card)); color:var(--text); text-decoration:none; }
+  .tous-cours:hover { border-color:var(--accent); }
+  .tous-cours > span:first-child { font-size:24px; } .tous-cours b { display:block; font-size:15px; } .tous-cours small { display:block; color:var(--muted); font-size:13px; margin-top:2px; line-height:1.45; }
+  .tous-cours .fl { margin-left:auto; color:var(--accent); font-size:20px; font-weight:700; }
 </style>
 <script src="compte-config.js"></script>
 <script src="compte.js"></script>
@@ -271,7 +274,7 @@
     <a href="#calendrier" data-v="calendrier">Agenda</a>
     <a href="#guide" data-v="guide">Guide</a>
   </nav>
-  <div class="switch"><a href="index.html">Accueil</a><a href="bourse.html">Bourse</a><a href="crypto.html">Crypto</a><a href="portefeuille.html">Portefeuille</a><a class="on" href="macro.html" aria-current="page">Macro</a><a href="cours/">Cours</a><a href="simulateur.html">Simulateur</a><a href="forum.html">💬 Forum</a></div>
+  <div class="switch"><a href="index.html">Accueil</a><a href="bourse.html">Bourse</a><a href="crypto.html">Crypto</a><a href="portefeuille.html">Portefeuille</a><a class="on" href="macro.html" aria-current="page">Macro</a><a href="cours/">Cours</a><a href="simulateur.html">Simulateur</a><a href="classement.html">🏆 Classement</a><a href="forum.html">💬 Forum</a></div>
   <div class="date" id="date"></div>
 </div></div>
 
@@ -280,7 +283,7 @@
     <h1>Que voulez-vous regarder ?</h1>
     <p class="sous">Choisissez une partie, ou affichez tout d'un coup.</p>
     <div class="cartes">
-      <a class="cm c-guide" href="#guide"><span class="n ampoule" aria-hidden="true">💡</span><span class="txt"><b>Comprendre la macro</b><span class="d">Chaque chiffre de la page expliqué simplement, et comment tout s'enchaîne.</span></span><span class="apercu"><small>guide</small>6 chapitres</span><span class="go">→</span></a>
+      <a class="cm c-guide" href="#guide"><span class="n ampoule" aria-hidden="true">💡</span><span class="txt"><b>Comprendre la macro</b><span class="d">Chaque chiffre de la page expliqué simplement, relié aux 25 cours complets de l'onglet Cours.</span></span><span class="apercu"><small>guide</small>6 chapitres</span><span class="go">→</span></a>
       <a class="cm tout" href="#tout"><span class="n">00</span><span class="txt"><b>Tout voir</b><span class="d">La page complète : chiffres clés, pays, taux, énergie, devises et calendrier.</span></span><span class="apercu" id="ap-tout"></span><span class="go">→</span></a>
       <a class="cm c-pays" href="#pays"><span class="n">01</span><span class="txt"><b>Santé des pays</b><span class="d">Taux directeurs, inflation, croissance, chômage et dette de 9 grandes économies.</span></span><span class="apercu" id="ap-pays"></span><span class="go">→</span></a>
       <a class="cm c-taux" href="#taux"><span class="n">02</span><span class="txt"><b>Taux obligataires</b><span class="d">Ce que coûte l'emprunt aux États, de 2 à 30 ans, et les écarts entre pays.</span></span><span class="apercu" id="ap-taux"></span><span class="go">→</span></a>
@@ -334,7 +337,7 @@
   </section>
   <section id="s-guide">
     <div class="tete"><h2>Comprendre la macro</h2><p class="aide">Tout ce qui est affiché sur cette page, expliqué simplement</p></div>
-    <p class="tous-cours"><a href="cours/">📚 Tous les cours en pages complètes, à lire ou à partager →</a></p>
+    <a class="tous-cours" href="cours/"><span>📚</span><span><b>Les 25 cours complets, dans l'onglet Cours</b><small>Ce guide est le résumé rapide. Chaque notion a sa page complète, avec exemples et graphiques, à lire ou à partager.</small></span><span class="fl">→</span></a>
     <div class="sommaire"><a href="#g-c1" style="--c:#22c55e"><span>1</span>Les grands chiffres d'un pays</a><a href="#g-c2" style="--c:#38bdf8"><span>2</span>Les taux obligataires</a><a href="#g-c3" style="--c:#c084fc"><span>3</span>Énergie et matières premières</a><a href="#g-c4" style="--c:#f5a524"><span>4</span>Devises et risque</a><a href="#g-c5" style="--c:#f472b6"><span>5</span>Comment tout s'enchaîne</a><a href="#g-c6" style="--c:#9b9ba1"><span>6</span>Lire cette page</a></div>
     <div class="chapitres">
       <article class="card chap" id="g-c1" style="--c:#22c55e"><header><span class="n">1</span><div><h3>Les grands chiffres d'un pays</h3><p>Ce que montre le tableau « Santé des pays ».</p></div></header><dl><div class="def"><dt>Taux directeur</dt><dd>Le taux auquel la banque centrale (BCE pour la zone euro, Fed aux États-Unis) prête aux banques. Il fixe le « prix de l'argent » dans tout le pays : crédits immobiliers, prêts aux entreprises, rémunération du livret… Elle le monte pour freiner l'inflation, le baisse pour soutenir l'économie.<span class="rep">Repère : la France, l'Allemagne, l'Italie et l'Espagne partagent le taux de la BCE.</span></dd></div><div class="def"><dt>Inflation</dt><dd>La hausse des prix sur un an. Un peu d'inflation est normal ; trop fait perdre du pouvoir d'achat et pousse la banque centrale à monter ses taux.<span class="rep">Repère : les banques centrales visent 2 %. Pastille verte = proche de 2 %, orange = 3 à 5 %, rouge = au-delà.</span></dd></div><div class="def"><dt>Croissance (PIB)</dt><dd>L'évolution de la richesse produite par le pays sur un an. Positive = l'économie grandit, négative = elle recule.<span class="rep">Repère : deux trimestres de baisse d'affilée = récession. Les pays riches tournent souvent autour de 1 à 2 % par an.</span></dd></div><div class="def"><dt>Chômage</dt><dd>La part des personnes qui cherchent un emploi sans en trouver. Un chômage bas soutient la consommation, mais peut pousser les salaires et donc l'inflation.<span class="rep">Repère : France autour de 7 à 8 %, Allemagne et États-Unis plus bas.</span></dd></div><div class="def"><dt>Dette / PIB</dt><dd>La dette de l'État comparée à ce que le pays produit en un an. Plus elle est haute, plus les marchés surveillent la capacité du pays à rembourser.<span class="rep">Repère : l'Europe fixe en principe une limite de 60 %. Le Japon dépasse 200 %, la France plus de 110 %.</span></dd></div></dl></article>

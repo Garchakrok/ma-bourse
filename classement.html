@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Classement des portefeuilles · Ma Petite Bourse</title>
+<meta name="description" content="Le classement des meilleures performances de portefeuille entre membres de Ma Petite Bourse, calculées avec les vrais cours.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml"><link rel="icon" href="favicon.ico?v=2" sizes="any"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=2"><meta name="theme-color" content="#0a0a0b">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#0a0a0b; --card:#111113; --card2:#111113; --text:#ededed; --muted:#9b9ba1; --faint:#6b6b72;
+    --accent:#f5a524; --accent2:#f5a524; --accent3:#f5a524; --border:rgba(255,255,255,.08); --border2:color-mix(in srgb, var(--accent) 45%, transparent);
+    --pos:#22c55e; --neg:#ef4444; --radius:6px; --mono:"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  * { box-sizing:border-box; }
+  [hidden] { display:none !important; }
+  body { margin:0; font-family:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--text); background:var(--bg); -webkit-font-smoothing:antialiased; }
+  .topbar { position:sticky; top:0; z-index:50; backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-bottom:1px solid var(--border); }
+  .topbar .in { max-width:1500px; margin:0 auto; padding:14px 32px; display:flex; align-items:center; gap:28px; }
+  .logo { display:flex; align-items:center; gap:10px; font-weight:800; font-size:18px; letter-spacing:-.02em; white-space:nowrap; color:var(--text); text-decoration:none; }
+  .logo i { width:30px; height:30px; display:grid; place-items:center; font-style:normal; }
+  nav { display:flex; gap:4px; flex:1; overflow-x:auto; }
+  .switch { display:flex; padding:3px; white-space:nowrap; flex:none; }
+  .switch a { color:var(--muted); text-decoration:none; font-weight:600; padding:5px 11px; }
+  .date { color:var(--muted); white-space:nowrap; }
+  main { padding:6px 32px 40px; max-width:1100px; margin:0 auto; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); position:relative; }
+  footer { color:var(--faint); font-size:12px; text-align:center; padding:30px 20px; border-top:1px solid var(--border); margin-top:40px; }
+  @media (max-width:700px) { .topbar .in { padding:12px 16px; gap:12px; flex-wrap:wrap; } main { padding:6px 16px 32px; } .date { display:none; } }
+  /* ----- Page Classement ----- */
+  .intro { margin:30px 0 18px; }
+  .intro h1 { margin:0; font-size:32px; letter-spacing:-.02em; }
+  .intro p { margin:8px 0 0; color:var(--muted); font-size:15px; line-height:1.6; max-width:760px; }
+  .btn { display:inline-flex; align-items:center; gap:8px; min-height:42px; padding:0 18px; border-radius:10px; border:0; background:var(--accent); color:#fff; font:700 14.5px "Inter", system-ui, sans-serif; cursor:pointer; text-decoration:none; }
+  html[data-theme="terminal"] .btn, html[data-theme="neon"] .btn, html[data-theme="ocean"] .btn, html[data-theme="vert"] .btn { color:#0a0a0b; }
+  .btn.sec { background:transparent; color:var(--text); border:1px solid var(--border2); }
+  .comment { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:14px; margin-top:22px; }
+  .comment .card { padding:16px 18px; }
+  .comment b { display:block; margin-bottom:6px; }
+  .comment p { margin:0; color:var(--muted); font-size:13.5px; line-height:1.55; }
+  @media (max-width:800px) { .comment { grid-template-columns:1fr; } }
+</style>
+<script src="compte-config.js"></script>
+<script src="compte.js"></script>
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<div class="topbar"><div class="in">
+  <a class="logo" href="index.html" title="Retour à l'accueil"><svg class="logo-mpb" viewBox="0 0 100 100" width="36" height="36" aria-hidden="true"><defs><clipPath id="mpb-c"><circle cx="50" cy="50" r="40"/></clipPath></defs><circle cx="50" cy="50" r="40" style="fill:var(--l-fond)"/><g clip-path="url(#mpb-c)" style="stroke:var(--l-anneau)" stroke-opacity=".22" stroke-width="1"><path d="M10 20H90M10 30H90M10 40H90M10 50H90M10 60H90M10 70H90M10 80H90M20 10V90M30 10V90M40 10V90M50 10V90M60 10V90M70 10V90M80 10V90"/></g><circle cx="50" cy="50" r="40" fill="none" style="stroke:var(--l-anneau)" stroke-width="5"/><path d="M14 86 L38 60 L50 68 L81 25" fill="none" style="stroke:var(--l-fleche)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M93 8 L66 17 L86 37 Z" style="fill:var(--l-fleche)" stroke-linejoin="round"/><text x="50" y="59" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-weight="800" font-size="27" style="fill:var(--l-texte);stroke:var(--l-fond)" stroke-width="5" paint-order="stroke" letter-spacing="-.5">MPB</text></svg>Ma Petite Bourse</a>
+  <nav></nav>
+  <div class="switch"><a href="index.html">Accueil</a><a href="bourse.html">Bourse</a><a href="crypto.html">Crypto</a><a href="portefeuille.html">Portefeuille</a><a href="macro.html">Macro</a><a href="cours/">Cours</a><a href="simulateur.html">Simulateur</a><a class="on" href="classement.html" aria-current="page">Classement</a><a href="forum.html">Forum</a></div>
+  <div class="date" id="date"></div>
+</div></div>
+
+<main>
+  <div class="intro"><h1>Classement</h1><p>Les meilleures performances des membres qui ont choisi d'y participer, ce mois-ci et depuis janvier. On ne voit qu'un pseudo et des pourcentages, jamais de montants ni de lignes.</p></div>
+  <div id="classement-zone" data-top="100"></div>
+  <div class="comment">
+    <div class="card"><b>📈 Comment c'est calculé ?</b><p>Chaque jour où vous ouvrez votre Portefeuille, le site note vos lignes et leurs cours. La performance suit ensuite les vrais cours des lignes que vous déteniez la veille.</p></div>
+    <div class="card"><b>⚖️ Pourquoi c'est juste ?</b><p>Acheter, vendre ou changer un prix d'achat ne fait ni gagner ni perdre de place : seule la variation des cours compte. Un petit et un gros portefeuille sont donc à égalité.</p></div>
+    <div class="card"><b>🙋 Comment participer ?</b><p>Connectez-vous avec Google, ajoutez vos lignes dans <a href="portefeuille.html" style="color:var(--accent)">Portefeuille</a> et choisissez un pseudo. Après deux jours de suivi, vous apparaissez ici.</p></div>
+  </div>
+</main>
+<footer>Ma Petite Bourse · <a href="confidentialite.html" style="color:inherit">Confidentialité</a> · <a href="mentions-legales.html" style="color:inherit">Mentions légales</a></footer>
+<script>document.getElementById("date").textContent = new Date().toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" }).replace(/^./, c => c.toUpperCase());</script>
+<script src="classement.js"></script>
+<script src="theme.js"></script>
+</body>
+</html>

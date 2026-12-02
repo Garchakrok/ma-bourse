@@ -9,7 +9,7 @@
   var chemin = location.pathname.toLowerCase();
   var nomFichier = (chemin.split("/").pop() || "index.html").replace(".html", "") || "index";
   var page = /\/cours\//.test(chemin) ? "cours" : nomFichier === "index" ? "accueil" : nomFichier;
-  var AVEC_CHOIX = ["accueil", "bourse", "crypto", "portefeuille", "macro", "simulateur", "personnaliser", "cours", "forum"];
+  var AVEC_CHOIX = ["accueil", "bourse", "crypto", "portefeuille", "macro", "simulateur", "personnaliser", "cours", "classement", "forum"];
   function lireApp() {
     var a = null; try { a = JSON.parse(localStorage.getItem("ma-bourse-apparence")); } catch (e) {}
     if (!a || typeof a !== "object") a = {};
@@ -129,7 +129,7 @@
       x.insertAdjacentHTML("beforeend", html); k++;
     });
     // Grands dessins dans les en-têtes de section qui n'ont rien à droite
-    var t = document.querySelectorAll("main .tete"), n = 0, depart = ["bourse", "crypto", "portefeuille", "macro", "simulateur", "personnaliser", "forum"].indexOf(page) * 3;
+    var t = document.querySelectorAll("main .tete"), n = 0, depart = ["bourse", "crypto", "portefeuille", "macro", "simulateur", "personnaliser", "forum", "classement"].indexOf(page) * 3;
     Array.prototype.forEach.call(t, function (x) {
       if (x.children.length !== 1 || x.querySelector("button, input, select, a, .griffon-coin") || x.querySelector("#titre-detail")) return;
       return; // remplacés par les grands schémas derrière les cartes
@@ -158,7 +158,7 @@
     if (!main || page === "accueil" || page === "cours" || page === "mentions-legales" || page === "confidentialite") return;
     var fond = document.createElement("div"); fond.className = "fond-schemas"; fond.setAttribute("aria-hidden", "true");
     main.insertBefore(fond, main.firstChild);
-    var depart = ["bourse", "crypto", "portefeuille", "macro", "simulateur", "personnaliser", "forum"].indexOf(page) * 2, dernier = "";
+    var depart = ["bourse", "crypto", "portefeuille", "macro", "simulateur", "personnaliser", "forum", "classement"].indexOf(page) * 2, dernier = "";
     // Cherche les zones vides de la page (ni carte, ni texte, ni bouton) et y pose les schémas :
     // la plus grande partie se voit, un bord passe sous une carte (effet « easter egg »)
     var CASE = 20, LS = 440, HS = 310;
