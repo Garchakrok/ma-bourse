@@ -8,7 +8,7 @@
   var valide = function (t) { return /^(doux|terminal|neon|clair|ocean|vert)$/.test(t || ""); };
   var chemin = location.pathname.toLowerCase();
   var nomFichier = (chemin.split("/").pop() || "index.html").replace(".html", "") || "index";
-  var page = /\/cours\//.test(chemin) ? "cours" : nomFichier === "index" ? "accueil" : nomFichier;
+  var page = /\/(cours|resume)\//.test(chemin) ? "cours" : nomFichier === "index" ? "accueil" : nomFichier;
   var AVEC_CHOIX = ["accueil", "bourse", "crypto", "portefeuille", "macro", "simulateur", "personnaliser", "cours", "classement", "forum"];
   function lireApp() {
     var a = null; try { a = JSON.parse(localStorage.getItem("ma-bourse-apparence")); } catch (e) {}
