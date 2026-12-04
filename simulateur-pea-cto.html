@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PEA ou compte-titres (CTO) ? Simulateur de fiscalité 2026 · Ma Petite Bourse</title>
+<!-- seo -->
+<meta name="description" content="PEA ou CTO : comparez ce qu'il vous reste après impôts selon la durée. Simulateur gratuit avec la fiscalité 2026 (flat tax 31,4 %, prélèvements sociaux 18,6 %) et l'effet des dividendes.">
+<link rel="canonical" href="https://www.mapetitebourse.fr/simulateur-pea-cto.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Ma Petite Bourse"><meta property="og:title" content="PEA ou compte-titres (CTO) ? Simulateur de fiscalité 2026 · Ma Petite Bourse"><meta property="og:description" content="PEA ou CTO : comparez ce qu'il vous reste après impôts selon la durée. Simulateur gratuit avec la fiscalité 2026 (flat tax 31,4 %, prélèvements sociaux 18,6 %) et l'effet des dividendes."><meta property="og:url" content="https://www.mapetitebourse.fr/simulateur-pea-cto.html"><meta property="og:image" content="https://www.mapetitebourse.fr/apercu-partage.png"><meta property="og:locale" content="fr_FR"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml"><link rel="icon" href="favicon.ico?v=2" sizes="any"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=2"><meta name="theme-color" content="#0a0a0b">
+<!-- /seo -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "PEA ou compte-titres ?", "url": "https://www.mapetitebourse.fr/simulateur-pea-cto.html", "description": "PEA ou CTO : comparez ce qu'il vous reste après impôts selon la durée. Simulateur gratuit avec la fiscalité 2026 (flat tax 31,4 %, prélèvements sociaux 18,6 %) et l'effet des dividendes.", "applicationCategory": "FinanceApplication", "operatingSystem": "Tous", "inLanguage": "fr-FR", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment sont taxés les gains d'un PEA en 2026 ?", "acceptedAnswer": {"@type": "Answer", "text": "Après 5 ans, les gains retirés d'un PEA ne paient pas d'impôt sur le revenu, seulement les prélèvements sociaux de 18,6 %. Avant 5 ans, un retrait entraîne en principe la clôture du plan et les gains sont taxés à 31,4 % (flat tax), sauf exceptions (licenciement, invalidité, création d'entreprise…)."}}, {"@type": "Question", "name": "Comment sont taxés les gains d'un compte-titres ?", "acceptedAnswer": {"@type": "Answer", "text": "Sur un compte-titres, les dividendes sont taxés chaque année et les plus-values au moment de la vente, au prélèvement forfaitaire unique (flat tax) de 31,4 % en 2026 : 12,8 % d'impôt sur le revenu et 18,6 % de prélèvements sociaux. On peut aussi choisir le barème progressif de l'impôt, ce que le simulateur ne prend pas en compte."}}, {"@type": "Question", "name": "Pourquoi les dividendes font-ils une si grosse différence ?", "acceptedAnswer": {"@type": "Answer", "text": "Dans un PEA, les dividendes restent dans le plan sans être taxés et sont réinvestis en entier. Sur un compte-titres, un peu moins d'un tiers part en impôt chaque année : cet argent ne rapporte plus d'intérêts composés. Plus la durée est longue, plus l'écart grandit."}}, {"@type": "Question", "name": "Pourquoi garder un compte-titres alors ?", "acceptedAnswer": {"@type": "Answer", "text": "Parce que le PEA a des limites : 150 000 € de versements au maximum, et seulement des actions européennes ou des ETF éligibles. Les actions américaines en direct, les obligations ou certains ETF ne peuvent aller que sur un compte-titres."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#0a0a0b; --card:#111113; --card2:#111113; --text:#ededed; --muted:#9b9ba1; --faint:#6b6b72;
+    --accent:#f5a524; --accent2:#f5a524; --accent3:#f5a524; --border:rgba(255,255,255,.08); --border2:color-mix(in srgb, var(--accent) 45%, transparent);
+    --pos:#22c55e; --neg:#ef4444; --radius:6px; --mono:"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--text); background:var(--bg); -webkit-font-smoothing:antialiased; }
+  .topbar { position:sticky; top:0; z-index:50; backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-bottom:1px solid var(--border); }
+  .topbar .in { max-width:1500px; margin:0 auto; padding:14px 32px; display:flex; align-items:center; gap:28px; }
+  .logo { display:flex; align-items:center; gap:10px; font-weight:800; font-size:18px; letter-spacing:-.02em; white-space:nowrap; color:var(--text); text-decoration:none; }
+  .logo i { width:30px; height:30px; display:grid; place-items:center; font-style:normal; }
+  nav { display:flex; gap:4px; flex:1; overflow-x:auto; }
+  nav a { color:var(--muted); text-decoration:none; font-weight:500; padding:7px 12px; white-space:nowrap; }
+  nav a.on { color:var(--accent); }
+  .switch { display:flex; padding:3px; white-space:nowrap; flex:none; }
+  .switch a { color:var(--muted); text-decoration:none; font-weight:600; padding:5px 11px; }
+  .date { color:var(--muted); white-space:nowrap; }
+  main { padding:6px 32px 40px; max-width:1200px; margin:0 auto; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); position:relative; }
+  footer { color:var(--faint); font-size:12px; text-align:center; padding:30px 20px; border-top:1px solid var(--border); margin-top:40px; }
+
+  .intro { margin:26px 0 18px; }
+  .intro h1 { margin:0; font-size:30px; letter-spacing:-.02em; }
+  .intro p { margin:6px 0 0; color:var(--muted); font-size:15px; }
+  .onglets { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:16px; }
+  .onglets button { background:none; border:1px solid var(--border); color:var(--muted); font:600 12.5px var(--mono); padding:9px 14px; border-radius:5px; cursor:pointer; text-transform:uppercase; letter-spacing:.05em; }
+  .onglets button.on { border-color:var(--accent); color:var(--accent); background:color-mix(in srgb, var(--accent) 12%, transparent); }
+  .vue { display:grid; grid-template-columns:340px minmax(0, 1fr); gap:16px; align-items:start; }
+  .vue[hidden] { display:none; }
+  .champs { padding:18px; display:flex; flex-direction:column; gap:16px; }
+  .champ label { display:flex; justify-content:space-between; align-items:baseline; gap:8px; font-size:13.5px; font-weight:600; margin-bottom:6px; }
+  .champ label small { color:var(--faint); font-weight:500; font-size:11.5px; }
+  .saisie { display:flex; align-items:center; gap:10px; }
+  .saisie input[type=range] { flex:1; accent-color:var(--accent); min-width:0; }
+  .saisie .nb { display:flex; align-items:center; border:1px solid var(--border); border-radius:5px; background:color-mix(in srgb, var(--text) 4%, transparent); }
+  .saisie .nb input { width:84px; background:none; border:0; color:var(--text); font:600 14px var(--mono); padding:7px 4px 7px 9px; text-align:right; }
+  .saisie .nb input:focus { outline:none; } .saisie .nb:focus-within { border-color:var(--accent); }
+  .saisie .nb span { color:var(--faint); font:500 12px var(--mono); padding-right:9px; }
+  .astuce { font-size:12.5px; color:var(--muted); line-height:1.5; border-top:1px solid var(--border); padding-top:12px; }
+  .resultats { display:flex; flex-direction:column; gap:16px; min-width:0; }
+  .tuiles { display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; }
+  .tuile { padding:14px 16px; }
+  .tuile .t { font:600 11px var(--mono); text-transform:uppercase; letter-spacing:.07em; color:var(--faint); }
+  .tuile .v { font:600 24px var(--mono); margin-top:6px; letter-spacing:-.02em; }
+  .tuile .s { font-size:12.5px; color:var(--muted); margin-top:3px; }
+  .tuile.forte { border-color:var(--border2); } .tuile.forte .v { color:var(--accent); }
+  .phrase { padding:14px 16px; font-size:15px; line-height:1.6; }
+  .phrase b { color:var(--accent); }
+  .graphe { padding:14px 16px 10px; }
+  .graphe h3 { margin:0 0 8px; font-size:14px; font-weight:600; }
+  .graphe svg { width:100%; height:auto; display:block; overflow:visible; }
+  .graphe .gl { stroke:var(--border); } .graphe .ax { fill:var(--faint); font:500 11px var(--mono); }
+  .graphe .a-verse { fill:color-mix(in srgb, var(--muted) 35%, transparent); } .graphe .a-gain { fill:color-mix(in srgb, var(--accent) 55%, transparent); }
+  .graphe .l-total { stroke:var(--accent); stroke-width:2.5; fill:none; } .graphe .l-reel { stroke:var(--text); stroke-width:2; fill:none; stroke-dasharray:6 4; }
+  .legende { display:flex; gap:16px; flex-wrap:wrap; font-size:12.5px; color:var(--muted); margin-top:6px; }
+  .legende i { display:inline-block; width:12px; height:12px; border-radius:2px; margin-right:6px; vertical-align:-1px; }
+  details.tab { padding:4px 16px 12px; }
+  details.tab summary { cursor:pointer; font-weight:600; font-size:14px; padding:10px 0; color:var(--text); }
+  .defile { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th, td { padding:7px 8px; text-align:right; border-bottom:1px solid var(--border); white-space:nowrap; }
+  th { color:var(--faint); font:500 11.5px var(--mono); text-transform:uppercase; letter-spacing:.05em; }
+  td { font-family:var(--mono); } th:first-child, td:first-child { text-align:left; }
+  .avert { font-size:12px; color:var(--faint); line-height:1.5; }
+
+  .autres { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin:0 0 18px; font-size:13px; }
+  .autres span { color:var(--faint); font:600 11px var(--mono); text-transform:uppercase; letter-spacing:.07em; margin-right:4px; }
+  .autres a { color:var(--muted); text-decoration:none; border:1px solid var(--border); border-radius:5px; padding:6px 11px; font-weight:600; }
+  .autres a:hover { color:var(--text); border-color:var(--accent); }
+  .autres a.on { color:var(--accent); border-color:var(--accent); background:color-mix(in srgb, var(--accent) 12%, transparent); }
+  .texte { margin-top:26px; max-width:820px; }
+  .texte h2 { font-size:19px; margin:26px 0 8px; letter-spacing:-.01em; }
+  .texte p, .texte li { color:var(--muted); font-size:15px; line-height:1.65; }
+  .texte b { color:var(--text); }
+  .texte a { color:var(--accent); }
+  .tuiles.quatre { grid-template-columns:repeat(2, 1fr); }
+  tr.moi td { color:var(--accent); font-weight:700; }
+  @media (max-width:900px) { .vue { grid-template-columns:1fr; } }
+  @media (max-width:700px) {
+    .topbar .in { padding:10px 16px; gap:12px; flex-wrap:wrap; }
+    main { padding:4px 16px 30px; }
+    .intro h1 { font-size:24px; }
+    .tuiles { grid-template-columns:1fr 1fr; } .tuile.forte { grid-column:1 / -1; }
+    .tuile .v { font-size:20px; }
+    .date { display:none; }
+  }
+</style>
+<script src="compte-config.js"></script>
+<script src="compte.js"></script>
+<link rel="stylesheet" href="theme.css">
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="topbar"><div class="in">
+  <a class="logo" href="index.html" title="Retour à l'accueil"><svg class="logo-mpb" viewBox="0 0 100 100" width="36" height="36" aria-hidden="true"><defs><clipPath id="mpb-c"><circle cx="50" cy="50" r="40"/></clipPath></defs><circle cx="50" cy="50" r="40" style="fill:var(--l-fond)"/><g clip-path="url(#mpb-c)" style="stroke:var(--l-anneau)" stroke-opacity=".22" stroke-width="1"><path d="M10 20H90M10 30H90M10 40H90M10 50H90M10 60H90M10 70H90M10 80H90M20 10V90M30 10V90M40 10V90M50 10V90M60 10V90M70 10V90M80 10V90"/></g><circle cx="50" cy="50" r="40" fill="none" style="stroke:var(--l-anneau)" stroke-width="5"/><path d="M14 86 L38 60 L50 68 L81 25" fill="none" style="stroke:var(--l-fleche)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M93 8 L66 17 L86 37 Z" style="fill:var(--l-fleche)" stroke-linejoin="round"/><text x="50" y="59" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-weight="800" font-size="27" style="fill:var(--l-texte);stroke:var(--l-fond)" stroke-width="5" paint-order="stroke" letter-spacing="-.5">MPB</text></svg>Ma Petite Bourse</a>
+  <nav></nav>
+  <div class="switch"><a href="index.html">Accueil</a><a href="bourse.html">Bourse</a><a href="crypto.html">Crypto</a><a href="portefeuille.html">Portefeuille</a><a href="macro.html">Macro</a><a href="cours/">Cours</a><a class="on" href="simulateur.html" aria-current="page">Simulateur</a><a href="classement.html">🏆 Classement</a><a href="forum.html">💬 Forum</a></div>
+  <div class="date" id="date"></div>
+</div></div>
+
+<main>
+  <div class="intro">
+    <h1>PEA ou compte-titres ?</h1>
+    <p>Même placement, même rendement : comparez ce qu'il vous reste après impôts selon le compte et la durée.</p>
+  </div>
+  <nav class="autres" aria-label="Simulateurs"><span>Simulateurs</span><a href="simulateur.html">Intérêts composés</a><a href="simulateur-credit-immobilier.html">Crédit immobilier</a><a href="simulateur-pea-cto.html" class="on" aria-current="page">PEA ou CTO</a><a href="simulateur-frais.html">Coût des frais</a></nav>
+  <section class="vue">
+    <div class="card champs">
+      <div class="champ" data-id="pc-depart" data-min="0" data-max="150000" data-pas="500" data-val="10000" data-u="€"><label>Versement de départ</label></div>
+      <div class="champ" data-id="pc-mois" data-min="0" data-max="2000" data-pas="10" data-val="200" data-u="€"><label>Versement chaque mois</label></div>
+      <div class="champ" data-id="pc-taux" data-min="0" data-max="12" data-pas="0.1" data-val="6" data-u="%"><label>Rendement moyen par an <small>dividendes compris</small></label></div>
+      <div class="champ" data-id="pc-div" data-min="0" data-max="6" data-pas="0.1" data-val="2" data-u="%"><label>Dont dividendes <small>par an</small></label></div>
+      <div class="champ" data-id="pc-ans" data-min="1" data-max="40" data-pas="1" data-val="15" data-u="ans"><label>Durée avant de tout retirer</label></div>
+      <p class="astuce"><b>Le PEA</b> n'accepte que les actions européennes et certains ETF, avec 150 000 € de versements au maximum. <b>Le compte-titres (CTO)</b> accepte tout, sans plafond, mais il est plus taxé.</p>
+    </div>
+    <div class="resultats">
+      <div class="tuiles">
+        <div class="card tuile forte"><div class="t">Gagné en plus avec le PEA</div><div class="v" id="pc-ecart">—</div><div class="s" id="pc-ecart-s"></div></div>
+        <div class="card tuile"><div class="t">PEA, net d'impôts</div><div class="v" id="pc-pea">—</div><div class="s" id="pc-pea-s"></div></div>
+        <div class="card tuile"><div class="t">CTO, net d'impôts</div><div class="v" id="pc-cto">—</div><div class="s" id="pc-cto-s"></div></div>
+      </div>
+      <div class="card phrase" id="pc-phrase"></div>
+      <div class="card graphe"><h3>Ce qu'il vous resterait si vous retiriez tout cette année-là</h3><div id="g-peacto"></div>
+        <div class="legende"><span><i style="background:var(--accent)"></i>PEA</span><span><i style="background:var(--text)"></i>Compte-titres</span><span><i style="background:color-mix(in srgb, var(--muted) 35%, transparent)"></i>Argent versé</span></div>
+      </div>
+      <details class="card tab"><summary>Le détail année par année</summary><div class="defile"><table><thead><tr><th>Année</th><th>Versé</th><th>PEA net</th><th>CTO net</th><th>Impôts CTO payés</th><th>Écart</th></tr></thead><tbody id="pc-tab"></tbody></table></div></details>
+    </div>
+  </section>
+  <p class="avert">Règles fiscales 2026 : prélèvements sociaux de 18,6 % et flat tax (PFU) de 31,4 % (12,8 % d'impôt + 18,6 % de prélèvements sociaux). Calcul simplifié : rendement identique sur les deux comptes, mêmes frais, option pour le barème de l'impôt sur le revenu non prise en compte. Les règles peuvent changer. Outil pédagogique, pas un conseil fiscal ni d'investissement.</p>
+
+  <section class="texte"><h2>PEA ou compte-titres : ce que montre ce simulateur</h2><p>Le PEA (plan d'épargne en actions) et le compte-titres ordinaire (CTO) permettent tous les deux d'acheter des actions et des ETF. La grande différence, c'est <b>l'impôt</b>. Le simulateur place la même somme, au même rendement, sur les deux comptes, puis calcule ce qu'il vous resterait après impôts si vous retiriez tout. Pour les bases, voir aussi le cours <a href="cours/">Comprendre la Bourse</a> et le <a href="cours/glossaire.html">glossaire</a>.</p><h2>Comment sont taxés les gains d'un PEA en 2026 ?</h2><p>Après 5 ans, les gains retirés d'un PEA ne paient pas d'impôt sur le revenu, seulement les prélèvements sociaux de 18,6 %. Avant 5 ans, un retrait entraîne en principe la clôture du plan et les gains sont taxés à 31,4 % (flat tax), sauf exceptions (licenciement, invalidité, création d'entreprise…).</p><h2>Comment sont taxés les gains d'un compte-titres ?</h2><p>Sur un compte-titres, les dividendes sont taxés chaque année et les plus-values au moment de la vente, au prélèvement forfaitaire unique (flat tax) de 31,4 % en 2026 : 12,8 % d'impôt sur le revenu et 18,6 % de prélèvements sociaux. On peut aussi choisir le barème progressif de l'impôt, ce que le simulateur ne prend pas en compte.</p><h2>Pourquoi les dividendes font-ils une si grosse différence ?</h2><p>Dans un PEA, les dividendes restent dans le plan sans être taxés et sont réinvestis en entier. Sur un compte-titres, un peu moins d'un tiers part en impôt chaque année : cet argent ne rapporte plus d'intérêts composés. Plus la durée est longue, plus l'écart grandit.</p><h2>Pourquoi garder un compte-titres alors ?</h2><p>Parce que le PEA a des limites : 150 000 € de versements au maximum, et seulement des actions européennes ou des ETF éligibles. Les actions américaines en direct, les obligations ou certains ETF ne peuvent aller que sur un compte-titres.</p></section>
+</main>
+<footer>Simulateurs à titre d'information uniquement · ne constitue pas un conseil d'investissement.</footer>
+
+<script>
+document.getElementById("date").textContent = new Date().toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" }).replace(/^./, c => c.toUpperCase());
+const eur = (v, d = 0) => (Math.round(v / (d ? 1 : 1)) || 0).toLocaleString("fr-FR", { maximumFractionDigits: d, minimumFractionDigits: d }) + " €";
+const pct = v => v.toLocaleString("fr-FR", { maximumFractionDigits: 1 }) + " %";
+const court = v => Math.abs(v) >= 1e6 ? (v / 1e6).toLocaleString("fr-FR", { maximumFractionDigits: 1 }) + " M€" : Math.abs(v) >= 1e3 ? Math.round(v / 1e3).toLocaleString("fr-FR") + " k€" : Math.round(v) + " €";
+
+// ---------- Champs : curseur + saisie ----------
+const val = {};
+document.querySelectorAll(".champ").forEach(c => {
+  const id = c.dataset.id, d = c.dataset;
+  let v = +d.val; try { const m = localStorage.getItem("sim-" + id); if (m !== null && m !== "" && !isNaN(+m)) v = Math.min(d.u === "€" ? +d.max * 100 : +d.max, Math.max(+d.min, +m)); } catch (e) {}
+  c.insertAdjacentHTML("beforeend", `<div class="saisie"><input type="range" min="${d.min}" max="${d.max}" step="${d.pas}" value="${v}" aria-label="${c.querySelector("label").firstChild.textContent.trim()}"><span class="nb"><input type="number" inputmode="decimal" min="${d.min}" step="${d.pas}" value="${v}" aria-label="${c.querySelector("label").firstChild.textContent.trim()} (${d.u})"><span>${d.u}</span></span></div>`);
+  const r = c.querySelector("input[type=range]"), n = c.querySelector("input[type=number]");
+  val[id] = v;
+  const plafond = d.u === "€" ? +d.max * 100 : +d.max;
+  const maj = (x, src) => { x = Math.min(plafond, Math.max(+d.min, +String(x).replace(",", ".") || 0)); val[id] = x; if (src !== r) r.value = x; if (src !== n) n.value = x; try { localStorage.setItem("sim-" + id, x); } catch (e) {} calcule(); };
+  r.addEventListener("input", () => maj(r.value, r));
+  n.addEventListener("input", () => maj(n.value, n));
+});
+
+// ---------- Petit graphique ----------
+function svgGraphe({ xs, series, aires, y0 = 0, xl, yl, point }) {
+  const mobile = innerWidth < 700, W = mobile ? 400 : 720, H = mobile ? 260 : 280, L = mobile ? 50 : 58, R = 12, T = 12, B = 30, cw = W - L - R, ch = H - T - B;
+  const tous = [...series.flatMap(s => s.v), ...(aires ? aires.flatMap(a => a.haut) : [])];
+  let hi = Math.max(...tous, 1), lo = Math.min(y0, ...tous);
+  const pas = (() => { const r = (hi - lo) / 4, m = Math.pow(10, Math.floor(Math.log10(r || 1))); return [1, 2, 2.5, 5, 10].map(k => k * m).find(k => k >= r); })();
+  hi = Math.ceil(hi / pas) * pas; lo = Math.floor(lo / pas) * pas;
+  const X = i => L + (xs.length < 2 ? cw / 2 : i / (xs.length - 1) * cw), Y = v => T + ch - (v - lo) / (hi - lo || 1) * ch;
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img">`;
+  for (let v = lo; v <= hi + 1e-9; v += pas) s += `<line class="gl" x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}"/><text class="ax" x="${L - 6}" y="${Y(v) + 4}" text-anchor="end">${yl(v)}</text>`;
+  const n = xs.length, step = Math.ceil(n / (mobile ? 6 : 10));
+  xs.forEach((x, i) => { if (i % step === 0 || i === n - 1) s += `<text class="ax" x="${X(i)}" y="${H - 8}" text-anchor="middle">${xl(x)}</text>`; });
+  (aires || []).forEach(a => { const haut = a.haut.map((v, i) => `${X(i)},${Y(v)}`), bas = a.bas.map((v, i) => `${X(i)},${Y(v)}`).reverse(); s += `<polygon class="${a.c}" points="${haut.join(" ")} ${bas.join(" ")}"/>`; });
+  series.forEach(se => { s += `<polyline class="${se.c || ""}" ${se.st ? `style="${se.st}"` : ""} points="${se.v.map((v, i) => `${X(i)},${Y(v)}`).join(" ")}"/>`; });
+  if (point) s += `<circle cx="${X(point[0])}" cy="${Y(point[1])}" r="5.5" fill="var(--accent)" stroke="var(--card)" stroke-width="2"/>`;
+  return s + `</svg>`;
+}
+
+// ---------- Calculs ----------
+const nAns = n => n + (n > 1 ? " ans" : " an");
+const tauxMois = a => Math.pow(1 + a / 100, 1 / 12) - 1;
+
+const PS = .186, PFU = .314;
+function calcule() {
+  const P = val["pc-depart"], M = val["pc-mois"], ans = Math.round(val["pc-ans"]), d = Math.min(val["pc-div"], val["pc-taux"]) / 100, rT = tauxMois(val["pc-taux"]), rP = tauxMois(val["pc-taux"] - d * 100);
+  let pea = P, cto = P, base = P, verse = P, impCto = 0, lignes = ""; const xs = [0], gP = [P], gC = [P], gV = [P];
+  for (let a = 1; a <= ans; a++) {
+    for (let k = 0; k < 12; k++) { pea = pea * (1 + rT) + M; cto = cto * (1 + rP) + M; base += M; verse += M; }
+    const div = cto * d, net = div * (1 - PFU); impCto += div * PFU; cto += net; base += net;
+    const gainP = Math.max(0, pea - verse), taxP = gainP * (a >= 5 ? PS : PFU), netP = pea - taxP;
+    const gainC = Math.max(0, cto - base), netC = cto - gainC * PFU;
+    xs.push(a); gP.push(netP); gC.push(netC); gV.push(verse);
+    lignes += `<tr${a === 5 ? ' class="moi"' : ""}><td>Année ${a}${a === 5 ? " (5 ans)" : ""}</td><td>${eur(verse)}</td><td>${eur(netP)}</td><td>${eur(netC)}</td><td>${eur(impCto + gainC * PFU)}</td><td>${eur(netP - netC)}</td></tr>`;
+  }
+  const netP = gP[ans], netC = gC[ans], ecart = netP - netC;
+  document.getElementById("pc-ecart").textContent = (ecart >= 0 ? "+" : "−") + eur(Math.abs(ecart));
+  document.getElementById("pc-ecart-s").textContent = "après " + nAns(ans) + ", tous impôts payés";
+  document.getElementById("pc-pea").textContent = eur(netP);
+  document.getElementById("pc-pea-s").textContent = ans >= 5 ? "gains taxés à 18,6 % seulement" : "retrait avant 5 ans : taxé à 31,4 %";
+  document.getElementById("pc-cto").textContent = eur(netC);
+  document.getElementById("pc-cto-s").textContent = "dividendes et gains taxés à 31,4 %";
+  let ph = `En versant <b>${eur(verse)}</b> en ${nAns(ans)}, il vous resterait <b>${eur(netP)}</b> sur un PEA contre <b>${eur(netC)}</b> sur un compte-titres, après impôts. `;
+  ph += ans >= 5 ? `Le PEA a deux avantages : après 5 ans, les gains ne supportent que les prélèvements sociaux (18,6 % au lieu de 31,4 %), et les dividendes ne sont pas taxés chaque année, donc ils travaillent en entier.`
+    : `Avant 5 ans, un retrait du PEA est taxé comme un compte-titres (31,4 %) et le plan est fermé. L'avantage du PEA vient surtout de la durée : essayez 5 ans ou plus.`;
+  if (verse > 150000) ph += ` <br><b>Attention :</b> vous dépassez le plafond de 150 000 € de versements sur un PEA. Au-delà, il faudrait verser le reste ailleurs (compte-titres, assurance-vie…).`;
+  document.getElementById("pc-phrase").innerHTML = ph;
+  document.getElementById("pc-tab").innerHTML = lignes;
+  document.getElementById("g-peacto").innerHTML = svgGraphe({ xs, xl: a => a + " an" + (a > 1 ? "s" : ""), yl: court,
+    aires: [{ c: "a-verse", haut: gV, bas: xs.map(() => 0) }], series: [{ v: gC, c: "l-reel" }, { v: gP, c: "l-total" }] });
+}
+
+calcule();
+let lw = innerWidth; addEventListener("resize", () => { if ((innerWidth < 700) !== (lw < 700)) calcule(); lw = innerWidth; });
+</script>
+<script src="theme.js"></script>
+</body>
+</html>
