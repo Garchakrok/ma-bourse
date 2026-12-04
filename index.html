@@ -672,7 +672,7 @@ async function resumeDuJour() {
   try {
     const r = await fetch("resume/jour.json", { cache: "no-cache" }).then(x => x.ok ? x.json() : null);
     if (!r || !r.sujets || !r.sujets.length) return;
-    if ((Date.now() - new Date(r.date + "T07:00:00+01:00")) / 86400000 > 3) return; // trop ancien : on garde les sujets automatiques
+    if ((Date.now() - new Date(r.date + "T07:00:00+01:00")) / 86400000 > 4) return; // trop ancien (4 jours : pas de résumé le week-end) : on garde les sujets automatiques
     const suivre = x => /^à suivre/i.test(x.titre);
     const sujets = r.sujets.filter(x => !suivre(x)).concat(r.sujets.filter(suivre)).slice(0, 3);
     const lien = `resume/${r.date}.html`;
