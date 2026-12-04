@@ -19,7 +19,7 @@
   function ancien() { var t = null; try { t = localStorage.getItem("ma-bourse-theme"); } catch (e) {} return valide(t) ? t : null; }
   function themeDe(p) {
     var a = lireApp(), t = a.themes[p];
-    if (!valide(t) && p === "cours") t = a.themes.accueil; // les cours suivent l'accueil
+    if (!valide(t) && (p === "cours" || p === "mentions-legales" || p === "confidentialite")) t = a.themes.accueil; // les cours et les pages légales suivent l'accueil
     if (!valide(t)) t = ancien() || "doux"; // première visite : thème Doux sur toutes les pages
     return t;
   }

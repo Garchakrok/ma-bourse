@@ -462,3 +462,11 @@ html[data-theme="terminal"] .plages-tous button.on, html[data-theme="neon"] .pla
 html[data-theme="terminal"] .grid .card .mc-choix:hover, html[data-theme="neon"] .grid .card .mc-choix:hover, html[data-theme="vert"] .grid .card .mc-choix:hover, html[data-theme="ocean"] .grid .card .mc-choix:hover { color:#0a0a0b; }
 @media (max-width:700px) { .plages-tous button { padding:6px 9px; font-size:12.5px; } .grid .card.avec-plage .nom { padding-right:80px; } }
 .mc-vide { display:grid; place-items:center; height:100%; color:var(--muted); font-size:12px; text-align:center; padding:0 12px; }
+
+/* Message de secours quand un graphique TradingView ne charge pas (Bourse, Crypto) */
+.tv-secours { height:100%; min-height:120px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; padding:18px; text-align:center; color:var(--muted); font-size:14px; line-height:1.5; }
+.tv-secours b { color:var(--text); font-size:15px; }
+.tv-secours button { margin-top:4px; background:none; border:1px solid var(--accent); color:var(--accent); font:inherit; font-weight:700; padding:7px 16px; border-radius:12px; cursor:pointer; }
+.tv-secours button:hover { background:color-mix(in srgb, var(--accent) 12%, transparent); }
+.tv-secours.petit { min-height:0; flex-direction:row; padding:8px 12px; font-size:13px; }
+.tv-secours.petit b { font-size:13px; } .tv-secours.petit button { margin:0; padding:3px 12px; }

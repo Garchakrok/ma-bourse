@@ -10,62 +10,91 @@
 <meta property="og:type" content="website"><meta property="og:site_name" content="Ma Petite Bourse"><meta property="og:title" content="Confidentialité · Ma Petite Bourse"><meta property="og:description" content="Quelles données Ma Petite Bourse utilise, où elles sont enregistrées et comment les supprimer."><meta property="og:url" content="https://www.mapetitebourse.fr/confidentialite.html"><meta property="og:image" content="https://www.mapetitebourse.fr/apercu-partage.png"><meta property="og:locale" content="fr_FR"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml"><link rel="icon" href="favicon.ico?v=2" sizes="any"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=2"><meta name="theme-color" content="#0a0a0b">
 <!-- /seo -->
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root { --text:#ededed; --muted:#9b9ba1; --faint:#6b6b72; --accent:#f5a524; --border:rgba(255,255,255,.08); }
+  :root { --bg:#0a0a0b; --card:#111113; --text:#ededed; --muted:#9b9ba1; --faint:#6b6b72; --accent:#f5a524; --border:rgba(255,255,255,.08); --radius:6px; }
   * { box-sizing:border-box; }
-  body { margin:0; font-family:"Inter", system-ui, sans-serif; color:var(--text); background:#0a0a0b; -webkit-font-smoothing:antialiased; line-height:1.65; }
-  header { display:flex; align-items:center; justify-content:space-between; padding:18px 32px; border-bottom:1px solid var(--border); }
-  .logo { display:flex; align-items:center; gap:10px; font-weight:800; font-size:18px; color:var(--text); text-decoration:none; }
-  .logo i { width:30px; height:30px; border-radius:4px; background:var(--accent); color:#0a0a0b; display:grid; place-items:center; font-style:normal; font-size:13px; }
-  main { max-width:760px; margin:0 auto; padding:32px 24px 80px; }
-  h1 { font-size:30px; letter-spacing:-.02em; margin:0 0 6px; }
-  h2 { font-size:17px; margin:32px 0 6px; }
-  p, li { color:var(--muted); font-size:15px; } b { color:var(--text); }
-  .maj { color:var(--faint); font-size:13px; }
-  .a-completer { color:var(--accent); }
-  @media (max-width:700px){ header { padding:14px 16px; } main { padding:24px 16px 60px; } }
+  body { margin:0; font-family:"Plus Jakarta Sans", "Inter", system-ui, sans-serif; color:var(--text); background:var(--bg); -webkit-font-smoothing:antialiased; line-height:1.65; }
+  .topbar { position:sticky; top:0; z-index:50; backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-bottom:1px solid var(--border); }
+  .topbar .in { max-width:1500px; margin:0 auto; padding:14px 32px; display:flex; align-items:center; gap:28px; }
+  .logo { display:flex; align-items:center; gap:10px; font-weight:800; font-size:19px; letter-spacing:-.02em; white-space:nowrap; color:var(--text); text-decoration:none; }
+  .logo .logo-mpb { width:38px; height:38px; }
+  nav { display:flex; gap:4px; flex:1; overflow-x:auto; }
+  .switch { display:flex; padding:3px; white-space:nowrap; flex:none; border-radius:14px; }
+  .switch a { color:var(--muted); text-decoration:none; font-weight:600; padding:5px 11px; border-radius:10px; }
+  .date { color:var(--muted); white-space:nowrap; }
+  main { max-width:820px; margin:0 auto; padding:34px 24px 80px; }
+  h1 { font-size:34px; font-weight:800; letter-spacing:-.025em; margin:0 0 4px; }
+  .maj { color:var(--faint); font-size:13px; margin:0 0 22px; }
+  .bloc { background:var(--card); border:1px solid var(--border); border-radius:22px; padding:22px 26px; margin:0 0 14px; }
+  html[data-theme="clair"] .bloc, html[data-theme="doux"] .bloc { border-color:transparent; box-shadow:0 1px 2px rgba(40,30,10,.04), 0 8px 24px rgba(40,30,10,.05); }
+  h2 { font-size:19px; font-weight:800; letter-spacing:-.01em; margin:0 0 6px; }
+  p, li { color:var(--muted); font-size:15px; } p:last-child, ul:last-child { margin-bottom:0; } b { color:var(--text); }
+  main a { color:var(--accent); }
+  .pied { color:var(--faint); font-size:13.5px; margin-top:26px; } .pied a { color:inherit; }
+  @media (min-width:701px) and (max-width:1640px) { .topbar .date { display:none; } .topbar .in { gap:18px; } }
+  @media (max-width:700px){ .topbar .in { padding:10px 16px; gap:12px; flex-wrap:wrap; } .date { display:none; } main { padding:22px 14px 60px; } h1 { font-size:27px; } .bloc { padding:18px; border-radius:18px; } }
 </style>
+<script src="compte-config.js"></script>
+<script src="compte.js"></script>
 <link rel="stylesheet" href="theme.css">
-<script>try { var a = JSON.parse(localStorage.getItem("ma-bourse-apparence")) || {}, t = (a.themes && a.themes.accueil) || localStorage.getItem("ma-bourse-theme"); if (!/^(doux|terminal|neon|clair|ocean|vert)$/.test(t || "")) t = "doux"; document.documentElement.setAttribute("data-theme", t); } catch (e) { document.documentElement.setAttribute("data-theme", "doux"); }</script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body class="page-texte">
-<header><a class="logo" href="index.html"><svg class="logo-mpb" viewBox="0 0 100 100" width="36" height="36" aria-hidden="true"><defs><clipPath id="mpb-c"><circle cx="50" cy="50" r="40"/></clipPath></defs><circle cx="50" cy="50" r="40" style="fill:var(--l-fond)"/><g clip-path="url(#mpb-c)" style="stroke:var(--l-anneau)" stroke-opacity=".22" stroke-width="1"><path d="M10 20H90M10 30H90M10 40H90M10 50H90M10 60H90M10 70H90M10 80H90M20 10V90M30 10V90M40 10V90M50 10V90M60 10V90M70 10V90M80 10V90"/></g><circle cx="50" cy="50" r="40" fill="none" style="stroke:var(--l-anneau)" stroke-width="5"/><path d="M14 86 L38 60 L50 68 L81 25" fill="none" style="stroke:var(--l-fleche)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M93 8 L66 17 L86 37 Z" style="fill:var(--l-fleche)" stroke-linejoin="round"/><text x="50" y="59" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-weight="800" font-size="27" style="fill:var(--l-texte);stroke:var(--l-fond)" stroke-width="5" paint-order="stroke" letter-spacing="-.5">MPB</text></svg>Ma Petite Bourse</a><div class="date"></div></header>
+<div class="topbar"><div class="in">
+  <a class="logo" href="index.html" title="Retour à l'accueil"><svg class="logo-mpb" viewBox="0 0 100 100" width="36" height="36" aria-hidden="true"><defs><clipPath id="mpb-c"><circle cx="50" cy="50" r="40"/></clipPath></defs><circle cx="50" cy="50" r="40" style="fill:var(--l-fond)"/><g clip-path="url(#mpb-c)" style="stroke:var(--l-anneau)" stroke-opacity=".22" stroke-width="1"><path d="M10 20H90M10 30H90M10 40H90M10 50H90M10 60H90M10 70H90M10 80H90M20 10V90M30 10V90M40 10V90M50 10V90M60 10V90M70 10V90M80 10V90"/></g><circle cx="50" cy="50" r="40" fill="none" style="stroke:var(--l-anneau)" stroke-width="5"/><path d="M14 86 L38 60 L50 68 L81 25" fill="none" style="stroke:var(--l-fleche)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M93 8 L66 17 L86 37 Z" style="fill:var(--l-fleche)" stroke-linejoin="round"/><text x="50" y="59" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-weight="800" font-size="27" style="fill:var(--l-texte);stroke:var(--l-fond)" stroke-width="5" paint-order="stroke" letter-spacing="-.5">MPB</text></svg>Ma Petite Bourse</a>
+  <nav></nav>
+  <div class="switch"><a href="index.html">Accueil</a><a href="bourse.html">Bourse</a><a href="crypto.html">Crypto</a><a href="portefeuille.html">Portefeuille</a><a href="macro.html">Macro</a><a href="cours/">Cours</a><a href="simulateur.html">Simulateur</a><a href="classement.html">🏆 Classement</a><a href="forum.html">💬 Forum</a></div>
+  <div class="date" id="date"></div>
+</div></div>
 <main>
-  <h1>Confidentialité</h1>
-  <p class="maj">Dernière mise à jour : 2 décembre 2026</p>
+  <div class="intro">
+    <h1>Confidentialité</h1>
+    <p class="maj">Dernière mise à jour : 4 décembre 2026</p>
+  </div>
 
-  <h2>Ce que le site enregistre</h2>
-  <p>Sans connexion, rien n'est envoyé : vos données restent dans votre navigateur. Si vous vous connectez avec Google, le site enregistre en ligne :</p>
-  <ul>
-    <li><b>Votre identité Google</b> : nom, adresse e-mail et photo de profil, fournis par Google lors de la connexion ;</li>
-    <li><b>Vos données de suivi</b> : les lignes de votre portefeuille (valeur, quantité, prix d'achat, compte), vos objectifs de prix, vos achats et ventes notés, le montant de liquidités indiqué, votre liste de valeurs suivies et vos réglages d'apparence.</li>
-  </ul>
-
-  <h2>Le classement et le forum (facultatifs)</h2>
-  <p>Ces deux espaces sont réservés aux membres connectés, et vous seul décidez d'y participer :</p>
-  <ul>
-    <li><b>Classement</b> : seulement si vous cliquez sur « Participer ». Les autres membres connectés voient votre <b>pseudo</b> et vos <b>performances en pourcentage</b> (ce mois-ci, depuis janvier), jamais vos montants, vos lignes ni votre identité Google. « Me retirer » efface immédiatement votre place.</li>
-    <li><b>Forum</b> : les membres connectés voient votre <b>pseudo</b> et les messages que vous publiez, jamais votre nom ni votre e-mail. Vous pouvez supprimer vos messages à tout moment. Les messages signalés sont relus, et ceux qui ne respectent pas les règles sont retirés.</li>
-  </ul>
-  <p>Ces données servent uniquement à faire fonctionner ces espaces, sur la base de votre consentement, que vous pouvez retirer à tout moment.</p>
-
-  <h2>Pourquoi</h2>
-  <p>Uniquement pour vous permettre de retrouver vos données sur tous vos appareils. Elles ne sont ni vendues, ni partagées, ni utilisées à des fins publicitaires, et aucun outil de mesure d'audience n'est utilisé.</p>
-
-  <h2>Où sont-elles stockées</h2>
-  <p>Chez Google Firebase (Authentication et Cloud Firestore), avec une base de données située en Europe. Des règles de sécurité font que <b>chaque utilisateur ne peut lire et modifier que ses propres données</b>. Seuls le pseudo et les pourcentages du classement, et les messages du forum, sont visibles par les autres membres connectés.</p>
-
-  <h2>Combien de temps</h2>
-  <p>Tant que votre compte existe. Vous pouvez le supprimer à tout moment : menu du compte (votre photo en haut à droite) › <b>Supprimer mon compte et mes données</b>. La suppression est immédiate et définitive, et retire aussi votre place au classement. Vos messages du forum se suppriment un par un depuis le forum, ou sur simple demande par e-mail.</p>
-
-  <h2>Vos droits</h2>
-  <p>Conformément au RGPD, vous pouvez accéder à vos données, les corriger, les exporter (bouton « Sauvegarder » de la page Portefeuille) ou les supprimer. Pour toute question : <a href="mailto:mapetitebourse.contact@gmail.com" style="color:var(--accent)">mapetitebourse.contact@gmail.com</a>. Vous pouvez aussi saisir la CNIL (cnil.fr).</p>
-
-  <h2>Avertissement</h2>
-  <p>Ce site est un outil personnel de suivi, fourni à titre d'information uniquement. Il ne constitue pas un conseil en investissement. Le classement est un jeu entre membres et les messages du forum sont des avis personnels : ni l'un ni l'autre n'est une recommandation. Les cours affichés proviennent de TradingView et peuvent différer de ceux de votre courtier.</p>
-  <p class="maj" style="margin-top:36px"><a href="mentions-legales.html" style="color:inherit">Mentions légales</a> · <a href="index.html" style="color:inherit">Retour à l'accueil</a></p>
+  <section class="bloc">
+    <h2>Ce que le site enregistre</h2>
+    <p>Sans connexion, rien n'est envoyé : vos données restent dans votre navigateur. Si vous vous connectez avec Google, le site enregistre en ligne :</p>
+    <ul>
+      <li><b>Votre identité Google</b> : nom, adresse e-mail et photo de profil, fournis par Google lors de la connexion ;</li>
+      <li><b>Vos données de suivi</b> : les lignes de votre portefeuille (valeur, quantité, prix d'achat, compte), vos objectifs de prix, vos achats et ventes notés, le montant de liquidités indiqué, votre liste de valeurs suivies et vos réglages d'apparence.</li>
+    </ul>
+  </section>
+  <section class="bloc">
+    <h2>Le classement et le forum (facultatifs)</h2>
+    <p>Ces deux espaces sont réservés aux membres connectés, et vous seul décidez d'y participer :</p>
+    <ul>
+      <li><b>Classement</b> : seulement si vous cliquez sur « Participer ». Les autres membres connectés voient votre <b>pseudo</b> et vos <b>performances en pourcentage</b> (ce mois-ci, depuis janvier), jamais vos montants, vos lignes ni votre identité Google. « Me retirer » efface immédiatement votre place.</li>
+      <li><b>Forum</b> : les membres connectés voient votre <b>pseudo</b> et les messages que vous publiez, jamais votre nom ni votre e-mail. Vous pouvez supprimer vos messages à tout moment. Les messages signalés sont relus, et ceux qui ne respectent pas les règles sont retirés.</li>
+    </ul>
+    <p>Ces données servent uniquement à faire fonctionner ces espaces, sur la base de votre consentement, que vous pouvez retirer à tout moment.</p>
+  </section>
+  <section class="bloc">
+    <h2>Pourquoi</h2>
+    <p>Uniquement pour vous permettre de retrouver vos données sur tous vos appareils. Elles ne sont ni vendues, ni partagées, ni utilisées à des fins publicitaires.</p>
+    <p><b>Mesure d'audience</b> : le site compte les pages vues avec Vercel Analytics, sans cookie et sans donnée permettant de vous identifier (pas d'adresse IP conservée). Ces chiffres sont anonymes et servent seulement à savoir quelles pages sont lues.</p>
+  </section>
+  <section class="bloc">
+    <h2>Où sont-elles stockées</h2>
+    <p>Chez Google Firebase (Authentication et Cloud Firestore), avec une base de données située en Europe. Des règles de sécurité font que <b>chaque utilisateur ne peut lire et modifier que ses propres données</b>. Seuls le pseudo et les pourcentages du classement, et les messages du forum, sont visibles par les autres membres connectés.</p>
+  </section>
+  <section class="bloc">
+    <h2>Combien de temps</h2>
+    <p>Tant que votre compte existe. Vous pouvez le supprimer à tout moment : menu du compte (votre photo en haut à droite) › <b>Supprimer mon compte et mes données</b>. La suppression est immédiate et définitive, et retire aussi votre place au classement. Vos messages du forum se suppriment un par un depuis le forum, ou sur simple demande par e-mail.</p>
+  </section>
+  <section class="bloc">
+    <h2>Vos droits</h2>
+    <p>Conformément au RGPD, vous pouvez accéder à vos données, les corriger, les exporter (bouton « Sauvegarder » de la page Portefeuille) ou les supprimer. Pour toute question : <a href="mailto:mapetitebourse.contact@gmail.com">mapetitebourse.contact@gmail.com</a>. Vous pouvez aussi saisir la CNIL (cnil.fr).</p>
+  </section>
+  <section class="bloc">
+    <h2>Avertissement</h2>
+    <p>Ce site est un outil personnel de suivi, fourni à titre d'information uniquement. Il ne constitue pas un conseil en investissement. Le classement est un jeu entre membres et les messages du forum sont des avis personnels : ni l'un ni l'autre n'est une recommandation. Les cours affichés proviennent de TradingView et peuvent différer de ceux de votre courtier.</p>
+  </section>
+  <p class="pied"><a href="mentions-legales.html">Mentions légales</a> · <a href="index.html">Retour à l'accueil</a></p>
 </main>
+<script>document.getElementById("date").textContent = new Date().toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" }).replace(/^./, c => c.toUpperCase());</script>
+<script src="theme.js"></script>
 </body>
 </html>
