@@ -78,6 +78,9 @@
   th { color:var(--faint); font:500 11.5px var(--mono); text-transform:uppercase; letter-spacing:.05em; }
   td { font-family:var(--mono); } th:first-child, td:first-child { text-align:left; }
   .avert { font-size:12px; color:var(--faint); line-height:1.5; }
+  .partager { align-self:flex-start; background:none; border:1px solid var(--accent); color:var(--accent); font:600 13px var(--mono); padding:9px 14px; border-radius:5px; cursor:pointer; }
+  .partager:hover { background:color-mix(in srgb, var(--accent) 12%, transparent); }
+  .partager-lien { width:100%; background:none; border:1px solid var(--border); color:var(--text); font:500 12px var(--mono); padding:8px; border-radius:5px; }
 
   .autres { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin:0 0 18px; font-size:13px; }
   .autres span { color:var(--faint); font:600 11px var(--mono); text-transform:uppercase; letter-spacing:.07em; margin-right:4px; }
@@ -159,7 +162,7 @@ const val = {};
 document.querySelectorAll(".champ").forEach(c => {
   const id = c.dataset.id, d = c.dataset;
   let v = +d.val; try { const m = localStorage.getItem("sim-" + id); if (m !== null && m !== "" && !isNaN(+m)) v = Math.min(d.u === "€" ? +d.max * 100 : +d.max, Math.max(+d.min, +m)); } catch (e) {}
-  const q = new URLSearchParams(location.search).get(id.replace(/^[a-z]+-/, "")); if (q !== null && q !== "" && !isNaN(+q)) v = Math.min(d.u === "€" ? +d.max * 100 : +d.max, Math.max(+d.min, +q));
+  const sp = new URLSearchParams(location.search), q = sp.has(id) ? sp.get(id) : sp.get(id.replace(/^[a-z]+-/, "")); if (q !== null && q !== "" && !isNaN(+q)) v = Math.min(d.u === "€" ? +d.max * 100 : +d.max, Math.max(+d.min, +q));
   c.insertAdjacentHTML("beforeend", `<div class="saisie"><input type="range" min="${d.min}" max="${d.max}" step="${d.pas}" value="${v}" aria-label="${c.querySelector("label").firstChild.textContent.trim()}"><span class="nb"><input type="number" inputmode="decimal" min="${d.min}" step="${d.pas}" value="${v}" aria-label="${c.querySelector("label").firstChild.textContent.trim()} (${d.u})"><span>${d.u}</span></span></div>`);
   const r = c.querySelector("input[type=range]"), n = c.querySelector("input[type=number]");
   val[id] = v;
@@ -186,6 +189,23 @@ function svgGraphe({ xs, series, aires, y0 = 0, xl, yl, point }) {
   if (point) s += `<circle cx="${X(point[0])}" cy="${Y(point[1])}" r="5.5" fill="var(--accent)" stroke="var(--card)" stroke-width="2"/>`;
   return s + `</svg>`;
 }
+
+// ---------- Partager mon résultat : un lien avec les chiffres déjà remplis ----------
+document.querySelectorAll(".resultats").forEach(res => {
+  const b = document.createElement("button"), txt = "🔗 Partager mon résultat"; b.type = "button"; b.className = "partager"; b.textContent = txt;
+  b.onclick = async () => {
+    const zone = res.closest(".vue") || document, ids = [...zone.querySelectorAll(".champ")].map(c => c.dataset.id);
+    const court = id => id.replace(/^[a-z]+-/, ""), cs = [...document.querySelectorAll(".champ")].map(c => court(c.dataset.id)), dbl = cs.some((x, i) => cs.indexOf(x) !== i);
+    const u = new URL(location.origin + location.pathname); ids.forEach(id => u.searchParams.set(dbl ? id : court(id), val[id]));
+    const lien = u.toString() + location.hash;
+    if (navigator.share && matchMedia("(pointer:coarse)").matches) { try { await navigator.share({ title: document.title, url: lien }); } catch (e) {} return; }
+    try { await navigator.clipboard.writeText(lien); b.textContent = "✓ Lien copié : collez-le où vous voulez"; }
+    catch (e) { const i = document.createElement("input"); i.className = "partager-lien"; i.readOnly = true; i.value = lien; b.after(i); i.select(); b.textContent = "Copiez ce lien :"; }
+    setTimeout(() => { b.textContent = txt; }, 4000);
+  };
+  res.appendChild(b);
+});
+
 
 // ---------- Calculs ----------
 const nAns = n => n + (n > 1 ? " ans" : " an");

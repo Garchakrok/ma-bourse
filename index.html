@@ -170,6 +170,11 @@
   .vide { color:var(--doux); font-size:14px; }
   #l-pf { display:block; }
   .ajouter { display:block; margin-top:14px; border:2px dashed var(--trait); border-radius:14px; padding:12px; text-align:center; font-weight:700; font-size:14px; color:var(--accent-f); }
+  .calc-liens { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap:12px; }
+  .carte.mini { padding:16px 18px; }
+  .carte.mini .nom { font-size:16.5px; margin-top:0; }
+  .carte.mini .desc { font-size:13.5px; }
+  @media (max-width:700px) { .calc-liens { grid-template-columns:1fr 1fr; gap:10px; } .carte.mini { display:flex; padding:14px; border-radius:16px; } .carte.mini .nom { font-size:15px; } .carte.mini .desc { font-size:12.5px; } }
   .grosnb { font-size:30px; font-weight:800; margin-top:8px; color:var(--accent-f); font-variant-numeric:tabular-nums; }
   .petit { font-size:13px; color:var(--doux); margin-top:2px; }
   .carte .suite { margin-top:auto; padding-top:14px; font-weight:700; font-size:14px; color:var(--accent-f); }
@@ -491,6 +496,17 @@
       <span class="suite">Faire mon calcul →</span>
     </a>
   </div>
+
+  <section class="calculs" aria-labelledby="calc-titre">
+    <div class="tete-section"><h2 id="calc-titre">Faites vos calculs</h2><span class="info">Gratuit, sans inscription, à jour des règles 2026.</span></div>
+    <div class="calc-liens">
+      <a class="carte mini" href="simulateur-credit-immobilier.html"><span class="nom">Crédit immobilier</span><span class="desc">Ma mensualité, le coût total, mon taux d'endettement.</span></a>
+      <a class="carte mini" href="tableau-mensualites-credit-immobilier.html"><span class="nom">Combien emprunter&nbsp;?</span><span class="desc">Mensualités et salaire nécessaire, de 50 000 à 500 000 €.</span></a>
+      <a class="carte mini" href="simulateur-pea-cto.html"><span class="nom">PEA ou compte-titres&nbsp;?</span><span class="desc">Ce qu'il me reste après impôts, selon la durée.</span></a>
+      <a class="carte mini" href="flat-tax-2026.html"><span class="nom">Flat tax 2026</span><span class="desc">31,4 % : combien d'impôt sur mes gains.</span></a>
+      <a class="carte mini" href="simulateur-frais.html"><span class="nom">Le coût des frais</span><span class="desc">0,2 % ou 2 % par an : la différence sur 20 ans.</span></a>
+    </div>
+  </section>
 
   <section class="avantages bloc" id="avantages" aria-labelledby="av-titre">
     <div class="haut">
