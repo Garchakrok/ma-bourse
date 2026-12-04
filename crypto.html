@@ -290,6 +290,14 @@ function widget(cible, nom, config) {
   const s = document.createElement("script"); s.src = "https://s3.tradingview.com/external-embedding/embed-widget-" + nom + ".js"; s.async = true;
   s.innerHTML = JSON.stringify(Object.assign({ locale: "fr", colorTheme: window.TV_THEME || "dark", isTransparent: true }, config));
   box.appendChild(s); cible.appendChild(box);
+  // Si TradingView ne répond pas (lent, bloqué par un bloqueur de pub…), on le dit clairement
+  const echec = () => {
+    if (!box.isConnected || box.querySelector("iframe")) return;
+    const petit = nom === "ticker-tape";
+    box.innerHTML = `<div class="tv-secours${petit ? " petit" : ""}"><b>${petit ? "Bandeau des cours indisponible." : "Ce graphique TradingView ne s'affiche pas."}</b>${petit ? "" : "<span>Le service est peut-être lent, ou bloqué par un bloqueur de publicité ou par le réseau.</span>"}<button type="button">Réessayer</button></div>`;
+    box.querySelector("button").onclick = () => widget(cible, nom, config);
+  };
+  s.onerror = echec; setTimeout(echec, 15000);
 }
 
 widget(document.getElementById("bandeau"), "ticker-tape", { symbols: CRYPTOS.map(c => ({ proName: c.tv, title: c.nom })), showSymbolLogo: true, displayMode: "adaptive" });
