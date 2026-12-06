@@ -294,6 +294,51 @@
   .barre-theme .lab.accroche { color:var(--accent-f); font-weight:800; }
   html.cahier .barre-theme .lab.accroche { font-family:"Caveat", cursive; font-size:22px; font-weight:700; color:var(--crayon); }
   .tout-perso { margin-left:6px; font-size:14px; font-weight:700; text-decoration:none; color:var(--accent-f); padding:8px 10px; border-radius:10px; border:1px solid var(--trait); background:var(--carte); }
+  /* Bouton « Se connecter avec Google » sous le badge (téléphone et PC) et son panneau d'avantages */
+  .appel-google { display:flex; align-items:center; gap:12px; width:100%; margin:14px 0 4px; padding:12px 16px; text-align:left; cursor:pointer; font-family:inherit; color:var(--encre);
+    background:var(--pale); border:2px solid var(--accent); border-radius:18px; box-shadow:0 4px 14px color-mix(in srgb, var(--accent) 22%, transparent); animation:appel-g 2.4s ease-in-out 1s 2; }
+  .appel-google svg { width:30px; height:30px; flex:none; background:#fff; border-radius:50%; padding:4px; box-sizing:content-box; }
+  .appel-google span { display:flex; flex-direction:column; flex:1; }
+  .appel-google b { font-size:16px; } .appel-google small { font-size:13px; color:var(--doux); font-weight:600; margin-top:2px; }
+  .appel-google i { font-style:normal; font-weight:800; font-size:20px; color:var(--accent-f); }
+  .appel-google.connecte { display:none; }
+  @keyframes appel-g { 0%, 100% { transform:scale(1); } 50% { transform:scale(1.03); } }
+  @media (prefers-reduced-motion:reduce) { .appel-google { animation:none; } }
+  .panneau-google:not([hidden]) { display:block; position:fixed; left:12px; right:12px; bottom:calc(82px + env(safe-area-inset-bottom)); z-index:90; max-height:calc(100vh - 120px); overflow:auto;
+    background:var(--carte); color:var(--encre); border:1px solid var(--trait); border-radius:22px; padding:18px; box-shadow:0 16px 40px rgba(0,0,0,.25); }
+  .panneau-google .pg-tete { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; }
+  .panneau-google h2 { margin:0; font-size:18px; }
+  .panneau-google .pg-fermer { background:none; border:0; color:var(--doux); font-size:26px; line-height:1; padding:0 4px; cursor:pointer; min-height:0; }
+  .panneau-google ul { margin:10px 0 14px; padding-left:18px; color:var(--doux); font-size:14.5px; line-height:1.5; }
+  .panneau-google li b { color:var(--encre); }
+  .panneau-google .bouton { width:100%; }
+  @media (min-width:701px) {
+    .appel-google { display:inline-flex; width:auto; max-width:460px; margin:14px 0 2px; }
+    .panneau-google:not([hidden]) { left:auto; right:24px; bottom:24px; width:400px; }
+  }
+  /* ===== Téléphone : les réglages restent sur la page, en petit liseré discret ; « Pourquoi se connecter avec Google ? » passe dans une bulle ===== */
+  .bulle-google, .panneau-google { display:none; }
+  @media (max-width:700px) {
+    #ambiance { flex-wrap:nowrap; justify-content:flex-start; gap:4px; margin:0 0 10px; padding:4px 2px 6px; border-bottom:1px solid var(--trait); font-size:12.5px; opacity:.85; overflow-x:auto; scrollbar-width:none; }
+    #ambiance::-webkit-scrollbar { display:none; }
+    #ambiance .lab.accroche { display:none; }
+    #ambiance .themes { gap:0; flex-wrap:nowrap; flex:none; }
+    #ambiance .themes button { width:26px; height:26px; border-width:1.5px; }
+    #ambiance .rond { width:16px; height:16px; }
+    #ambiance .sep { height:16px; margin:0 2px; }
+    #ambiance .cahier-bascule { min-height:26px; gap:5px; font-size:12.5px; padding:0 2px; flex:none; }
+    #ambiance .cahier-bascule .interr { width:28px; height:16px; }
+    #ambiance .cahier-bascule .interr i { width:12px; height:12px; }
+    #ambiance .cahier-bascule[aria-checked="true"] .interr i { left:14px; }
+    #ambiance .tout-perso { margin-left:auto; border:0; background:none; padding:4px 2px; font-size:12.5px; white-space:nowrap; flex:none; }
+    #ambiance .tout-perso { font-size:0; } #ambiance .tout-perso::after { content:"Personnaliser →"; font-size:12.5px; }
+    #avantages { display:none !important; }
+    .bulle-google { display:grid; place-items:center; position:fixed; right:16px; bottom:calc(18px + env(safe-area-inset-bottom)); z-index:90; width:52px; height:52px; padding:0; border:1px solid var(--trait); border-radius:50%;
+      background:var(--carte); box-shadow:0 6px 20px rgba(0,0,0,.2); cursor:pointer; }
+    .bulle-google svg { width:24px; height:24px; }
+    .bulle-google[aria-expanded="true"] { box-shadow:0 0 0 4px color-mix(in srgb, var(--accent) 30%, transparent), 0 6px 20px rgba(0,0,0,.2); }
+    .bulle-google.connecte { display:none; }
+  }
   .tout-perso:hover { background:var(--pale); color:var(--encre); }
   .surligne-doux { color:var(--encre); font-weight:700; }
   html.cahier .surligne-doux { background:linear-gradient(transparent 60%, var(--surligneur) 60%, var(--surligneur) 90%, transparent 90%); }
@@ -337,6 +382,7 @@
   html.cahier .resume-col .sujet .num i { font-size:18px; }
   .resume-col .sujet h3 { font-size:16.5px; margin-top:8px; }
   .resume-col .sujet p { font-size:14px; line-height:1.5; margin-top:4px; }
+  .resume-col .sujet p.coupe { display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical; overflow:hidden; }
   .resume-col .sujet a.suite { font-size:13.5px; padding-top:6px; }
   .haut + .tete-section { margin-top:32px; }
   @media (max-width:1000px) { .haut { grid-template-columns:1fr; } .haut .mot { grid-template-columns:1fr; } .haut .mot .lire { grid-column:1; grid-row:auto; justify-self:start; margin-top:10px; } }
@@ -410,6 +456,10 @@
   <section class="une bloc">
     <div class="texte">
       <span class="badge">Gratuit · en français · sans jargon · à votre goût</span>
+      <button type="button" class="appel-google" id="appel-google" aria-controls="panneau-google">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
+        <span><b>Se connecter avec Google</b><small>et profiter de tous les avantages du site</small></span><i aria-hidden="true">→</i>
+      </button>
       <h1>Suivez vos placements et <span class="surligne">comprenez enfin</span> ce qui les fait bouger.</h1>
       <p class="chapeau">Bourse, crypto et macro au même endroit, avec des mini-cours de 2 minutes pour comprendre. Et un site que vous réglez <span class="surligne-doux">à votre goût</span>, page par page.</p>
       <div class="actions">
@@ -545,6 +595,18 @@
     </svg>
   </div>
 </main>
+<button type="button" class="bulle-google" id="bulle-google" aria-expanded="false" aria-controls="panneau-google" aria-label="Pourquoi se connecter avec Google ?">
+  <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
+</button>
+<div class="panneau-google" id="panneau-google" role="dialog" aria-labelledby="pg-titre" hidden>
+  <div class="pg-tete"><h2 id="pg-titre">Pourquoi se connecter avec Google ?</h2><button type="button" class="pg-fermer" id="pg-fermer" aria-label="Fermer">×</button></div>
+  <ul>
+    <li><b>Vos données sur tous vos écrans</b> : le même portefeuille sur ordinateur, téléphone et tablette.</li>
+    <li><b>Rien ne se perd</b> : portefeuille, valeurs suivies et réglages sont sauvegardés en ligne.</li>
+    <li><b>Vous gardez la main</b> : déconnexion ou suppression de vos données en un clic.</li>
+  </ul>
+  <button type="button" class="bouton plein" id="pg-connexion">Se connecter avec Google</button>
+</div>
 
 <div class="fen-choix" id="fen-choix" role="dialog" aria-modal="true" aria-labelledby="fc-titre">
   <div class="fc-boite">
@@ -620,6 +682,7 @@ const SUJETS_MACRO = [
     texte: (v, c) => `1 euro vaut <b>${nf(v, 4)} $</b> (${pct(c)}). Un euro plus fort rend les produits américains moins chers pour nous, mais complique la vie des exportateurs européens.` }
 ];
 function sujetMacro() {
+  if (!$("r2-titre")) return; // le résumé du jour a pris la place
   const dispo = SUJETS_MACRO.filter(s => macroVals[s.s]);
   if (!dispo.length) { $("r2-titre").textContent = "Les chiffres macro arrivent"; $("r2-texte").textContent = "Les données ne sont pas disponibles pour le moment. Réessayez dans quelques minutes."; return; }
   const s = dispo.sort((a, b) => Math.abs(macroVals[b.s][1]) - Math.abs(macroVals[a.s][1]))[0], [v, c] = macroVals[s.s];
@@ -632,9 +695,11 @@ function sujetMacro() {
 const GRANDES = [["LVMH", "EURONEXT:MC"], ["TotalEnergies", "EURONEXT:TTE"], ["Airbus", "EURONEXT:AIR"], ["L'Oréal", "EURONEXT:OR"], ["Sanofi", "EURONEXT:SAN"], ["BNP Paribas", "EURONEXT:BNP"], ["Hermès", "EURONEXT:RMS"], ["Schneider", "EURONEXT:SU"],
   ["Apple", "NASDAQ:AAPL"], ["Microsoft", "NASDAQ:MSFT"], ["Nvidia", "NASDAQ:NVDA"], ["Amazon", "NASDAQ:AMZN"], ["Alphabet", "NASDAQ:GOOGL"], ["Meta", "NASDAQ:META"], ["Tesla", "NASDAQ:TSLA"]];
 async function sujetBourse() {
+  if (!$("r1-titre")) return; // le résumé du jour a pris la place
   const pf = lirePf().filter(l => l.tv && l.type !== "crypto");
   const liste = GRANDES.concat(pf.filter(l => !GRANDES.some(g => g[1] === l.tv)).map(l => [l.nom, l.tv]));
   const d = await scan("global", ["EURONEXT:PX1", "SP:SPX"].concat(liste.map(x => x[1])), ["close", "change", "earnings_release_next_date"]);
+  if (!$("r1-titre")) return;
   const cac = d["EURONEXT:PX1"], spx = d["SP:SPX"];
   if (!cac) { $("r1-titre").textContent = "Les cours arrivent"; $("r1-texte").textContent = "Les données ne sont pas disponibles pour le moment. Réessayez dans quelques minutes."; }
   else {
@@ -678,7 +743,26 @@ function portefeuille() {
 // ---------- Carte simulateur ----------
 (function () { const r = Math.pow(1.05, 1 / 12) - 1; $("simu-nb").textContent = nf(100 * (Math.pow(1 + r, 240) - 1) / r, 0) + " €"; })();
 
-motDuJour(); marches(); macro(); sujetBourse(); portefeuille();
+
+// ---------- Résumé du matin : les sujets de la veille (resume/jour.json), sinon les sujets automatiques ----------
+async function resumeDuJour() {
+  try {
+    const r = await fetch("resume/jour.json", { cache: "no-cache" }).then(x => x.ok ? x.json() : null);
+    if (!r || !r.sujets || !r.sujets.length) return;
+    if ((Date.now() - new Date(r.date + "T07:00:00+01:00")) / 86400000 > 4) return; // trop ancien (4 jours : pas de résumé le week-end) : on garde les sujets automatiques
+    const suivre = x => /^à suivre/i.test(x.titre);
+    const sujets = r.sujets.filter(x => !suivre(x)).concat(r.sujets.filter(suivre)).slice(0, 3);
+    const lien = `resume/${r.date}.html`;
+    $("resume-info").textContent = "Ce qui s'est passé hier · trois points, deux minutes de lecture.";
+    document.querySelector("#bloc-resume .resume").innerHTML = sujets.map((x, i) => `<article class="sujet">
+      <div class="num"><i>${i + 1}</i>${suivre(x) ? "Aujourd'hui" : "Hier"}</div>
+      <h3>${x.titre}</h3>
+      <p class="coupe">${x.texte || (x.liste || []).join(" ")}</p>
+      <a class="suite" href="${x.cours && x.cours[0] && !suivre(x) && i > 0 ? "cours/" + x.cours[0][0] + ".html" : lien}">${x.cours && x.cours[0] && !suivre(x) && i > 0 ? "Comprendre : " + esc(x.cours[0][1]) + " →" : "Lire le résumé complet →"}</a>
+    </article>`).join("");
+  } catch (e) {}
+}
+resumeDuJour().finally(() => { motDuJour(); marches(); macro(); sujetBourse(); portefeuille(); });
 setInterval(() => { marches(); macro(); }, 60000);
 
 // ---------- Compte Google ----------
@@ -690,6 +774,22 @@ function etatCompte() {
 }
 new MutationObserver(etatCompte).observe(document.querySelector("header"), { childList: true, subtree: true });
 etatCompte();
+
+
+// ---------- Téléphone : bulle « Pourquoi se connecter avec Google ? » en bas à droite ----------
+(function () {
+  const bulle = $("bulle-google"), pan = $("panneau-google");
+  const ouvrir = o => { pan.hidden = !o; bulle.setAttribute("aria-expanded", o); };
+  bulle.onclick = () => ouvrir(pan.hidden);
+  $("appel-google").onclick = () => ouvrir(true);
+  $("pg-fermer").onclick = () => ouvrir(false);
+  document.addEventListener("keydown", e => { if (e.key === "Escape") ouvrir(false); });
+  document.addEventListener("click", e => { if (!pan.hidden && !pan.contains(e.target) && !bulle.contains(e.target) && !$("appel-google").contains(e.target)) ouvrir(false); });
+  $("pg-connexion").onclick = () => { ouvrir(false); const b = document.querySelector(".btn-compte"); if (b) b.click(); };
+  // Déjà connecté (ou compte indisponible) : pas de bulle
+  const etat = () => { const ok = !!document.querySelector(".compte .avatar") || !document.querySelector(".compte"); bulle.classList.toggle("connecte", ok); $("appel-google").classList.toggle("connecte", ok); if (ok) ouvrir(false); };
+  new MutationObserver(etat).observe(document.querySelector("header"), { childList: true, subtree: true }); etat();
+})();
 
 // ---------- Ambiance : thème + cahier ----------
 function marquer() {
