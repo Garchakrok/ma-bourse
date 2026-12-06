@@ -361,6 +361,7 @@
   html.cahier .resume-col .sujet .num i { font-size:18px; }
   .resume-col .sujet h3 { font-size:16.5px; margin-top:8px; }
   .resume-col .sujet p { font-size:14px; line-height:1.5; margin-top:4px; }
+  .resume-col .sujet p.coupe { display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical; overflow:hidden; }
   .resume-col .sujet a.suite { font-size:13.5px; padding-top:6px; }
   .haut + .tete-section { margin-top:32px; }
   @media (max-width:1000px) { .haut { grid-template-columns:1fr; } .haut .mot { grid-template-columns:1fr; } .haut .mot .lire { grid-column:1; grid-row:auto; justify-self:start; margin-top:10px; } }
@@ -661,6 +662,7 @@ const SUJETS_MACRO = [
     texte: (v, c) => `1 euro vaut <b>${nf(v, 4)} $</b> (${pct(c)}). Un euro plus fort rend les produits américains moins chers pour nous, mais complique la vie des exportateurs européens.` }
 ];
 function sujetMacro() {
+  if (!$("r2-titre")) return; // le résumé du jour a pris la place
   const dispo = SUJETS_MACRO.filter(s => macroVals[s.s]);
   if (!dispo.length) { $("r2-titre").textContent = "Les chiffres macro arrivent"; $("r2-texte").textContent = "Les données ne sont pas disponibles pour le moment. Réessayez dans quelques minutes."; return; }
   const s = dispo.sort((a, b) => Math.abs(macroVals[b.s][1]) - Math.abs(macroVals[a.s][1]))[0], [v, c] = macroVals[s.s];
@@ -673,9 +675,11 @@ function sujetMacro() {
 const GRANDES = [["LVMH", "EURONEXT:MC"], ["TotalEnergies", "EURONEXT:TTE"], ["Airbus", "EURONEXT:AIR"], ["L'Oréal", "EURONEXT:OR"], ["Sanofi", "EURONEXT:SAN"], ["BNP Paribas", "EURONEXT:BNP"], ["Hermès", "EURONEXT:RMS"], ["Schneider", "EURONEXT:SU"],
   ["Apple", "NASDAQ:AAPL"], ["Microsoft", "NASDAQ:MSFT"], ["Nvidia", "NASDAQ:NVDA"], ["Amazon", "NASDAQ:AMZN"], ["Alphabet", "NASDAQ:GOOGL"], ["Meta", "NASDAQ:META"], ["Tesla", "NASDAQ:TSLA"]];
 async function sujetBourse() {
+  if (!$("r1-titre")) return; // le résumé du jour a pris la place
   const pf = lirePf().filter(l => l.tv && l.type !== "crypto");
   const liste = GRANDES.concat(pf.filter(l => !GRANDES.some(g => g[1] === l.tv)).map(l => [l.nom, l.tv]));
   const d = await scan("global", ["EURONEXT:PX1", "SP:SPX"].concat(liste.map(x => x[1])), ["close", "change", "earnings_release_next_date"]);
+  if (!$("r1-titre")) return;
   const cac = d["EURONEXT:PX1"], spx = d["SP:SPX"];
   if (!cac) { $("r1-titre").textContent = "Les cours arrivent"; $("r1-texte").textContent = "Les données ne sont pas disponibles pour le moment. Réessayez dans quelques minutes."; }
   else {
@@ -719,7 +723,26 @@ function portefeuille() {
 // ---------- Carte simulateur ----------
 (function () { const r = Math.pow(1.05, 1 / 12) - 1; $("simu-nb").textContent = nf(100 * (Math.pow(1 + r, 240) - 1) / r, 0) + " €"; })();
 
-motDuJour(); marches(); macro(); sujetBourse(); portefeuille();
+
+// ---------- Résumé du matin : les sujets de la veille (resume/jour.json), sinon les sujets automatiques ----------
+async function resumeDuJour() {
+  try {
+    const r = await fetch("resume/jour.json", { cache: "no-cache" }).then(x => x.ok ? x.json() : null);
+    if (!r || !r.sujets || !r.sujets.length) return;
+    if ((Date.now() - new Date(r.date + "T07:00:00+01:00")) / 86400000 > 4) return; // trop ancien (4 jours : pas de résumé le week-end) : on garde les sujets automatiques
+    const suivre = x => /^à suivre/i.test(x.titre);
+    const sujets = r.sujets.filter(x => !suivre(x)).concat(r.sujets.filter(suivre)).slice(0, 3);
+    const lien = `resume/${r.date}.html`;
+    $("resume-info").textContent = "Ce qui s'est passé hier · trois points, deux minutes de lecture.";
+    document.querySelector("#bloc-resume .resume").innerHTML = sujets.map((x, i) => `<article class="sujet">
+      <div class="num"><i>${i + 1}</i>${suivre(x) ? "Aujourd'hui" : "Hier"}</div>
+      <h3>${x.titre}</h3>
+      <p class="coupe">${x.texte || (x.liste || []).join(" ")}</p>
+      <a class="suite" href="${x.cours && x.cours[0] && !suivre(x) && i > 0 ? "cours/" + x.cours[0][0] + ".html" : lien}">${x.cours && x.cours[0] && !suivre(x) && i > 0 ? "Comprendre : " + esc(x.cours[0][1]) + " →" : "Lire le résumé complet →"}</a>
+    </article>`).join("");
+  } catch (e) {}
+}
+resumeDuJour().finally(() => { motDuJour(); marches(); macro(); sujetBourse(); portefeuille(); });
 setInterval(() => { marches(); macro(); }, 60000);
 
 // ---------- Compte Google ----------
