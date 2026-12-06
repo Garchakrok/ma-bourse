@@ -294,6 +294,30 @@
   .barre-theme .lab.accroche { color:var(--accent-f); font-weight:800; }
   html.cahier .barre-theme .lab.accroche { font-family:"Caveat", cursive; font-size:22px; font-weight:700; color:var(--crayon); }
   .tout-perso { margin-left:6px; font-size:14px; font-weight:700; text-decoration:none; color:var(--accent-f); padding:8px 10px; border-radius:10px; border:1px solid var(--trait); background:var(--carte); }
+  /* ===== Téléphone : réglages et compte Google dans une bulle en bas à droite ===== */
+  .bulle-perso, .panneau-perso { display:none; }
+  @media (max-width:700px) {
+    #ambiance { display:none; }
+    #pp-ambiance #ambiance { display:flex; justify-content:flex-start; margin:0; }
+    #pp-ambiance #ambiance .lab.accroche, #pp-ambiance #ambiance .sep { display:none; }
+    #avantages { display:none !important; }
+    .bulle-perso { display:grid; place-items:center; position:fixed; right:16px; bottom:calc(18px + env(safe-area-inset-bottom)); z-index:90; width:56px; height:56px; padding:0; border:0; border-radius:50%;
+      background:var(--accent); color:var(--sur-accent); box-shadow:0 6px 20px rgba(0,0,0,.22); cursor:pointer; }
+    .bulle-perso svg { width:26px; height:26px; }
+    .bulle-perso[aria-expanded="true"] { box-shadow:0 0 0 4px color-mix(in srgb, var(--accent) 30%, transparent), 0 6px 20px rgba(0,0,0,.22); }
+    .panneau-perso:not([hidden]) { display:block; position:fixed; left:12px; right:12px; bottom:calc(86px + env(safe-area-inset-bottom)); z-index:90; max-height:calc(100vh - 120px); overflow:auto;
+      background:var(--carte); color:var(--encre); border:1px solid var(--trait); border-radius:22px; padding:18px; box-shadow:0 16px 40px rgba(0,0,0,.25); }
+    .panneau-perso h2 { margin:0 0 10px; font-size:18px; }
+    .panneau-perso .pp-tete { display:flex; justify-content:space-between; align-items:center; }
+    .panneau-perso .pp-fermer { background:none; border:0; color:var(--doux); font-size:26px; line-height:1; padding:0 4px; cursor:pointer; min-height:0; }
+    .panneau-perso .pp-google { margin-top:16px; padding-top:16px; border-top:1px solid var(--trait); }
+    .panneau-perso .pp-google ul { margin:6px 0 12px; padding-left:18px; color:var(--doux); font-size:14.5px; line-height:1.5; }
+    .panneau-perso .pp-google li b { color:var(--encre); }
+    .panneau-perso .pp-google .bouton { width:100%; }
+    .panneau-perso .pp-google.connecte .bouton, .panneau-perso .pp-google .ok { display:none; }
+    .panneau-perso .pp-google.connecte .ok { display:block; color:var(--doux); font-size:14px; margin:0; }
+    .panneau-perso .pp-google.connecte ul { display:none; }
+  }
   .tout-perso:hover { background:var(--pale); color:var(--encre); }
   .surligne-doux { color:var(--encre); font-weight:700; }
   html.cahier .surligne-doux { background:linear-gradient(transparent 60%, var(--surligneur) 60%, var(--surligneur) 90%, transparent 90%); }
@@ -545,6 +569,23 @@
     </svg>
   </div>
 </main>
+<button type="button" class="bulle-perso" id="bulle-perso" aria-expanded="false" aria-controls="panneau-perso" aria-label="Personnaliser le site et se connecter">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.8 1.6-1.6 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5c0-4.1-4-7.4-9-7.4z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7.5" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/></svg>
+</button>
+<div class="panneau-perso" id="panneau-perso" role="dialog" aria-labelledby="pp-titre" hidden>
+  <div class="pp-tete"><h2 id="pp-titre">Votre site, votre style</h2><button type="button" class="pp-fermer" id="pp-fermer" aria-label="Fermer">×</button></div>
+  <div id="pp-ambiance"></div>
+  <div class="pp-google" id="pp-google">
+    <h2>Pourquoi se connecter avec Google ?</h2>
+    <ul>
+      <li><b>Vos données sur tous vos écrans</b> : le même portefeuille sur ordinateur, téléphone et tablette.</li>
+      <li><b>Rien ne se perd</b> : portefeuille, valeurs suivies et réglages sont sauvegardés en ligne.</li>
+      <li><b>Vous gardez la main</b> : déconnexion ou suppression de vos données en un clic.</li>
+    </ul>
+    <button type="button" class="bouton plein" id="pp-connexion">Se connecter avec Google</button>
+    <p class="ok">Vous êtes connecté : vos réglages et votre portefeuille sont sauvegardés.</p>
+  </div>
+</div>
 
 <div class="fen-choix" id="fen-choix" role="dialog" aria-modal="true" aria-labelledby="fc-titre">
   <div class="fc-boite">
@@ -691,6 +732,23 @@ function etatCompte() {
 new MutationObserver(etatCompte).observe(document.querySelector("header"), { childList: true, subtree: true });
 etatCompte();
 
+
+// ---------- Téléphone : les réglages et le compte Google passent dans la bulle en bas à droite ----------
+(function () {
+  const amb = $("ambiance"), repere = document.createComment("ambiance"), bulle = $("bulle-perso"), pan = $("panneau-perso");
+  amb.parentNode.insertBefore(repere, amb);
+  const tel = matchMedia("(max-width:700px)");
+  const placer = () => { if (tel.matches) $("pp-ambiance").appendChild(amb); else repere.parentNode.insertBefore(amb, repere.nextSibling); };
+  placer(); tel.addEventListener("change", placer);
+  const ouvrir = o => { pan.hidden = !o; bulle.setAttribute("aria-expanded", o); };
+  bulle.onclick = () => ouvrir(pan.hidden);
+  $("pp-fermer").onclick = () => ouvrir(false);
+  document.addEventListener("keydown", e => { if (e.key === "Escape") ouvrir(false); });
+  document.addEventListener("click", e => { if (!pan.hidden && !pan.contains(e.target) && !bulle.contains(e.target)) ouvrir(false); });
+  $("pp-connexion").onclick = () => { ouvrir(false); const b = document.querySelector(".btn-compte"); if (b) b.click(); };
+  const etat = () => $("pp-google").classList.toggle("connecte", !!document.querySelector(".compte .avatar"));
+  new MutationObserver(etat).observe(document.querySelector("header"), { childList: true, subtree: true }); etat();
+})();
 // ---------- Ambiance : thème + cahier ----------
 function marquer() {
   const t = document.documentElement.getAttribute("data-accueil"), c = document.documentElement.classList.contains("cahier") ? "1" : "0";
