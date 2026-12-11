@@ -242,6 +242,11 @@
   .champs label { white-space:nowrap; }
   .divers { padding:20px 22px; display:flex; flex-direction:column; gap:12px; }
   .divers h3 { margin:0; font-size:15px; color:var(--muted); font-weight:600; }
+  .d-tete { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+  .d-hors { display:inline-flex; align-items:center; gap:7px; font-size:13.5px; font-weight:700; color:var(--muted); cursor:pointer; padding:5px 10px; border:1px solid var(--border); border-radius:999px; user-select:none; }
+  .d-hors:has(input:checked) { color:var(--accent); border-color:var(--accent); }
+  .d-hors input { accent-color:var(--accent); width:16px; height:16px; margin:0; }
+  .d-hors[hidden] { display:none; }
   .d-score { display:flex; align-items:center; gap:14px; }
   .d-note { font-size:32px; font-weight:800; letter-spacing:-.03em; line-height:1; } .d-note small { font-size:14px; color:var(--muted); font-weight:600; }
   .d-lab { font-weight:700; margin-top:5px; font-size:14px; }
@@ -450,7 +455,7 @@
       <div class="card donut"><h3>Par compte</h3><svg id="d-types" viewBox="0 0 200 200" width="100%"></svg><div class="leg" id="l-types"></div></div>
       <div class="card par-compte" id="par-compte" hidden><h3>Dans chaque compte</h3><div class="pc-grille" id="pc-grille"></div></div>
       <div class="card divers" id="diversification">
-        <h3>Diversification</h3>
+        <div class="d-tete"><h3>Diversification</h3><label class="d-hors" title="Recalculer la note sans vos cryptos, pour juger seulement la partie Bourse"><input type="checkbox" id="d-hors-crypto"> Hors crypto</label></div>
         <div class="d-score"><svg id="d-anneau" viewBox="0 0 120 120" width="76" height="76"></svg><div><div class="d-note" id="d-note">–</div><div class="d-lab" id="d-lab">Ajoutez des lignes pour obtenir une note.</div></div></div>
         <div class="d-crit" id="d-crit"></div>
         <button type="button" class="btn sec d-pourquoi" id="d-pourquoi" aria-expanded="false">Pourquoi cette note ? ▾</button>
@@ -671,8 +676,9 @@ function etfLarge(l){
   if (/stoxx|europe|euro|cac|dax|mse|c50/i.test(n)) return { zone: "Europe", lignes: 15 };
   return { zone: null, lignes: 10 };
 }
-function calculDivers(){
-  const lignes = LIGNES.map(l => { const c = COURS[l.tv]; return { l, v: c && c.eur != null ? c.eur * l.qte : null, c }; }).filter(x => x.v > 0);
+function calculDivers(sansCrypto){
+  const garder = l => !(sansCrypto && l.type === "crypto");
+  const lignes = LIGNES.filter(garder).map(l => { const c = COURS[l.tv]; return { l, v: c && c.eur != null ? c.eur * l.qte : null, c }; }).filter(x => x.v > 0);
   const total = lignes.reduce((a, x) => a + x.v, 0);
   if (!lignes.length || !total) return null;
   // regrouper une même valeur détenue sur deux comptes
@@ -715,30 +721,37 @@ function calculDivers(){
   pts.push({ id: "zones", nom: "Régions du monde", max: 15, pts: s4, c: "#c084fc", court: Object.keys(zones).length + " région" + (Object.keys(zones).length > 1 ? "s" : ""),
     texte: listeZ ? `Répartition hors crypto : <b>${listeZ}</b>. Les économies ne vont pas toutes bien en même temps : mélanger Europe, États-Unis et pays émergents, ou prendre un ETF Monde, lisse les à-coups.` : "Pas d'action ni d'ETF pour le moment.",
     conseil: s4 < 9 ? "Un ETF Monde ou un ETF d'une autre région que la vôtre suffit souvent à bien améliorer ce point." : "" });
-  // 5. Part de crypto
+  // 5. Part de crypto (sauf si on regarde la note hors crypto)
+  if (!sansCrypto) {
   const crypto = pos.filter(p => p.l.type === "crypto").reduce((a, p) => a + p.w, 0) * 100;
   const s5 = crypto <= 10 ? 10 : crypto >= 40 ? 0 : (40 - crypto) / 30 * 10;
   pts.push({ id: "crypto", nom: "Part de crypto", max: 10, pts: s5, c: "#ef4444", court: lib(crypto) + " %",
     texte: `Les cryptos représentent <b>${lib(crypto)} %</b> de votre portefeuille. Elles peuvent perdre plus de la moitié de leur valeur en quelques mois : jusqu'à 10 %, la note est pleine ; au-delà de 40 %, elle tombe à zéro.`,
     conseil: crypto > 20 ? "Garder la crypto à une petite part limite l'effet de ses fortes baisses sur l'ensemble." : "" });
-  const note = Math.round(pts.reduce((a, p) => a + p.pts, 0));
-  return { note, pts, complet: lignes.length === LIGNES.length };
+  }
+  // Hors crypto, la note est ramenée sur 100 sans le critère « Part de crypto »
+  const note = Math.round(pts.reduce((a, p) => a + p.pts, 0) / pts.reduce((a, p) => a + p.max, 0) * 100);
+  return { note, pts, sansCrypto, complet: lignes.length === LIGNES.filter(garder).length };
 }
 function afficherDivers(){
-  const r = calculDivers(), an = document.getElementById("d-anneau");
+  const hors = document.getElementById("d-hors-crypto"), avecCrypto = LIGNES.some(l => l.type === "crypto");
+  hors.closest("label").hidden = !avecCrypto;
+  try { hors.checked = avecCrypto && localStorage.getItem("ma-bourse-divers-hors-crypto") === "1"; } catch (e) {}
+  const r = calculDivers(hors.checked), an = document.getElementById("d-anneau");
   const btn = document.getElementById("d-pourquoi"), det = document.getElementById("d-detail");
-  if (!r) { document.getElementById("d-note").textContent = "–"; document.getElementById("d-lab").textContent = LIGNES.length ? "Chargement des cours…" : "Ajoutez des lignes pour obtenir une note.";
+  if (!r) { document.getElementById("d-note").textContent = "–"; document.getElementById("d-lab").textContent = hors.checked ? "Pas d'action ni d'ETF pour le moment." : LIGNES.length ? "Chargement des cours…" : "Ajoutez des lignes pour obtenir une note.";
     document.getElementById("d-crit").innerHTML = ""; an.innerHTML = ""; btn.hidden = true; det.hidden = true; return; }
   const [lab, coul] = r.note >= 80 ? ["Très bien diversifié", "#22c55e"] : r.note >= 60 ? ["Bien diversifié", "#7cc46b"] : r.note >= 40 ? ["Diversification moyenne", "#f5a524"] : ["Peu diversifié", "#ef4444"];
   const C = 2 * Math.PI * 50;
   an.innerHTML = `<circle cx="60" cy="60" r="50" fill="none" stroke="currentColor" stroke-opacity=".12" stroke-width="12"/><circle cx="60" cy="60" r="50" fill="none" stroke="${coul}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C * r.note / 100} ${C}" transform="rotate(-90 60 60)"/>`;
   document.getElementById("d-note").innerHTML = r.note + "<small> / 100</small>";
-  const el = document.getElementById("d-lab"); el.textContent = lab; el.style.color = coul;
+  const el = document.getElementById("d-lab"); el.textContent = lab + (r.sansCrypto ? " (partie Bourse, hors crypto)" : ""); el.style.color = coul;
   document.getElementById("d-crit").innerHTML = r.pts.map(p => `<div><b>${p.nom}</b><div class="barre"><i style="width:${p.pts / p.max * 100}%;background:${p.c}"></i></div><span>${p.court}</span></div>`).join("");
   btn.hidden = false;
   det.innerHTML = r.pts.map(p => `<div class="bloc-d" style="--c:${p.c}"><h4>${p.nom}<em>${Math.round(p.pts)} / ${p.max} points</em></h4><p>${p.texte}</p>${p.conseil ? `<p class="conseil">💡 ${p.conseil}</p>` : ""}</div>`).join("")
     + `<p class="avert-d">Calcul simplifié, fait dans votre navigateur à partir de vos lignes : c'est un repère pour réfléchir, pas un conseil d'investissement.${r.complet ? "" : " Certaines lignes n'ont pas encore de cours : la note sera complète au prochain chargement."}</p>`;
 }
+document.getElementById("d-hors-crypto").onchange = e => { try { localStorage.setItem("ma-bourse-divers-hors-crypto", e.target.checked ? "1" : "0"); } catch (x) {} afficherDivers(); };
 document.getElementById("d-pourquoi").onclick = () => { const d = document.getElementById("d-detail"), b = document.getElementById("d-pourquoi");
   d.hidden = !d.hidden; b.setAttribute("aria-expanded", !d.hidden); b.textContent = d.hidden ? "Pourquoi cette note ? ▾" : "Masquer le détail ▴"; };
 
