@@ -26,7 +26,7 @@
 <style>:root { --c0:#7c3aed; }</style>
 <script src="../compte-config.js"></script>
 <script src="../compte.js"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Courbe de Laffer : trop d'impôt tue-t-il l'impôt ?","description":"L'idée qu'au-delà d'un certain taux, augmenter les impôts fait baisser les recettes de l'État, car on travaille, investit ou déclare moins.","inLanguage":"fr-FR","url":"https://www.mapetitebourse.fr/cours/courbe-de-laffer.html","dateModified":"2026-12-11","isPartOf":{"@type":"WebSite","name":"Ma Petite Bourse","url":"https://www.mapetitebourse.fr/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Courbe de Laffer : trop d'impôt tue-t-il l'impôt ?","description":"L'idée qu'au-delà d'un certain taux, augmenter les impôts fait baisser les recettes de l'État, car on travaille, investit ou déclare moins.","inLanguage":"fr-FR","url":"https://www.mapetitebourse.fr/cours/courbe-de-laffer.html","dateModified":"2026-12-11","isAccessibleForFree":false,"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".verrou-zone"},"isPartOf":{"@type":"WebSite","name":"Ma Petite Bourse","url":"https://www.mapetitebourse.fr/"}}</script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
@@ -71,6 +71,7 @@
   <h2 class="niveau">L'histoire</h2>
   <h3>La serviette en papier</h3><p>En 1974, dans un restaurant de Washington, l'économiste <b>Arthur Laffer</b> dessine une courbe sur une serviette devant des conseillers du président Gerald Ford. Le journaliste <b>Jude Wanniski</b> la popularise et lui donne son nom en 1978. L'idée elle-même est bien plus ancienne : on la trouve chez l'historien <b>Ibn Khaldoun</b> au 14e siècle, et chez Keynes.</p>
   <h3>Pourquoi elle a compté</h3><p>Elle a servi d'argument aux grandes baisses d'impôts de <b>Ronald Reagan</b> aux États-Unis en 1981 : baisser les taux devait relancer l'activité au point de ne rien coûter à l'État.</p>
+  <div class="verrou-zone" id="verrou-zone">
   <h2 class="niveau">Comment ça marche</h2>
   <h3>Le raisonnement</h3><p>À 0 % d'impôt, l'État ne touche rien. À 100 %, personne n'a intérêt à travailler ou à déclarer ses revenus : l'État ne touche presque rien non plus. Entre les deux, les recettes montent, passent par un <b>sommet</b>, puis redescendent. Si un pays est à droite du sommet, baisser l'impôt peut rapporter plus.</p>
   <h3>Le vrai débat</h3><p>Personne ne conteste la forme de la courbe. La question est : <b>où se trouve le sommet</b>, et de quel côté est-on ? Les études récentes le placent assez haut, souvent entre 50 et 70 % pour la tranche la plus élevée de l'impôt sur le revenu, selon les pays et les hypothèses.</p>
@@ -79,6 +80,25 @@
   <h3>Ce que montrent les expériences</h3><p>Les baisses d'impôts de Reagan ont relancé l'économie, mais les recettes n'ont pas compensé : le déficit américain s'est creusé. Plus récemment, l'État du Kansas a fortement baissé ses impôts en 2012, puis a dû revenir en arrière en 2017 faute de recettes. À l'inverse, sur des impôts très élevés ou faciles à éviter, une baisse peut bel et bien rapporter plus.</p>
   <h3>Et pour vos placements ?</h3><p>Les promesses de baisses d'impôts sont souvent présentées comme « autofinancées ». Si les investisseurs n'y croient pas, ils anticipent plus de dette, exigent un taux plus élevé sur les obligations de l'État, et l'écart avec l'Allemagne peut se creuser. C'est ce qui est arrivé au Royaume-Uni en septembre 2022, avec le mini-budget de Liz Truss.</p>
   <div class="retenir"><h3>À retenir</h3><ul><li>Trop d'impôt peut faire baisser les recettes : l'idée est juste.</li><li>Toute la question est de savoir où se trouve le sommet, et il est souvent plus haut qu'on ne le dit.</li><li>Une baisse d'impôt se paie rarement toute seule.</li></ul></div>
+  </div>
+  <div class="verrou" id="verrou">
+    <b>🔒 La suite est réservée aux membres</b>
+    <span>Les cours du niveau moyen sont gratuits : il suffit de se connecter avec Google pour les débloquer tous. Vous retrouvez aussi votre portefeuille et vos réglages sur tous vos écrans.</span>
+    <button type="button" class="btn" id="verrou-connexion">Se connecter avec Google et lire la suite</button>
+  </div>
+  <script>
+  // Niveau moyen : réservé aux membres connectés avec Google (le site retient qu'on est déjà connecté pour éviter un clignotement)
+  (function () {
+    var h = document.documentElement, ok = false;
+    try { ok = localStorage.getItem("ma-bourse-membre") === "1"; } catch (e) {}
+    h.classList.toggle("cours-verrouille", !ok);
+    document.getElementById("verrou-connexion").onclick = function () { if (window.MPB_COMPTE) MPB_COMPTE.connexion(); };
+    if (window.MPB_COMPTE) MPB_COMPTE.ecouter(function (u) {
+      h.classList.toggle("cours-verrouille", !u);
+      try { u ? localStorage.setItem("ma-bourse-membre", "1") : localStorage.removeItem("ma-bourse-membre"); } catch (e) {}
+    });
+  })();
+  </script>
   <h2 class="niveau">Les autres cours du niveau moyen</h2><div class="freres"><a href="courbe-de-phillips.html"><b>La courbe de Phillips</b><span>Le lien entre chômage et inflation : quand l'un baisse, l'autre a tendance à monter. Une idée qui a guidé les…</span></a><a href="regle-de-taylor.html"><b>La règle de Taylor</b><span>Une formule simple pour estimer à quel niveau une banque centrale « devrait » fixer son taux, selon…</span></a><a href="loi-d-okun.html"><b>La loi d'Okun</b><span>Une règle simple qui relie la croissance au chômage : quand l'économie ralentit, le chômage monte, et on peut…</span></a><a href="effet-fisher-taux-reel.html"><b>L'effet Fisher et le taux réel</b><span>Ce que vous gagnez vraiment sur un placement, c'est le taux affiché moins l'inflation. Une idée simple qui…</span></a></div>
   <div class="suite"><a href="regle-de-taylor.html">← La règle de Taylor</a><a href="loi-d-okun.html">La loi d'Okun →</a></div>
   <p class="avert">Information générale et pédagogique, pas un conseil d'investissement. Dates et chiffres arrondis. Mis à jour le 11 décembre 2026.</p>

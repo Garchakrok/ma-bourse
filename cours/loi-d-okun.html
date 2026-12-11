@@ -26,7 +26,7 @@
 <style>:root { --c0:#7c3aed; }</style>
 <script src="../compte-config.js"></script>
 <script src="../compte.js"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Loi d'Okun : le lien entre croissance du PIB et chômage","description":"Une règle simple qui relie la croissance au chômage : quand l'économie ralentit, le chômage monte, et on peut estimer de combien.","inLanguage":"fr-FR","url":"https://www.mapetitebourse.fr/cours/loi-d-okun.html","dateModified":"2026-12-11","isPartOf":{"@type":"WebSite","name":"Ma Petite Bourse","url":"https://www.mapetitebourse.fr/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Loi d'Okun : le lien entre croissance du PIB et chômage","description":"Une règle simple qui relie la croissance au chômage : quand l'économie ralentit, le chômage monte, et on peut estimer de combien.","inLanguage":"fr-FR","url":"https://www.mapetitebourse.fr/cours/loi-d-okun.html","dateModified":"2026-12-11","isAccessibleForFree":false,"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".verrou-zone"},"isPartOf":{"@type":"WebSite","name":"Ma Petite Bourse","url":"https://www.mapetitebourse.fr/"}}</script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
@@ -70,6 +70,7 @@
   <p class="repere prerequis">Avant de lire, les bases utiles : <a href="croissance-pib.html">Croissance (PIB)</a> · <a href="chomage.html">Chômage</a></p>
   <h2 class="niveau">L'histoire</h2>
   <h3>Qui l'a formulée ?</h3><p>En 1962, <b>Arthur Okun</b>, économiste conseiller du président <b>John F. Kennedy</b>, cherche à chiffrer ce que coûte le chômage. En étudiant les chiffres américains, il trouve une relation stable : chaque point de chômage au-dessus du « normal » correspond à environ 3 % de production perdue.</p>
+  <div class="verrou-zone" id="verrou-zone">
   <h2 class="niveau">Comment ça marche</h2>
   <h3>La règle, aujourd'hui</h3><p>Les estimations récentes sont plus faibles qu'en 1962. Aux États-Unis, on retient souvent qu'il faut environ <b>2 points de croissance en moins</b> que la normale pour faire monter le chômage d'un point. En France, le marché du travail réagit plus lentement : le lien existe, mais il est moins fort et arrive avec retard.</p>
   <h3>Un exemple</h3><p>Si l'économie a l'habitude de croître de 2 % par an et ne fait que 0 %, la loi d'Okun annonce une hausse du chômage d'environ <b>1 point</b> sur l'année aux États-Unis. Inversement, une croissance nettement au-dessus de la normale fait baisser le chômage.</p>
@@ -78,6 +79,25 @@
   <h3>Une règle, pas une loi</h3><p>Malgré son nom, ce n'est pas une loi physique : c'est une moyenne observée. Elle change selon les pays, les époques et les crises. Pendant le Covid, par exemple, le chômage partiel en France a gardé les salariés dans les entreprises, alors que le PIB chutait de plus de 7 % en 2020.</p>
   <h3>Et pour vos placements ?</h3><p>La loi d'Okun aide à lire les chiffres : un PIB qui ralentit fortement annonce souvent un chômage en hausse quelques mois plus tard. Les banques centrales le savent, et les marchés commencent alors à parier sur des baisses de taux.</p>
   <div class="retenir"><h3>À retenir</h3><ul><li>Moins de croissance, plus de chômage : la loi d'Okun chiffre ce lien.</li><li>Aux États-Unis, environ 2 points de croissance en moins font monter le chômage d'un point.</li><li>Le lien est plus faible et plus lent en France.</li></ul></div>
+  </div>
+  <div class="verrou" id="verrou">
+    <b>🔒 La suite est réservée aux membres</b>
+    <span>Les cours du niveau moyen sont gratuits : il suffit de se connecter avec Google pour les débloquer tous. Vous retrouvez aussi votre portefeuille et vos réglages sur tous vos écrans.</span>
+    <button type="button" class="btn" id="verrou-connexion">Se connecter avec Google et lire la suite</button>
+  </div>
+  <script>
+  // Niveau moyen : réservé aux membres connectés avec Google (le site retient qu'on est déjà connecté pour éviter un clignotement)
+  (function () {
+    var h = document.documentElement, ok = false;
+    try { ok = localStorage.getItem("ma-bourse-membre") === "1"; } catch (e) {}
+    h.classList.toggle("cours-verrouille", !ok);
+    document.getElementById("verrou-connexion").onclick = function () { if (window.MPB_COMPTE) MPB_COMPTE.connexion(); };
+    if (window.MPB_COMPTE) MPB_COMPTE.ecouter(function (u) {
+      h.classList.toggle("cours-verrouille", !u);
+      try { u ? localStorage.setItem("ma-bourse-membre", "1") : localStorage.removeItem("ma-bourse-membre"); } catch (e) {}
+    });
+  })();
+  </script>
   <h2 class="niveau">Les autres cours du niveau moyen</h2><div class="freres"><a href="courbe-de-phillips.html"><b>La courbe de Phillips</b><span>Le lien entre chômage et inflation : quand l'un baisse, l'autre a tendance à monter. Une idée qui a guidé les…</span></a><a href="regle-de-taylor.html"><b>La règle de Taylor</b><span>Une formule simple pour estimer à quel niveau une banque centrale « devrait » fixer son taux, selon…</span></a><a href="courbe-de-laffer.html"><b>La courbe de Laffer</b><span>L'idée qu'au-delà d'un certain taux, augmenter les impôts fait baisser les recettes de l'État, car on…</span></a><a href="effet-fisher-taux-reel.html"><b>L'effet Fisher et le taux réel</b><span>Ce que vous gagnez vraiment sur un placement, c'est le taux affiché moins l'inflation. Une idée simple qui…</span></a></div>
   <div class="suite"><a href="courbe-de-laffer.html">← La courbe de Laffer</a><a href="effet-fisher-taux-reel.html">L'effet Fisher et le taux réel →</a></div>
   <p class="avert">Information générale et pédagogique, pas un conseil d'investissement. Dates et chiffres arrondis. Mis à jour le 11 décembre 2026.</p>

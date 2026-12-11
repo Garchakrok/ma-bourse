@@ -26,7 +26,7 @@
 <style>:root { --c0:#7c3aed; }</style>
 <script src="../compte-config.js"></script>
 <script src="../compte.js"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Règle de Taylor : la formule qui estime le bon taux directeur","description":"Une formule simple pour estimer à quel niveau une banque centrale « devrait » fixer son taux, selon l'inflation et l'état de l'économie.","inLanguage":"fr-FR","url":"https://www.mapetitebourse.fr/cours/regle-de-taylor.html","dateModified":"2026-12-11","isPartOf":{"@type":"WebSite","name":"Ma Petite Bourse","url":"https://www.mapetitebourse.fr/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Règle de Taylor : la formule qui estime le bon taux directeur","description":"Une formule simple pour estimer à quel niveau une banque centrale « devrait » fixer son taux, selon l'inflation et l'état de l'économie.","inLanguage":"fr-FR","url":"https://www.mapetitebourse.fr/cours/regle-de-taylor.html","dateModified":"2026-12-11","isAccessibleForFree":false,"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".verrou-zone"},"isPartOf":{"@type":"WebSite","name":"Ma Petite Bourse","url":"https://www.mapetitebourse.fr/"}}</script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
@@ -70,6 +70,7 @@
   <p class="repere prerequis">Avant de lire, les bases utiles : <a href="taux-directeur.html">Taux directeur</a> · <a href="inflation.html">Inflation</a> · <a href="croissance-pib.html">Croissance (PIB)</a></p>
   <h2 class="niveau">L'histoire</h2>
   <h3>Qui l'a inventée ?</h3><p>En 1993, l'économiste américain <b>John B. Taylor</b>, professeur à Stanford, publie une formule qui décrit étonnamment bien les décisions de la Réserve fédérale (la Fed) depuis 1987. Son but : montrer qu'une banque centrale gagne en crédibilité quand elle suit une règle claire, plutôt que de décider au cas par cas.</p>
+  <div class="verrou-zone" id="verrou-zone">
   <h2 class="niveau">Comment ça marche</h2>
   <h3>La formule, en mots</h3><p><b>Taux directeur = taux neutre + inflation + ½ × (inflation − cible) + ½ × (écart de production)</b>. Le taux neutre est celui qui ne freine ni n'accélère l'économie (Taylor prenait 2 % hors inflation). La cible d'inflation est 2 %. L'écart de production mesure si l'économie tourne au-dessus (positif) ou en dessous (négatif) de ses capacités.</p>
   <h3>Un exemple chiffré</h3><p>Inflation à 4 %, économie à pleine capacité (écart nul) : 2 + 4 + ½ × (4 − 2) + 0 = <b>7 %</b>. Si l'inflation retombe à 2 % et que l'économie est en léger creux (−2 %) : 2 + 2 + 0 + ½ × (−2) = <b>3 %</b>. Plus l'inflation dépasse la cible, plus la règle demande de monter les taux, et plus fort que l'inflation elle-même.</p>
@@ -79,6 +80,25 @@
   <h3>Ses limites</h3><p>Deux ingrédients ne se mesurent pas directement : le taux neutre et l'écart de production. Selon les estimations choisies, la formule peut donner des résultats éloignés de plusieurs points. Elle ne dit rien non plus des crises financières, où les banques centrales agissent vite et fort.</p>
   <h3>Et pour vos placements ?</h3><p>En 2021, l'inflation montait alors que la Fed et la BCE gardaient des taux proches de zéro : la règle de Taylor indiquait des taux bien plus hauts. Les investisseurs qui la suivaient voyaient venir les fortes hausses de 2022, et la baisse des obligations qui allait avec.</p>
   <div class="retenir"><h3>À retenir</h3><ul><li>C'est un repère, pas une loi : elle estime le « bon » taux directeur.</li><li>Quand l'inflation monte d'un point, la règle demande de monter les taux de plus d'un point.</li><li>Un gros écart entre la règle et le vrai taux annonce souvent des changements.</li></ul></div>
+  </div>
+  <div class="verrou" id="verrou">
+    <b>🔒 La suite est réservée aux membres</b>
+    <span>Les cours du niveau moyen sont gratuits : il suffit de se connecter avec Google pour les débloquer tous. Vous retrouvez aussi votre portefeuille et vos réglages sur tous vos écrans.</span>
+    <button type="button" class="btn" id="verrou-connexion">Se connecter avec Google et lire la suite</button>
+  </div>
+  <script>
+  // Niveau moyen : réservé aux membres connectés avec Google (le site retient qu'on est déjà connecté pour éviter un clignotement)
+  (function () {
+    var h = document.documentElement, ok = false;
+    try { ok = localStorage.getItem("ma-bourse-membre") === "1"; } catch (e) {}
+    h.classList.toggle("cours-verrouille", !ok);
+    document.getElementById("verrou-connexion").onclick = function () { if (window.MPB_COMPTE) MPB_COMPTE.connexion(); };
+    if (window.MPB_COMPTE) MPB_COMPTE.ecouter(function (u) {
+      h.classList.toggle("cours-verrouille", !u);
+      try { u ? localStorage.setItem("ma-bourse-membre", "1") : localStorage.removeItem("ma-bourse-membre"); } catch (e) {}
+    });
+  })();
+  </script>
   <h2 class="niveau">Les autres cours du niveau moyen</h2><div class="freres"><a href="courbe-de-phillips.html"><b>La courbe de Phillips</b><span>Le lien entre chômage et inflation : quand l'un baisse, l'autre a tendance à monter. Une idée qui a guidé les…</span></a><a href="courbe-de-laffer.html"><b>La courbe de Laffer</b><span>L'idée qu'au-delà d'un certain taux, augmenter les impôts fait baisser les recettes de l'État, car on…</span></a><a href="loi-d-okun.html"><b>La loi d'Okun</b><span>Une règle simple qui relie la croissance au chômage : quand l'économie ralentit, le chômage monte, et on peut…</span></a><a href="effet-fisher-taux-reel.html"><b>L'effet Fisher et le taux réel</b><span>Ce que vous gagnez vraiment sur un placement, c'est le taux affiché moins l'inflation. Une idée simple qui…</span></a></div>
   <div class="suite"><a href="courbe-de-phillips.html">← La courbe de Phillips</a><a href="courbe-de-laffer.html">La courbe de Laffer →</a></div>
   <p class="avert">Information générale et pédagogique, pas un conseil d'investissement. Dates et chiffres arrondis. Mis à jour le 11 décembre 2026.</p>

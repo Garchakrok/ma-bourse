@@ -26,7 +26,7 @@
 <style>:root { --c0:#7c3aed; }</style>
 <script src="../compte-config.js"></script>
 <script src="../compte.js"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Effet Fisher : taux réel, taux nominal et inflation expliqués","description":"Ce que vous gagnez vraiment sur un placement, c'est le taux affiché moins l'inflation. Une idée simple qui explique beaucoup de mouvements de taux.","inLanguage":"fr-FR","url":"https://www.mapetitebourse.fr/cours/effet-fisher-taux-reel.html","dateModified":"2026-12-11","isPartOf":{"@type":"WebSite","name":"Ma Petite Bourse","url":"https://www.mapetitebourse.fr/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Effet Fisher : taux réel, taux nominal et inflation expliqués","description":"Ce que vous gagnez vraiment sur un placement, c'est le taux affiché moins l'inflation. Une idée simple qui explique beaucoup de mouvements de taux.","inLanguage":"fr-FR","url":"https://www.mapetitebourse.fr/cours/effet-fisher-taux-reel.html","dateModified":"2026-12-11","isAccessibleForFree":false,"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".verrou-zone"},"isPartOf":{"@type":"WebSite","name":"Ma Petite Bourse","url":"https://www.mapetitebourse.fr/"}}</script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
@@ -70,6 +70,7 @@
   <p class="repere prerequis">Avant de lire, les bases utiles : <a href="inflation.html">Inflation</a> · <a href="rendement-obligataire.html">Rendement (le taux)</a> · <a href="taux-directeur.html">Taux directeur</a></p>
   <h2 class="niveau">L'histoire</h2>
   <h3>D'où vient l'idée ?</h3><p>L'économiste américain <b>Irving Fisher</b>, professeur à Yale, l'expose dès 1896 puis dans <i>The Theory of Interest</i> en 1930. Il distingue le <b>taux nominal</b>, celui qu'on voit affiché, et le <b>taux réel</b>, celui qui mesure le vrai gain en pouvoir d'achat.</p>
+  <div class="verrou-zone" id="verrou-zone">
   <h2 class="niveau">Comment ça marche</h2>
   <h3>La formule</h3><p><b>Taux réel ≈ taux nominal − inflation</b>. Un livret à 3 % avec 2 % d'inflation vous enrichit d'environ 1 % par an. Le même livret avec 5 % d'inflation vous appauvrit d'environ 2 % par an, même si le solde du compte augmente.</p>
   <h3>L'effet Fisher</h3><p>Fisher ajoute une idée : quand les gens s'attendent à plus d'inflation, les prêteurs exigent des taux nominaux plus élevés pour garder le même taux réel. C'est pour ça que les taux des obligations montent souvent quand l'inflation repart, même avant que la banque centrale ne bouge.</p>
@@ -79,6 +80,25 @@
   <h3>Ce qu'on surveille aujourd'hui</h3><p>Les marchés suivent le taux réel à 10 ans des États-Unis (le rendement des obligations indexées sur l'inflation, appelées TIPS). Quand il monte, l'or et les actions de croissance, comme la tech, ont souvent du mal : un placement sans risque redevient intéressant.</p>
   <h3>Et pour vos placements ?</h3><p>Avant de comparer deux placements, retirez l'inflation. Un fonds euros à 2,5 % quand l'inflation est à 1 % rapporte plus, en vrai, qu'un livret à 3 % quand l'inflation est à 4 %.</p>
   <div class="retenir"><h3>À retenir</h3><ul><li>Taux réel = taux affiché moins l'inflation.</li><li>Quand l'inflation attendue monte, les taux des obligations montent aussi.</li><li>Un taux réel en hausse pèse souvent sur l'or et sur les valeurs de croissance.</li></ul></div>
+  </div>
+  <div class="verrou" id="verrou">
+    <b>🔒 La suite est réservée aux membres</b>
+    <span>Les cours du niveau moyen sont gratuits : il suffit de se connecter avec Google pour les débloquer tous. Vous retrouvez aussi votre portefeuille et vos réglages sur tous vos écrans.</span>
+    <button type="button" class="btn" id="verrou-connexion">Se connecter avec Google et lire la suite</button>
+  </div>
+  <script>
+  // Niveau moyen : réservé aux membres connectés avec Google (le site retient qu'on est déjà connecté pour éviter un clignotement)
+  (function () {
+    var h = document.documentElement, ok = false;
+    try { ok = localStorage.getItem("ma-bourse-membre") === "1"; } catch (e) {}
+    h.classList.toggle("cours-verrouille", !ok);
+    document.getElementById("verrou-connexion").onclick = function () { if (window.MPB_COMPTE) MPB_COMPTE.connexion(); };
+    if (window.MPB_COMPTE) MPB_COMPTE.ecouter(function (u) {
+      h.classList.toggle("cours-verrouille", !u);
+      try { u ? localStorage.setItem("ma-bourse-membre", "1") : localStorage.removeItem("ma-bourse-membre"); } catch (e) {}
+    });
+  })();
+  </script>
   <h2 class="niveau">Les autres cours du niveau moyen</h2><div class="freres"><a href="courbe-de-phillips.html"><b>La courbe de Phillips</b><span>Le lien entre chômage et inflation : quand l'un baisse, l'autre a tendance à monter. Une idée qui a guidé les…</span></a><a href="regle-de-taylor.html"><b>La règle de Taylor</b><span>Une formule simple pour estimer à quel niveau une banque centrale « devrait » fixer son taux, selon…</span></a><a href="courbe-de-laffer.html"><b>La courbe de Laffer</b><span>L'idée qu'au-delà d'un certain taux, augmenter les impôts fait baisser les recettes de l'État, car on…</span></a><a href="loi-d-okun.html"><b>La loi d'Okun</b><span>Une règle simple qui relie la croissance au chômage : quand l'économie ralentit, le chômage monte, et on peut…</span></a></div>
   <div class="suite"><a href="loi-d-okun.html">← La loi d'Okun</a><a href="theorie-quantitative-monnaie.html">MV = PY : la monnaie et les prix →</a></div>
   <p class="avert">Information générale et pédagogique, pas un conseil d'investissement. Dates et chiffres arrondis. Mis à jour le 11 décembre 2026.</p>

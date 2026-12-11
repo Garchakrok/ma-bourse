@@ -26,7 +26,7 @@
 <style>:root { --c0:#7c3aed; }</style>
 <script src="../compte-config.js"></script>
 <script src="../compte.js"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Théorie quantitative de la monnaie (MV = PY) : création monétaire et inflation","description":"Une équation célèbre qui relie la quantité de monnaie en circulation aux prix. Elle explique pourquoi on craint l'inflation quand les banques centrales «…","inLanguage":"fr-FR","url":"https://www.mapetitebourse.fr/cours/theorie-quantitative-monnaie.html","dateModified":"2026-12-11","isPartOf":{"@type":"WebSite","name":"Ma Petite Bourse","url":"https://www.mapetitebourse.fr/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Théorie quantitative de la monnaie (MV = PY) : création monétaire et inflation","description":"Une équation célèbre qui relie la quantité de monnaie en circulation aux prix. Elle explique pourquoi on craint l'inflation quand les banques centrales «…","inLanguage":"fr-FR","url":"https://www.mapetitebourse.fr/cours/theorie-quantitative-monnaie.html","dateModified":"2026-12-11","isAccessibleForFree":false,"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".verrou-zone"},"isPartOf":{"@type":"WebSite","name":"Ma Petite Bourse","url":"https://www.mapetitebourse.fr/"}}</script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
@@ -71,6 +71,7 @@
   <h2 class="niveau">L'histoire</h2>
   <h3>Une idée très ancienne</h3><p>Dès le 16e siècle, l'afflux d'or et d'argent d'Amérique fait grimper les prix en Europe. <b>Jean Bodin</b> en France, puis <b>David Hume</b> au 18e siècle, y voient le lien entre la quantité de monnaie et les prix. En 1911, <b>Irving Fisher</b> l'écrit sous forme d'équation.</p>
   <h3>Le monétarisme</h3><p>Dans les années 1960, <b>Milton Friedman</b> en fait le cœur de sa pensée, avec une phrase restée célèbre : « l'inflation est toujours et partout un phénomène monétaire ». Il conseille aux banques centrales de faire croître la monnaie à un rythme régulier.</p>
+  <div class="verrou-zone" id="verrou-zone">
   <h2 class="niveau">Comment ça marche</h2>
   <h3>L'équation</h3><p><b>M × V = P × Y</b>. M est la quantité de monnaie, V la vitesse à laquelle elle circule (combien de fois un euro est dépensé dans l'année), P le niveau des prix et Y la production réelle. Si la monnaie augmente beaucoup plus vite que la production, et que la vitesse ne change pas, ce sont les prix qui montent.</p>
   <h3>Un exemple simple</h3><p>Imaginez une île qui produit 100 noix de coco par an, avec 100 € qui circulent une fois : une noix coûte 1 €. Si on double les euros sans produire plus de noix, chaque noix finit par coûter environ 2 €.</p>
@@ -80,6 +81,25 @@
   <h3>Ce qu'on en garde</h3><p>Sur le très long terme et dans les cas extrêmes (Allemagne en 1923, Zimbabwe, Venezuela), le lien est indiscutable. Sur quelques années, il est trop instable pour guider seul une banque centrale, qui pilote aujourd'hui surtout par les taux.</p>
   <h3>Et pour vos placements ?</h3><p>Quand la monnaie abonde et que les taux sont bas, l'argent cherche du rendement : les prix des actions, de l'immobilier et parfois des cryptos montent. On parle d'inflation des actifs, même quand les prix en magasin bougent peu.</p>
   <div class="retenir"><h3>À retenir</h3><ul><li>Plus de monnaie sans plus de production finit par faire monter les prix.</li><li>La vitesse de circulation peut changer beaucoup, ce qui rend le lien instable à court terme.</li><li>L'argent créé peut faire monter les actifs (actions, immobilier) avant les prix du quotidien.</li></ul></div>
+  </div>
+  <div class="verrou" id="verrou">
+    <b>🔒 La suite est réservée aux membres</b>
+    <span>Les cours du niveau moyen sont gratuits : il suffit de se connecter avec Google pour les débloquer tous. Vous retrouvez aussi votre portefeuille et vos réglages sur tous vos écrans.</span>
+    <button type="button" class="btn" id="verrou-connexion">Se connecter avec Google et lire la suite</button>
+  </div>
+  <script>
+  // Niveau moyen : réservé aux membres connectés avec Google (le site retient qu'on est déjà connecté pour éviter un clignotement)
+  (function () {
+    var h = document.documentElement, ok = false;
+    try { ok = localStorage.getItem("ma-bourse-membre") === "1"; } catch (e) {}
+    h.classList.toggle("cours-verrouille", !ok);
+    document.getElementById("verrou-connexion").onclick = function () { if (window.MPB_COMPTE) MPB_COMPTE.connexion(); };
+    if (window.MPB_COMPTE) MPB_COMPTE.ecouter(function (u) {
+      h.classList.toggle("cours-verrouille", !u);
+      try { u ? localStorage.setItem("ma-bourse-membre", "1") : localStorage.removeItem("ma-bourse-membre"); } catch (e) {}
+    });
+  })();
+  </script>
   <h2 class="niveau">Les autres cours du niveau moyen</h2><div class="freres"><a href="courbe-de-phillips.html"><b>La courbe de Phillips</b><span>Le lien entre chômage et inflation : quand l'un baisse, l'autre a tendance à monter. Une idée qui a guidé les…</span></a><a href="regle-de-taylor.html"><b>La règle de Taylor</b><span>Une formule simple pour estimer à quel niveau une banque centrale « devrait » fixer son taux, selon…</span></a><a href="courbe-de-laffer.html"><b>La courbe de Laffer</b><span>L'idée qu'au-delà d'un certain taux, augmenter les impôts fait baisser les recettes de l'État, car on…</span></a><a href="loi-d-okun.html"><b>La loi d'Okun</b><span>Une règle simple qui relie la croissance au chômage : quand l'économie ralentit, le chômage monte, et on peut…</span></a></div>
   <div class="suite"><a href="effet-fisher-taux-reel.html">← L'effet Fisher et le taux réel</a><a href="frontiere-efficiente-markowitz.html">La frontière efficiente →</a></div>
   <p class="avert">Information générale et pédagogique, pas un conseil d'investissement. Dates et chiffres arrondis. Mis à jour le 11 décembre 2026.</p>

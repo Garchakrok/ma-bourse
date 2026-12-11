@@ -26,7 +26,7 @@
 <style>:root { --c0:#7c3aed; }</style>
 <script src="../compte-config.js"></script>
 <script src="../compte.js"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Frontière efficiente de Markowitz : pourquoi diversifier réduit le risque","description":"La théorie qui a prouvé, chiffres à l'appui, que mélanger des placements différents réduit le risque sans forcément réduire le rendement.","inLanguage":"fr-FR","url":"https://www.mapetitebourse.fr/cours/frontiere-efficiente-markowitz.html","dateModified":"2026-12-11","isPartOf":{"@type":"WebSite","name":"Ma Petite Bourse","url":"https://www.mapetitebourse.fr/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Frontière efficiente de Markowitz : pourquoi diversifier réduit le risque","description":"La théorie qui a prouvé, chiffres à l'appui, que mélanger des placements différents réduit le risque sans forcément réduire le rendement.","inLanguage":"fr-FR","url":"https://www.mapetitebourse.fr/cours/frontiere-efficiente-markowitz.html","dateModified":"2026-12-11","isAccessibleForFree":false,"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".verrou-zone"},"isPartOf":{"@type":"WebSite","name":"Ma Petite Bourse","url":"https://www.mapetitebourse.fr/"}}</script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
@@ -70,6 +70,7 @@
   <p class="repere prerequis">Avant de lire, les bases utiles : <a href="vix-volatilite.html">Volatilité (VIX)</a> · <a href="obligation-etat.html">Obligation d'État</a></p>
   <h2 class="niveau">L'histoire</h2>
   <h3>Qui l'a inventée ?</h3><p>En 1952, un jeune étudiant de 25 ans à Chicago, <b>Harry Markowitz</b>, publie un court article intitulé « Portfolio Selection ». Pour la première fois, il mesure le risque d'un placement par sa <b>volatilité</b> et montre comment le calculer pour un portefeuille entier. Il recevra le prix Nobel d'économie en 1990.</p>
+  <div class="verrou-zone" id="verrou-zone">
   <h2 class="niveau">Comment ça marche</h2>
   <h3>L'idée clé : la corrélation</h3><p>Le risque d'un portefeuille n'est pas la moyenne des risques de ses lignes. Si deux placements ne montent et ne baissent pas en même temps (on dit qu'ils sont peu <b>corrélés</b>), leurs à-coups se compensent en partie. Exemple : deux placements ayant chacun 10 % de volatilité et aucune corrélation, mélangés à 50/50, donnent un portefeuille d'environ <b>7 %</b> de volatilité, pour le même rendement moyen.</p>
   <h3>La frontière</h3><p>Si on calcule tous les mélanges possibles, on obtient un nuage de portefeuilles. Le bord supérieur de ce nuage s'appelle la <b>frontière efficiente</b> : pour chaque niveau de risque, ce sont les portefeuilles qui rapportent le plus. Un portefeuille en dessous de la frontière est « inefficace » : on peut faire mieux, avec le même risque.</p>
@@ -79,6 +80,25 @@
   <h3>Ce qui en est sorti</h3><p>La finance moderne repose sur cette idée : le modèle du CAPM de William Sharpe, la gestion indicielle et les ETF du monde entier comme le MSCI World, qui répartissent l'argent sur des centaines d'entreprises et de pays.</p>
   <h3>Et pour vos placements ?</h3><p>Un portefeuille tout en Nvidia peut rapporter beaucoup, mais avec des chutes de 50 %. Ajouter des valeurs d'autres secteurs, d'autres pays ou des obligations lisse le parcours. La page Portefeuille du site montre votre répartition par secteur et par pays pour le vérifier.</p>
   <div class="retenir"><h3>À retenir</h3><ul><li>Diversifier réduit le risque sans réduire forcément le rendement : c'est le seul « repas gratuit » de la finance.</li><li>Ce qui compte, c'est que les placements ne bougent pas tous ensemble.</li><li>Dans les krachs, les corrélations montent : la diversification protège moins, mais protège encore.</li></ul></div>
+  </div>
+  <div class="verrou" id="verrou">
+    <b>🔒 La suite est réservée aux membres</b>
+    <span>Les cours du niveau moyen sont gratuits : il suffit de se connecter avec Google pour les débloquer tous. Vous retrouvez aussi votre portefeuille et vos réglages sur tous vos écrans.</span>
+    <button type="button" class="btn" id="verrou-connexion">Se connecter avec Google et lire la suite</button>
+  </div>
+  <script>
+  // Niveau moyen : réservé aux membres connectés avec Google (le site retient qu'on est déjà connecté pour éviter un clignotement)
+  (function () {
+    var h = document.documentElement, ok = false;
+    try { ok = localStorage.getItem("ma-bourse-membre") === "1"; } catch (e) {}
+    h.classList.toggle("cours-verrouille", !ok);
+    document.getElementById("verrou-connexion").onclick = function () { if (window.MPB_COMPTE) MPB_COMPTE.connexion(); };
+    if (window.MPB_COMPTE) MPB_COMPTE.ecouter(function (u) {
+      h.classList.toggle("cours-verrouille", !u);
+      try { u ? localStorage.setItem("ma-bourse-membre", "1") : localStorage.removeItem("ma-bourse-membre"); } catch (e) {}
+    });
+  })();
+  </script>
   <h2 class="niveau">Les autres cours du niveau moyen</h2><div class="freres"><a href="courbe-de-phillips.html"><b>La courbe de Phillips</b><span>Le lien entre chômage et inflation : quand l'un baisse, l'autre a tendance à monter. Une idée qui a guidé les…</span></a><a href="regle-de-taylor.html"><b>La règle de Taylor</b><span>Une formule simple pour estimer à quel niveau une banque centrale « devrait » fixer son taux, selon…</span></a><a href="courbe-de-laffer.html"><b>La courbe de Laffer</b><span>L'idée qu'au-delà d'un certain taux, augmenter les impôts fait baisser les recettes de l'État, car on…</span></a><a href="loi-d-okun.html"><b>La loi d'Okun</b><span>Une règle simple qui relie la croissance au chômage : quand l'économie ralentit, le chômage monte, et on peut…</span></a></div>
   <div class="suite"><a href="theorie-quantitative-monnaie.html">← MV = PY : la monnaie et les prix</a></div>
   <p class="avert">Information générale et pédagogique, pas un conseil d'investissement. Dates et chiffres arrondis. Mis à jour le 11 décembre 2026.</p>
