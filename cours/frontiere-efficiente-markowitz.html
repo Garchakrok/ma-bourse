@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frontière efficiente de Markowitz : pourquoi diversifier réduit le risque · Ma Petite Bourse</title>
+<meta name="description" content="La théorie qui a prouvé, chiffres à l'appui, que mélanger des placements différents réduit le risque sans forcément réduire le rendement.">
+<link rel="canonical" href="https://www.mapetitebourse.fr/cours/frontiere-efficiente-markowitz.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Frontière efficiente de Markowitz : pourquoi diversifier réduit le risque"><meta property="og:description" content="La théorie qui a prouvé, chiffres à l'appui, que mélanger des placements différents réduit le risque sans forcément réduire le rendement."><meta property="og:url" content="https://www.mapetitebourse.fr/cours/frontiere-efficiente-markowitz.html"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="Ma Petite Bourse"><meta property="og:image" content="https://www.mapetitebourse.fr/apercu-partage.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml"><link rel="icon" href="../favicon.ico?v=2" sizes="any"><link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2"><meta name="theme-color" content="#f3f1ec">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<script>
+// Thème et fond cahier des cours, appliqués avant l'affichage (réglables sur la page Personnaliser)
+(function () {
+  var a = {}, t = null, c = null;
+  try { a = JSON.parse(localStorage.getItem("ma-bourse-apparence")) || {}; } catch (e) {}
+  var th = a.themes || {}; t = th.cours || th.accueil; c = a.cahierPages && a.cahierPages.cours; if (c == null) c = a.cahier;
+  try { if (!t) t = localStorage.getItem("ma-bourse-theme"); if (c == null) c = localStorage.getItem("ma-bourse-cahier"); } catch (e) {}
+  if (!/^(doux|terminal|neon|clair|ocean|vert)$/.test(t || "")) t = "doux"; // première visite : Doux, sans cahier
+  document.documentElement.setAttribute("data-accueil", t);
+  document.documentElement.classList.toggle("cahier", (c || "0") === "1");
+})();
+</script>
+<link rel="stylesheet" href="cours.css">
+<style>:root { --c0:#7c3aed; }</style>
+<script src="../compte-config.js"></script>
+<script src="../compte.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Frontière efficiente de Markowitz : pourquoi diversifier réduit le risque","description":"La théorie qui a prouvé, chiffres à l'appui, que mélanger des placements différents réduit le risque sans forcément réduire le rendement.","inLanguage":"fr-FR","url":"https://www.mapetitebourse.fr/cours/frontiere-efficiente-markowitz.html","dateModified":"2026-12-11","isPartOf":{"@type":"WebSite","name":"Ma Petite Bourse","url":"https://www.mapetitebourse.fr/"}}</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="gouttieres" aria-hidden="true">
+  <svg class="griffon cote g" viewBox="0 0 150 90" style="top:190px;width:150px;height:90px;--r:-5deg"><text x="6" y="40" font-size="30">i = 3 % / an</text><path d="M10 80 L140 54"/><circle cx="40" cy="74" r="3"/><circle cx="80" cy="66" r="3"/><circle cx="118" cy="58" r="3"/></svg>
+  <svg class="griffon cote g" viewBox="0 0 110 110" style="top:700px;width:110px;height:110px;--r:4deg"><circle cx="55" cy="55" r="42"/><path d="M55 55 L55 13"/><path d="M55 55 L93 72"/><path d="M55 55 L22 82"/><text x="60" y="44" font-size="20">PIB</text></svg>
+  <svg class="griffon cote g" viewBox="0 0 130 70" style="top:1250px;width:130px;height:70px;--r:-3deg"><text x="4" y="44" font-size="34">€ ⇄ $</text></svg>
+  <svg class="griffon cote g" viewBox="0 0 120 90" style="top:1800px;width:120px;height:90px;--r:2deg"><path d="M8 82 L114 82"/><path d="M10 82 L10 8"/><rect x="22" y="52" width="14" height="30"/><rect x="46" y="36" width="14" height="46"/><rect x="70" y="44" width="14" height="38"/><rect x="94" y="18" width="14" height="64"/></svg>
+  <svg class="griffon cote d" viewBox="0 0 170 80" style="top:330px;width:170px;height:80px;--r:4deg"><text x="4" y="36" font-size="30">taux ↑ prix ↓</text><path d="M6 52 C60 46 120 56 160 48"/></svg>
+  <svg class="griffon cote d" viewBox="0 0 120 100" style="top:950px;width:120px;height:100px;--r:-3deg"><path d="M10 88 L30 62 L48 72 L70 40 L88 50 L110 12"/><path d="M98 12 L111 11 L110 25"/><text x="10" y="40" font-size="22">bull</text></svg>
+  <svg class="griffon cote d" viewBox="0 0 110 90" style="top:1500px;width:110px;height:90px;--r:5deg"><circle cx="55" cy="45" r="36"/><text x="20" y="54" font-size="28">+2 %</text></svg>
+  <svg class="griffon cote d" viewBox="0 0 170 70" style="top:2100px;width:170px;height:70px;--r:-4deg"><text x="4" y="42" font-size="30">x̄ = Σx / n</text></svg>
+</div>
+<header class="enveloppe">
+  <a class="marque" href="../index.html" aria-label="Ma Petite Bourse, accueil">
+    <svg class="logo-mpb" viewBox="0 0 100 100" width="40" height="40" aria-hidden="true"><defs><clipPath id="mpb-c"><circle cx="50" cy="50" r="40"/></clipPath></defs><circle cx="50" cy="50" r="40" style="fill:var(--l-fond)"/><g clip-path="url(#mpb-c)" style="stroke:var(--l-anneau)" stroke-opacity=".22" stroke-width="1"><path d="M10 20H90M10 30H90M10 40H90M10 50H90M10 60H90M10 70H90M10 80H90M20 10V90M30 10V90M40 10V90M50 10V90M60 10V90M70 10V90M80 10V90"/></g><circle cx="50" cy="50" r="40" fill="none" style="stroke:var(--l-anneau)" stroke-width="5"/><path d="M14 86 L38 60 L50 68 L81 25" fill="none" style="stroke:var(--l-fleche)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M93 8 L66 17 L86 37 Z" style="fill:var(--l-fleche)" stroke-linejoin="round"/><text x="50" y="59" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-weight="800" font-size="27" style="fill:var(--l-texte);stroke:var(--l-fond)" stroke-width="5" paint-order="stroke" letter-spacing="-.5">MPB</text></svg>
+    Ma Petite Bourse
+  </a>
+  <nav class="selecteur" aria-label="Pages du site">
+    <a href="../index.html"><span class="k">0</span>Accueil</a>
+    <a href="../bourse.html"><span class="k">1</span>Bourse</a>
+    <a href="../crypto.html"><span class="k">2</span>Crypto</a>
+    <a href="../portefeuille.html"><span class="k">3</span>Portefeuille</a>
+    <a href="../macro.html"><span class="k">4</span>Macro</a>
+    <a href="index.html" class="on" aria-current="page"><span class="k">5</span>Cours</a>
+    <a href="../simulateur.html"><span class="k">6</span>Simulateur</a>
+    <a href="../classement.html"><span class="k">7</span>Classement</a>
+    <a href="../forum.html"><span class="k">8</span>Forum</a>
+  </nav>
+  <div class="droite">
+    <div class="date" id="date"></div>
+  </div>
+</header>
+<main class="enveloppe"><div class="colonne">
+<nav class="fil" aria-label="Fil d'Ariane"><a href="../index.html">Accueil</a> › <a href="index.html">Apprendre la macro</a> › <a href="index.html#moyen">Niveau moyen</a></nav>
+<article class="cours feuille">
+  <svg class="griffon dans-feuille" viewBox="0 0 170 60" aria-hidden="true"><text x="6" y="40" font-size="30">Δ% = (b−a)/a</text></svg>
+  <p class="chap-nom">Niveau moyen · Les grandes courbes de l'économie</p>
+  <h1>Frontière efficiente de Markowitz : pourquoi diversifier réduit le risque</h1>
+  <p class="chapo"><b>La frontière efficiente</b> : La théorie qui a prouvé, chiffres à l'appui, que mélanger des placements différents réduit le risque sans forcément réduire le rendement.</p>
+  <p class="repere prerequis">Avant de lire, les bases utiles : <a href="vix-volatilite.html">Volatilité (VIX)</a> · <a href="obligation-etat.html">Obligation d'État</a></p>
+  <h2 class="niveau">L'histoire</h2>
+  <h3>Qui l'a inventée ?</h3><p>En 1952, un jeune étudiant de 25 ans à Chicago, <b>Harry Markowitz</b>, publie un court article intitulé « Portfolio Selection ». Pour la première fois, il mesure le risque d'un placement par sa <b>volatilité</b> et montre comment le calculer pour un portefeuille entier. Il recevra le prix Nobel d'économie en 1990.</p>
+  <h2 class="niveau">Comment ça marche</h2>
+  <h3>L'idée clé : la corrélation</h3><p>Le risque d'un portefeuille n'est pas la moyenne des risques de ses lignes. Si deux placements ne montent et ne baissent pas en même temps (on dit qu'ils sont peu <b>corrélés</b>), leurs à-coups se compensent en partie. Exemple : deux placements ayant chacun 10 % de volatilité et aucune corrélation, mélangés à 50/50, donnent un portefeuille d'environ <b>7 %</b> de volatilité, pour le même rendement moyen.</p>
+  <h3>La frontière</h3><p>Si on calcule tous les mélanges possibles, on obtient un nuage de portefeuilles. Le bord supérieur de ce nuage s'appelle la <b>frontière efficiente</b> : pour chaque niveau de risque, ce sont les portefeuilles qui rapportent le plus. Un portefeuille en dessous de la frontière est « inefficace » : on peut faire mieux, avec le même risque.</p>
+  <figure class="schema"><svg viewBox="0 0 400 240" role="img" aria-label="Rendement attendu selon Risque (volatilité)"><path d="M60 20 V210 H385" class="sc-axe"/><path d="M55 27 L60 18 L65 27 M378 205 L387 210 L378 215" class="sc-axe"/><text x="385" y="230" text-anchor="end" class="sc-axe-t">Risque (volatilité) →</text><text x="66" y="16" class="sc-axe-t">↑ Rendement attendu</text><path d="M120 200 C90 150 110 90 200 65 S330 40 370 35" class="sc-ligne"/><text x="235" y="88" class="sc-lab">Frontière efficiente</text><circle cx="250" cy="150" r="4.5" class="sc-pt"/><text x="258" y="141" class="sc-note">Portefeuille inefficace</text><circle cx="103" cy="135" r="4.5" class="sc-pt"/><text x="118" y="152" class="sc-note">Risque minimal</text></svg><figcaption>Schéma simplifié, pour comprendre l'idée (pas de vraies données).</figcaption></figure>
+  <h2 class="niveau">Ce qu'il en reste aujourd'hui</h2>
+  <h3>Ses limites</h3><p>Les calculs se basent sur le passé : rendements, volatilités et corrélations changent. Surtout, dans les krachs, beaucoup de placements chutent en même temps et les corrélations montent d'un coup, comme en 2008 ou en mars 2020. En 2022, actions et obligations ont même baissé ensemble, ce qui est rare.</p>
+  <h3>Ce qui en est sorti</h3><p>La finance moderne repose sur cette idée : le modèle du CAPM de William Sharpe, la gestion indicielle et les ETF du monde entier comme le MSCI World, qui répartissent l'argent sur des centaines d'entreprises et de pays.</p>
+  <h3>Et pour vos placements ?</h3><p>Un portefeuille tout en Nvidia peut rapporter beaucoup, mais avec des chutes de 50 %. Ajouter des valeurs d'autres secteurs, d'autres pays ou des obligations lisse le parcours. La page Portefeuille du site montre votre répartition par secteur et par pays pour le vérifier.</p>
+  <div class="retenir"><h3>À retenir</h3><ul><li>Diversifier réduit le risque sans réduire forcément le rendement : c'est le seul « repas gratuit » de la finance.</li><li>Ce qui compte, c'est que les placements ne bougent pas tous ensemble.</li><li>Dans les krachs, les corrélations montent : la diversification protège moins, mais protège encore.</li></ul></div>
+  <h2 class="niveau">Les autres cours du niveau moyen</h2><div class="freres"><a href="courbe-de-phillips.html"><b>La courbe de Phillips</b><span>Le lien entre chômage et inflation : quand l'un baisse, l'autre a tendance à monter. Une idée qui a guidé les…</span></a><a href="regle-de-taylor.html"><b>La règle de Taylor</b><span>Une formule simple pour estimer à quel niveau une banque centrale « devrait » fixer son taux, selon…</span></a><a href="courbe-de-laffer.html"><b>La courbe de Laffer</b><span>L'idée qu'au-delà d'un certain taux, augmenter les impôts fait baisser les recettes de l'État, car on…</span></a><a href="loi-d-okun.html"><b>La loi d'Okun</b><span>Une règle simple qui relie la croissance au chômage : quand l'économie ralentit, le chômage monte, et on peut…</span></a></div>
+  <div class="suite"><a href="theorie-quantitative-monnaie.html">← MV = PY : la monnaie et les prix</a></div>
+  <p class="avert">Information générale et pédagogique, pas un conseil d'investissement. Dates et chiffres arrondis. Mis à jour le 11 décembre 2026.</p>
+</article>
+</div></main>
+<footer>
+  <a href="index.html">Apprendre la macro : 25 cours gratuits</a> · <a href="glossaire.html">Glossaire</a><br>
+  Information générale et pédagogique, pas un conseil d'investissement. Chiffres arrondis. · <a href="../mentions-legales.html">Mentions légales</a> · <a href="../confidentialite.html">Confidentialité</a>
+</footer>
+<script>document.getElementById("date").textContent = new Date().toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" }).replace(/^./, c => c.toUpperCase());</script>
+</body>
+</html>
