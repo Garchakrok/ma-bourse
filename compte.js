@@ -4,8 +4,8 @@
   var THEMES = [["clair", "Clair", "linear-gradient(135deg,#fcfbf8 50%,#b45309 50%)"], ["doux", "Doux", "linear-gradient(135deg,#eef5f1 50%,#0e7a60 50%)"],
     ["ocean", "Océan", "linear-gradient(135deg,#06111f 50%,#2dd4bf 50%)"], ["terminal", "Terminal", "linear-gradient(135deg,#0a0a0b 50%,#f5a524 50%)"],
     ["neon", "Néon", "linear-gradient(135deg,#07040f 40%,#ff2bd6 40%,#ff2bd6 70%,#00e5ff 70%)"], ["vert", "Vert", "linear-gradient(135deg,#010603 50%,#39ff88 50%)"],
-    ["noel", "Noël", "linear-gradient(135deg,#0b1d16 45%,#d62839 45%,#d62839 70%,#f2c14e 70%)"]];
-  var FONDS = { terminal: "#111113", neon: "#0f0a1c", clair: "#fcfbf8", doux: "#ffffff", ocean: "#0b1a2e", vert: "#03100a", noel: "#10281f" };
+    ["noel", "Noël", "linear-gradient(135deg,#0a1630 45%,#d62839 45%,#d62839 70%,#ffffff 70%)"]];
+  var FONDS = { terminal: "#111113", neon: "#0f0a1c", clair: "#fcfbf8", doux: "#ffffff", ocean: "#0b1a2e", vert: "#03100a", noel: "#102044" };
   var valide = function (t) { return /^(doux|terminal|neon|clair|ocean|vert|noel)$/.test(t || ""); };
   var chemin = location.pathname.toLowerCase();
   var nomFichier = (chemin.split("/").pop() || "index.html").replace(".html", "") || "index";
