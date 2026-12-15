@@ -2,9 +2,9 @@
 @import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap");
 
 :root {
-  --bg:#0a0a0b; --card:#111113; --card2:#111113; --text:#ededed; --muted:#9b9ba1; --faint:#6b6b72;
+  --bg:#0a0a0b; --card:#18181c; --card2:#18181c; --text:#ededed; --muted:#a8a8ae; --faint:#7c7c84;
   --accent:#f5a524; --accent2:#f5a524; --accent3:#f5a524; --pos:#22c55e; --neg:#ef4444;
-  --border:rgba(255,255,255,.08); --border2:color-mix(in srgb, var(--accent) 45%, transparent); --radius:6px;
+  --border:rgba(255,255,255,.13); --border2:color-mix(in srgb, var(--accent) 45%, transparent); --radius:6px;
   --mono:"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
 }
 html { scrollbar-color:#2a2a2e #0a0a0b; }
@@ -164,9 +164,9 @@ header .compte { margin-left:auto; margin-right:18px; }
 /* ================= Thèmes au choix (accueil) ================= */
 /* Néon */
 html[data-theme="neon"] {
-  --bg:#07040f; --card:#0f0a1c; --card2:#0f0a1c; --text:#f4eeff; --muted:#c3b8e0; --faint:#9284b8;
+  --bg:#07040f; --card:#170f2c; --card2:#170f2c; --text:#f4eeff; --muted:#c3b8e0; --faint:#9284b8;
   --accent:#ff2bd6; --accent2:#ff2bd6; --accent3:#ff2bd6; --pos:#39ff88; --neg:#ff3b6b;
-  --border:rgba(190,120,255,.18); --border2:rgba(255,43,214,.6);
+  --border:rgba(190,120,255,.3); --border2:rgba(255,43,214,.6);
 }
 html[data-theme="neon"] body {
   background-color:#07040f !important;
@@ -188,9 +188,9 @@ html[data-theme="neon"] .menu-compte { background:#120c22; }
 
 /* Océan (proposition) : bleu nuit et turquoise, plus doux pour les yeux */
 html[data-theme="ocean"] {
-  --bg:#06111f; --card:#0b1a2e; --card2:#0b1a2e; --text:#e6f1ff; --muted:#a9bdd3; --faint:#7890aa;
+  --bg:#06111f; --card:#11253f; --card2:#11253f; --text:#e6f1ff; --muted:#a9bdd3; --faint:#7890aa;
   --accent:#2dd4bf; --accent2:#2dd4bf; --accent3:#2dd4bf; --pos:#34d399; --neg:#f87171;
-  --border:rgba(148,197,255,.12); --border2:rgba(45,212,191,.5);
+  --border:rgba(148,197,255,.22); --border2:rgba(45,212,191,.5);
 }
 html[data-theme="ocean"] body {
   background-color:#06111f !important;
@@ -204,7 +204,7 @@ html[data-theme="ocean"] .menu-compte { background:#0b1a2e; }
 
 /* Vert : néon vert intégral sur fond noir */
 html[data-theme="vert"] {
-  --bg:#010603; --card:#03100a; --card2:#03100a; --text:#c9ffe0; --muted:#7fe8ad; --faint:#46b179;
+  --bg:#010603; --card:#061a10; --card2:#061a10; --text:#c9ffe0; --muted:#7fe8ad; --faint:#46b179;
   --accent:#39ff88; --accent2:#39ff88; --accent3:#39ff88; --pos:#39ff88; --neg:#ff4d6d;
   --border:rgba(57,255,136,.24); --border2:rgba(57,255,136,.7);
 }
@@ -237,9 +237,9 @@ html[data-theme="vert"] ::selection { background:#39ff88; color:#010603; }
 
 /* Noël : bleu nuit et rouge, quelques flocons (animés par compte.js) */
 html[data-theme="noel"] {
-  --bg:#0a1630; --card:#102044; --card2:#102044; --text:#f3f6ff; --muted:#c3cfec; --faint:#8ea0cb;
+  --bg:#0a1630; --card:#152a57; --card2:#152a57; --text:#f3f6ff; --muted:#c3cfec; --faint:#8ea0cb;
   --accent:#ff4d5e; --accent2:#ff4d5e; --accent3:#ff4d5e; --pos:#5ee39a; --neg:#ff7a7a;
-  --border:rgba(170,195,255,.16); --border2:rgba(255,77,94,.6); --crayon:#9fc3ff;
+  --border:rgba(170,195,255,.24); --border2:rgba(255,77,94,.6); --crayon:#9fc3ff;
 }
 html[data-theme="noel"] body {
   background-color:#0a1630 !important;
@@ -274,14 +274,14 @@ html[data-theme="noel"] main { position:relative; z-index:1; }
 
 /* Clair */
 html[data-theme="clair"] {
-  --bg:#f3f1ec; --card:#fcfbf8; --card2:#fcfbf8; --text:#2b2418; --muted:#5c5242; --faint:#7d7260;
+  --bg:#ebe7de; --card:#fffefb; --card2:#fffefb; --text:#2b2418; --muted:#5c5242; --faint:#7d7260;
   --accent:#b45309; --accent2:#b45309; --accent3:#b45309; --pos:#15803d; --neg:#dc2626;
-  --border:rgba(60,50,35,.16); --border2:rgba(180,83,9,.45);
+  --border:rgba(60,50,35,.2); --border2:rgba(180,83,9,.45);
   color-scheme:light;
 }
 html[data-theme="clair"] { scrollbar-color:#cfcac0 #f3f1ec; }
 html[data-theme="clair"] body {
-  background-color:#f3f1ec !important; color:var(--text);
+  background-color:#ebe7de !important; color:var(--text);
   background-image:
     linear-gradient(rgba(60,50,35,.05) 1px, transparent 1px),
     linear-gradient(90deg, rgba(60,50,35,.05) 1px, transparent 1px) !important;
@@ -318,14 +318,14 @@ html[data-theme="clair"] .sous-t.b { color:#b45309 !important; } html[data-theme
 
 /* Doux (vert d'eau, comme l'accueil) */
 html[data-theme="doux"] {
-  --bg:#eef5f1; --card:#ffffff; --card2:#ffffff; --text:#13261f; --muted:#3d5249; --faint:#5f7369;
+  --bg:#e2eee7; --card:#ffffff; --card2:#ffffff; --text:#13261f; --muted:#3d5249; --faint:#5f7369;
   --accent:#0e7a60; --accent2:#0e7a60; --accent3:#0e7a60; --pos:#0e6b55; --neg:#b42318;
-  --border:rgba(19,38,31,.16); --border2:rgba(14,122,96,.45);
+  --border:rgba(19,38,31,.2); --border2:rgba(14,122,96,.45);
   color-scheme:light;
 }
 html[data-theme="doux"] { scrollbar-color:#c9dcd3 #eef5f1; }
 html[data-theme="doux"] body {
-  background-color:#eef5f1 !important; color:var(--text);
+  background-color:#e2eee7 !important; color:var(--text);
   background-image:
     linear-gradient(rgba(19,38,31,.05) 1px, transparent 1px),
     linear-gradient(90deg, rgba(19,38,31,.05) 1px, transparent 1px) !important;
@@ -508,3 +508,9 @@ html[data-theme="terminal"] .grid .card .mc-choix:hover, html[data-theme="neon"]
 .tv-secours button:hover { background:color-mix(in srgb, var(--accent) 12%, transparent); }
 .tv-secours.petit { min-height:0; flex-direction:row; padding:8px 12px; font-size:13px; }
 .tv-secours.petit b { font-size:13px; } .tv-secours.petit button { margin:0; padding:3px 12px; }
+
+/* ===== Lisibilité : les bulles (cartes) ressortent nettement du fond, quel que soit le thème ===== */
+html body .card { box-shadow:0 0 0 1px var(--border), 0 10px 28px rgba(0,0,0,.42) !important; }
+html[data-theme="clair"] body .card, html[data-theme="doux"] body .card { border-color:var(--border) !important; box-shadow:0 1px 2px rgba(40,30,10,.06), 0 10px 26px rgba(40,30,10,.09) !important; }
+html[data-theme="neon"] body .card { box-shadow:0 0 0 1px rgba(255,43,214,.18), 0 0 26px rgba(160,60,255,.16), 0 10px 28px rgba(0,0,0,.5) !important; }
+html[data-theme="vert"] body .card { box-shadow:0 0 0 1px rgba(57,255,136,.2), 0 0 26px rgba(57,255,136,.10), 0 10px 28px rgba(0,0,0,.5) !important; }
