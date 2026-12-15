@@ -31,6 +31,16 @@ html[data-accueil="vert"] {
   --pos:#39ff88; --neg:#ff4d6d; --trait:rgba(57,255,136,.24); --sombre:#062014; --sombre-txt:#c9ffe0; --sombre-doux:#7fe8ad;
   --crayon:#39ff88; --grille:rgba(57,255,136,.07); --marge:rgba(57,255,136,.35); --surligneur:rgba(57,255,136,.25); --lueur:0 0 12px rgba(57,255,136,.55);
 }
+html[data-accueil="noel"] {
+  --fond:#0a1630; --carte:#102044; --encre:#f3f6ff; --doux:#c3cfec; --pale:rgba(255,77,94,.14); --accent:#ff4d5e; --accent-f:#ff6b78; --sur-accent:#0a1630;
+  --pos:#5ee39a; --neg:#ff7a7a; --trait:rgba(170,195,255,.18); --sombre:#9b1c2c; --sombre-txt:#fff6ea; --sombre-doux:#f3c9c9;
+  --crayon:#9fc3ff; --grille:rgba(170,195,255,.07); --marge:rgba(214,40,57,.5); --surligneur:rgba(214,40,57,.4);
+}
+html[data-accueil="noel"] body { background-image:radial-gradient(900px 460px at 8% -10%, rgba(214,40,57,.22), transparent 70%), radial-gradient(800px 460px at 100% 0%, rgba(91,157,255,.16), transparent 70%), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='90' viewBox='0 0 260 90'%3E%3Cg fill='%231b3170'%3E%3Cpath d='M30 20 L52 58 L42 58 L60 90 L0 90 L18 58 L8 58 Z'/%3E%3Cpath d='M110 40 L126 66 L119 66 L132 90 L88 90 L101 66 L94 66 Z'/%3E%3Cpath d='M190 6 L216 52 L204 52 L226 90 L154 90 L176 52 L164 52 Z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:auto, auto, 260px 90px; background-repeat:no-repeat, no-repeat, repeat-x; background-position:0 0, 0 0, left bottom; background-attachment:fixed; }
+html.cahier[data-accueil="noel"] body { background-image:linear-gradient(var(--grille) 1px, transparent 1px), linear-gradient(90deg, var(--grille) 1px, transparent 1px), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='90' viewBox='0 0 260 90'%3E%3Cg fill='%231b3170'%3E%3Cpath d='M30 20 L52 58 L42 58 L60 90 L0 90 L18 58 L8 58 Z'/%3E%3Cpath d='M110 40 L126 66 L119 66 L132 90 L88 90 L101 66 L94 66 Z'/%3E%3Cpath d='M190 6 L216 52 L204 52 L226 90 L154 90 L176 52 L164 52 Z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:26px 26px, 26px 26px, 260px 90px; background-repeat:repeat, repeat, repeat-x; background-position:-1px -1px, -1px -1px, left bottom; background-attachment:scroll, scroll, fixed; }
+.noel-neige { position:fixed; inset:0; width:100vw; height:100vh; pointer-events:none; z-index:55; }
 html { --pale-txt:color-mix(in srgb, var(--doux) 70%, var(--fond)); }
 
 /* Couleur du chapitre (--c0, posée par la page) : assombrie sur les thèmes clairs, remplacée par l'accent sur Terminal et Vert */
@@ -240,7 +250,7 @@ html.cahier .chap-bloc h2 span { border:2px solid var(--crayon); background:tran
 /* Trous de perforation à gauche de la marge (mode cahier) */
 html.cahier { --trou:rgba(60,50,35,.16); --trou-bord:rgba(60,50,35,.22); }
 html.cahier[data-theme="terminal"], html.cahier[data-theme="neon"], html.cahier[data-theme="ocean"], html.cahier[data-theme="vert"],
-html.cahier[data-accueil="terminal"], html.cahier[data-accueil="neon"], html.cahier[data-accueil="ocean"], html.cahier[data-accueil="vert"] { --trou:rgba(0,0,0,.55); --trou-bord:rgba(255,255,255,.10); }
+html.cahier[data-accueil="terminal"], html.cahier[data-accueil="neon"], html.cahier[data-accueil="ocean"], html.cahier[data-accueil="vert"], html.cahier[data-accueil="noel"] { --trou:rgba(0,0,0,.55); --trou-bord:rgba(255,255,255,.10); }
 @media (min-width:1300px) {
 html.cahier body { position:relative; } html.cahier body::after { content:""; position:absolute; top:0; bottom:0; left:calc(max(10px, 50% - 612px) / 2 - 9px); width:18px; pointer-events:none; z-index:0;
   background-image:radial-gradient(circle at 9px 9px, var(--trou) 0 6.5px, var(--trou-bord) 6.5px 8px, transparent 8.5px);

@@ -21,7 +21,7 @@
   t = a.themes && a.themes.accueil; c = a.cahierPages && a.cahierPages.accueil; if (c == null) c = a.cahier;
   try { if (!t) t = localStorage.getItem("ma-bourse-theme"); if (c == null) c = localStorage.getItem("ma-bourse-cahier"); } catch (e) {}
   // Par défaut (première visite) : thème Doux, sans le fond cahier
-  if (!/^(doux|terminal|neon|clair|ocean|vert)$/.test(t || "")) t = "doux";
+  if (!/^(doux|terminal|neon|clair|ocean|vert|noel)$/.test(t || "")) t = "doux";
   document.documentElement.setAttribute("data-accueil", t);
   document.documentElement.classList.toggle("cahier", (c || "0") === "1");
   var bl = (a.blocs && a.blocs.accueil) || {};
@@ -66,9 +66,20 @@
     --crayon:#39ff88; --grille:rgba(57,255,136,.07); --marge:rgba(57,255,136,.35); --surligneur:rgba(57,255,136,.25);
     --p1:#39ff88; --p2:#39ff88; --p3:#39ff88; --p4:#39ff88; --lueur:0 0 12px rgba(57,255,136,.55);
   }
+  html[data-accueil="noel"] {
+    --fond:#0a1630; --carte:#102044; --encre:#f3f6ff; --doux:#c3cfec; --pale:rgba(255,77,94,.14); --accent:#ff4d5e; --accent-f:#ff6b78; --sur-accent:#0a1630;
+    --pos:#5ee39a; --neg:#ff7a7a; --trait:rgba(170,195,255,.18); --sombre:#9b1c2c; --sombre-txt:#fff6ea; --sombre-doux:#f3c9c9; --sombre-bord:rgba(255,246,234,.3);
+    --crayon:#9fc3ff; --grille:rgba(170,195,255,.07); --marge:rgba(214,40,57,.5); --surligneur:rgba(214,40,57,.4);
+    --p1:#ff4d5e; --p2:#ff7a7a; --p3:#5ee39a; --p4:#9fd3ff;
+  }
+  html[data-accueil="noel"] body { background-image:radial-gradient(900px 460px at 8% -10%, rgba(214,40,57,.22), transparent 70%), radial-gradient(800px 460px at 100% 0%, rgba(91,157,255,.16), transparent 70%), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='90' viewBox='0 0 260 90'%3E%3Cg fill='%231b3170'%3E%3Cpath d='M30 20 L52 58 L42 58 L60 90 L0 90 L18 58 L8 58 Z'/%3E%3Cpath d='M110 40 L126 66 L119 66 L132 90 L88 90 L101 66 L94 66 Z'/%3E%3Cpath d='M190 6 L216 52 L204 52 L226 90 L154 90 L176 52 L164 52 Z'/%3E%3C/g%3E%3C/svg%3E");
+    background-size:auto, auto, 260px 90px; background-repeat:no-repeat, no-repeat, repeat-x; background-position:0 0, 0 0, left bottom; background-attachment:fixed; }
+  html.cahier[data-accueil="noel"] body { background-image:linear-gradient(var(--grille) 1px, transparent 1px), linear-gradient(90deg, var(--grille) 1px, transparent 1px), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='90' viewBox='0 0 260 90'%3E%3Cg fill='%231b3170'%3E%3Cpath d='M30 20 L52 58 L42 58 L60 90 L0 90 L18 58 L8 58 Z'/%3E%3Cpath d='M110 40 L126 66 L119 66 L132 90 L88 90 L101 66 L94 66 Z'/%3E%3Cpath d='M190 6 L216 52 L204 52 L226 90 L154 90 L176 52 L164 52 Z'/%3E%3C/g%3E%3C/svg%3E");
+    background-size:26px 26px, 26px 26px, 260px 90px; background-repeat:repeat, repeat, repeat-x; background-position:-1px -1px, -1px -1px, left bottom; background-attachment:scroll, scroll, fixed; }
+  .noel-neige { position:fixed; inset:0; width:100vw; height:100vh; pointer-events:none; z-index:55; }
   html[data-accueil="neon"] h1, html[data-accueil="vert"] h1 { text-shadow:var(--lueur); }
-  html[data-accueil="terminal"] .carte, html[data-accueil="neon"] .carte, html[data-accueil="ocean"] .carte, html[data-accueil="vert"] .carte,
-  html[data-accueil="terminal"] .bloc, html[data-accueil="neon"] .bloc, html[data-accueil="ocean"] .bloc, html[data-accueil="vert"] .bloc { border:1px solid var(--trait); }
+  html[data-accueil="terminal"] .carte, html[data-accueil="neon"] .carte, html[data-accueil="ocean"] .carte, html[data-accueil="vert"] .carte, html[data-accueil="noel"] .carte,
+  html[data-accueil="terminal"] .bloc, html[data-accueil="neon"] .bloc, html[data-accueil="ocean"] .bloc, html[data-accueil="vert"] .bloc, html[data-accueil="noel"] .bloc { border:1px solid var(--trait); }
 
   * { box-sizing:border-box; }
   html { background:var(--fond); }
@@ -266,7 +277,7 @@
   /* Trous de perforation à gauche de la marge (mode cahier) */
   html.cahier { --trou:rgba(60,50,35,.16); --trou-bord:rgba(60,50,35,.22); }
   html.cahier[data-theme="terminal"], html.cahier[data-theme="neon"], html.cahier[data-theme="ocean"], html.cahier[data-theme="vert"],
-  html.cahier[data-accueil="terminal"], html.cahier[data-accueil="neon"], html.cahier[data-accueil="ocean"], html.cahier[data-accueil="vert"] { --trou:rgba(0,0,0,.55); --trou-bord:rgba(255,255,255,.10); }
+  html.cahier[data-accueil="terminal"], html.cahier[data-accueil="neon"], html.cahier[data-accueil="ocean"], html.cahier[data-accueil="vert"], html.cahier[data-accueil="noel"], html.cahier[data-theme="noel"] { --trou:rgba(0,0,0,.55); --trou-bord:rgba(255,255,255,.10); }
   @media (min-width:1300px) {
   html.cahier body { position:relative; } html.cahier body::after { content:""; position:absolute; top:0; bottom:0; left:calc(max(10px, 50% - 612px) / 2 - 9px); width:18px; pointer-events:none; z-index:0;
     background-image:radial-gradient(circle at 9px 9px, var(--trou) 0 6.5px, var(--trou-bord) 6.5px 8px, transparent 8.5px);
@@ -445,7 +456,7 @@
       <svg class="griffon" viewBox="0 0 140 44" style="width:140px;height:44px"><text x="4" y="30" font-size="26" transform="rotate(3 4 30)">x̄ = Σx / n</text></svg>
     </div>
     <span class="lab accroche" id="lab-theme" title="Thème de la page d'accueil. Chaque page a son propre thème.">Votre site, votre style : essayez</span>
-    <div class="themes" role="radiogroup" aria-labelledby="lab-theme"><button type="button" data-t="clair" role="radio" aria-label="Clair" title="Clair"><span class="rond" style="background:linear-gradient(135deg,#fcfbf8 50%,#b45309 50%)"></span></button><button type="button" data-t="doux" role="radio" aria-label="Doux" title="Doux"><span class="rond" style="background:linear-gradient(135deg,#eef5f1 50%,#0e7a60 50%)"></span></button><button type="button" data-t="ocean" role="radio" aria-label="Océan" title="Océan"><span class="rond" style="background:linear-gradient(135deg,#06111f 50%,#2dd4bf 50%)"></span></button><button type="button" data-t="terminal" role="radio" aria-label="Terminal" title="Terminal"><span class="rond" style="background:linear-gradient(135deg,#0a0a0b 50%,#f5a524 50%)"></span></button><button type="button" data-t="neon" role="radio" aria-label="Néon" title="Néon"><span class="rond" style="background:linear-gradient(135deg,#07040f 40%,#ff2bd6 40%,#ff2bd6 70%,#00e5ff 70%)"></span></button><button type="button" data-t="vert" role="radio" aria-label="Vert" title="Vert"><span class="rond" style="background:linear-gradient(135deg,#010603 50%,#39ff88 50%)"></span></button></div>
+    <div class="themes" role="radiogroup" aria-labelledby="lab-theme"><button type="button" data-t="clair" role="radio" aria-label="Clair" title="Clair"><span class="rond" style="background:linear-gradient(135deg,#fcfbf8 50%,#b45309 50%)"></span></button><button type="button" data-t="doux" role="radio" aria-label="Doux" title="Doux"><span class="rond" style="background:linear-gradient(135deg,#eef5f1 50%,#0e7a60 50%)"></span></button><button type="button" data-t="ocean" role="radio" aria-label="Océan" title="Océan"><span class="rond" style="background:linear-gradient(135deg,#06111f 50%,#2dd4bf 50%)"></span></button><button type="button" data-t="terminal" role="radio" aria-label="Terminal" title="Terminal"><span class="rond" style="background:linear-gradient(135deg,#0a0a0b 50%,#f5a524 50%)"></span></button><button type="button" data-t="neon" role="radio" aria-label="Néon" title="Néon"><span class="rond" style="background:linear-gradient(135deg,#07040f 40%,#ff2bd6 40%,#ff2bd6 70%,#00e5ff 70%)"></span></button><button type="button" data-t="vert" role="radio" aria-label="Vert" title="Vert"><span class="rond" style="background:linear-gradient(135deg,#010603 50%,#39ff88 50%)"></span></button><button type="button" data-t="noel" role="radio" aria-label="Noël" title="Noël"><span class="rond" style="background:linear-gradient(135deg,#0a1630 45%,#d62839 45%,#d62839 70%,#ffffff 70%)"></span></button></div>
     <span class="sep" aria-hidden="true"></span>
     <button type="button" class="cahier-bascule" id="cahier-bascule" role="switch" aria-checked="true">
       <span class="interr" aria-hidden="true"><i></i></span>Cahier
@@ -797,7 +808,7 @@ function marquer() {
   document.querySelectorAll(".themes button").forEach(b => { b.classList.toggle("on", b.dataset.t === t); b.setAttribute("aria-checked", b.dataset.t === t); });
   $("cahier-bascule").setAttribute("aria-checked", c === "1");
 }
-document.querySelectorAll(".themes button").forEach(b => b.onclick = () => { document.documentElement.setAttribute("data-accueil", b.dataset.t); if (window.MPB_APPARENCE) MPB_APPARENCE.choisir(b.dataset.t, "accueil"); marquer(); });
+document.querySelectorAll(".themes button").forEach(b => b.onclick = () => { document.documentElement.setAttribute("data-accueil", b.dataset.t); document.documentElement.setAttribute("data-theme", b.dataset.t); if (window.MPB_APPARENCE) MPB_APPARENCE.choisir(b.dataset.t, "accueil"); marquer(); });
 $("cahier-bascule").onclick = () => { const on = !document.documentElement.classList.contains("cahier"); document.documentElement.classList.toggle("cahier", on); if (window.MPB_APPARENCE) MPB_APPARENCE.choisirCahier(on); marquer(); };
 marquer();
 

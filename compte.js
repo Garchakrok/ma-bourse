@@ -3,9 +3,10 @@
 (function () {
   var THEMES = [["clair", "Clair", "linear-gradient(135deg,#fcfbf8 50%,#b45309 50%)"], ["doux", "Doux", "linear-gradient(135deg,#eef5f1 50%,#0e7a60 50%)"],
     ["ocean", "Océan", "linear-gradient(135deg,#06111f 50%,#2dd4bf 50%)"], ["terminal", "Terminal", "linear-gradient(135deg,#0a0a0b 50%,#f5a524 50%)"],
-    ["neon", "Néon", "linear-gradient(135deg,#07040f 40%,#ff2bd6 40%,#ff2bd6 70%,#00e5ff 70%)"], ["vert", "Vert", "linear-gradient(135deg,#010603 50%,#39ff88 50%)"]];
-  var FONDS = { terminal: "#111113", neon: "#0f0a1c", clair: "#fcfbf8", doux: "#ffffff", ocean: "#0b1a2e", vert: "#03100a" };
-  var valide = function (t) { return /^(doux|terminal|neon|clair|ocean|vert)$/.test(t || ""); };
+    ["neon", "Néon", "linear-gradient(135deg,#07040f 40%,#ff2bd6 40%,#ff2bd6 70%,#00e5ff 70%)"], ["vert", "Vert", "linear-gradient(135deg,#010603 50%,#39ff88 50%)"],
+    ["noel", "Noël", "linear-gradient(135deg,#0a1630 45%,#d62839 45%,#d62839 70%,#ffffff 70%)"]];
+  var FONDS = { terminal: "#111113", neon: "#0f0a1c", clair: "#fcfbf8", doux: "#ffffff", ocean: "#0b1a2e", vert: "#03100a", noel: "#102044" };
+  var valide = function (t) { return /^(doux|terminal|neon|clair|ocean|vert|noel)$/.test(t || ""); };
   var chemin = location.pathname.toLowerCase();
   var nomFichier = (chemin.split("/").pop() || "index.html").replace(".html", "") || "index";
   var page = /\/(cours|resume)\//.test(chemin) ? "cours" : nomFichier === "index" ? "accueil" : /^(simulateur-|tableau-mensualites|flat-tax)/.test(nomFichier) ? "simulateur" : nomFichier;
@@ -24,7 +25,7 @@
     return t;
   }
   function ecrireApp(a) { try { localStorage.setItem("ma-bourse-apparence", JSON.stringify(a)); } catch (e) {} }
-  var t = themeDe(page);
+  var t = themeDe(page), EST_NOEL = t === "noel";
   document.documentElement.setAttribute("data-theme", t);
   window.TV_THEME = (t === "clair" || t === "doux") ? "light" : "dark";
   window.TV_FOND = FONDS[t];
@@ -111,6 +112,15 @@
     // Inflation
     S(200, 80, 3, '<text x="4" y="30" font-size="22">inflation ↑</text><text x="4" y="60" font-size="22">pouvoir d\'achat ↓</text><path d="M118 10 C130 20 130 40 118 50"/>', "griffon-coin")
   ];
+  // Thème Noël : les petits dessins deviennent des sapins, flocons, cadeaux…
+  var PETITS_NOEL = [
+    S(40, 34, -4, '<path d="M20 3 L30 15 L25 15 L33 25 L7 25 L15 15 L10 15 Z"/><path d="M20 25 L20 31"/>'),
+    S(40, 34, 5, '<path d="M20 3 V31 M8 10 L32 24 M8 24 L32 10"/><path d="M16 5 L20 9 L24 5 M16 29 L20 25 L24 29"/>'),
+    S(44, 34, -3, '<rect x="6" y="13" width="32" height="18" rx="2"/><path d="M22 13 V31 M6 21 H38"/><path d="M22 13 C14 4 10 12 22 13 C34 4 30 12 22 13"/>'),
+    S(40, 30, 6, '<path d="M20 4 L24 13 L34 14 L26 20 L29 29 L20 24 L11 29 L14 20 L6 14 L16 13 Z"/>'),
+    S(96, 30, -3, '<text x="4" y="23" font-size="22">ho ho ho !</text>'),
+    S(36, 36, 3, '<circle cx="18" cy="21" r="12"/><path d="M15 9 L21 9 L21 5 L15 5 Z M18 5 C18 1 24 1 24 4"/><path d="M11 19 C15 15 21 15 25 19"/>')
+  ];
   // Le petit chiffre du portefeuille : la vraie variation du jour, mise à jour avec les cours
   function majChiffre() {
     var g = document.getElementById("griffon-jour"), src = document.getElementById("t-jourp"); if (!g || !src) return;
@@ -123,7 +133,7 @@
     var h = document.querySelectorAll("main .tete h2"), k = 0;
     Array.prototype.forEach.call(h, function (x) {
       if (x.id === "titre-detail" || x.querySelector(".griffon-t") || k >= 6) return;
-      var html = PETITS[k % PETITS.length];
+      var html = (function (L) { return L[k % L.length]; })(EST_NOEL ? PETITS_NOEL : PETITS);
       if (page === "portefeuille" && k === 1) html = '<svg class="griffon-t" id="griffon-jour" aria-hidden="true" viewBox="0 0 120 30" width="120" height="30" style="--r:3deg"><text x="4" y="23" font-size="24">… auj.</text></svg>';
       x.insertAdjacentHTML("beforeend", html); k++;
     });
@@ -151,6 +161,14 @@
     F("cycle économique", '<path d="M20 220 L370 220"/><path d="M20 160 C60 100 90 60 130 60 C170 60 200 200 240 200 C280 200 320 70 370 60"/><path d="M20 190 L370 90" stroke-dasharray="4 8"/><text x="112" y="48" font-size="18">pic</text><text x="222" y="214" font-size="18">creux</text><text x="40" y="96" font-size="18">expansion</text><text x="150" y="150" font-size="18">récession</text><text x="290" y="120" font-size="16">tendance</text>'),
     F("Black-Scholes", '<text x="14" y="70" font-size="26">C = S·N(d₁) − K·e<tspan dy="-10" font-size="16">−rT</tspan><tspan dy="10">·N(d₂)</tspan></text><text x="14" y="120" font-size="22">d₁ = [ln(S/K) + (r + σ²/2)T] / σ√T</text><path d="M60 220 C120 220 150 150 190 150 C230 150 260 220 320 220"/><path d="M190 150 L190 220" stroke-dasharray="4 6"/>'),
     F("intérêts composés", AXES("t", "€") + '<path d="M40 200 C160 196 260 150 350 30"/><path d="M40 200 L350 150" stroke-dasharray="6 6"/><text x="16" y="60" font-size="22">C·(1 + r)ⁿ</text><text x="280" y="140" font-size="16">simples</text>')
+  ];
+  var SCHEMAS_NOEL = [
+    F("joyeux Noël !", '<path d="M190 18 L196 32 L211 33 L199 42 L203 57 L190 49 L177 57 L181 42 L169 33 L184 32 Z"/><path d="M190 60 L240 112 L218 112 L270 166 L242 166 L300 222 L80 222 L138 166 L110 166 L162 112 L140 112 Z"/><path d="M176 222 L176 244 L204 244 L204 222"/><path d="M150 104 C175 122 210 118 232 104 M128 158 C170 180 220 176 254 158" stroke-dasharray="3 7"/><circle cx="168" cy="134" r="6"/><circle cx="222" cy="140" r="6"/><circle cx="150" cy="196" r="6"/><circle cx="246" cy="200" r="6"/><circle cx="198" cy="182" r="6"/>'),
+    F("le sapin des marchés", '<path d="M30 226 L350 226"/><path d="M190 22 L190 54"/><rect x="182" y="30" width="16" height="18"/><path d="M160 60 L160 100 M220 60 L220 100"/><rect x="152" y="68" width="16" height="22"/><rect x="212" y="66" width="16" height="24"/><path d="M128 104 L128 150 M190 104 L190 150 M252 104 L252 150"/><rect x="120" y="112" width="16" height="28"/><rect x="182" y="110" width="16" height="30"/><rect x="244" y="114" width="16" height="26"/><path d="M96 156 L96 214 M150 156 L150 214 M230 156 L230 214 M284 156 L284 214"/><rect x="88" y="166" width="16" height="36"/><rect x="142" y="162" width="16" height="38"/><rect x="222" y="164" width="16" height="36"/><rect x="276" y="168" width="16" height="34"/><text x="198" y="22" font-size="20">★</text>'),
+    F("bonhomme de neige", '<circle cx="190" cy="186" r="44"/><circle cx="190" cy="112" r="32"/><circle cx="190" cy="58" r="24"/><path d="M168 36 L212 36 M174 36 L176 8 L204 8 L206 36"/><circle cx="182" cy="54" r="2.5"/><circle cx="198" cy="54" r="2.5"/><path d="M190 62 L208 66 L190 68"/><path d="M166 84 C180 92 200 92 214 84 L222 108 M214 84 L230 102"/><circle cx="190" cy="112" r="3"/><circle cx="190" cy="132" r="3"/><circle cx="190" cy="176" r="3"/><path d="M160 106 L112 76 L104 62 M122 82 L108 86 M220 106 L270 80 L282 70 M260 84 L274 90"/><text x="276" y="128" font-size="20">€</text><path d="M30 230 C110 222 270 222 350 230"/>'),
+    F("un cadeau : des dividendes", '<rect x="100" y="100" width="180" height="120" rx="6"/><rect x="88" y="76" width="204" height="30" rx="4"/><path d="M190 76 L190 220"/><path d="M190 76 C150 30 120 64 190 76 C260 30 230 64 190 76"/><text x="124" y="176" font-size="40">€</text><text x="226" y="176" font-size="40">€</text><path d="M300 60 L306 74 L320 76 L310 84 L312 98 L300 90 L288 98 L290 84 L280 76 L294 74 Z"/>'),
+    F("le rallye du Père Noël", AXES("déc.", "€") + '<path d="M50 190 L90 196 L130 176 L170 182 L210 150 L250 156 L290 110 L330 70"/><path d="M330 46 L335 58 L348 59 L338 67 L341 80 L330 73 L319 80 L322 67 L312 59 L325 58 Z"/><text x="160" y="96" font-size="20">24</text><text x="196" y="96" font-size="20">25</text><path d="M150 76 L228 76 L228 104 L150 104 Z"/>'),
+    F("flocon (pas krach !)", '<path d="M190 30 V210 M112 75 L268 165 M112 165 L268 75"/><path d="M174 46 L190 62 L206 46 M174 194 L190 178 L206 194 M120 96 L142 88 L136 64 M260 144 L238 152 L244 176 M120 144 L142 152 L136 176 M260 96 L238 88 L244 64"/><circle cx="190" cy="120" r="12"/><text x="40" y="60" font-size="20">*</text><text x="320" y="200" font-size="20">*</text><text x="60" y="210" font-size="16">*</text><text x="310" y="50" font-size="16">*</text>')
   ];
   function fondSchemas() {
     var main = document.querySelector("main");
@@ -199,7 +217,7 @@
         }
         if (!mieux || note < .5) { ti++; continue; }
         var r = [-5, 4, -3, 6, -4, 3][vus % 6];
-        html += '<div class="schema" style="left:' + mieux[0] * CASE + "px;top:" + mieux[1] * CASE + "px;transform:rotate(" + r + 'deg)">' + SCHEMAS[(depart + vus) % SCHEMAS.length].replace('width="380" height="270"', 'width="' + Math.round(LS * k) + '" height="' + Math.round(HS * k) + '"') + "</div>";
+        html += '<div class="schema" style="left:' + mieux[0] * CASE + "px;top:" + mieux[1] * CASE + "px;transform:rotate(" + r + 'deg)">' + (function (L) { return L[(depart + vus) % L.length]; })(EST_NOEL ? SCHEMAS_NOEL : SCHEMAS).replace('width="380" height="270"', 'width="' + Math.round(LS * k) + '" height="' + Math.round(HS * k) + '"') + "</div>";
         // la zone prise ne sert plus (pas deux schémas l'un sur l'autre)
         for (var yy = Math.max(0, mieux[1] - 2); yy < Math.min(lignes, mieux[1] + ch + 2); yy++) for (var xx = Math.max(0, mieux[0] - 2); xx < Math.min(cols, mieux[0] + cw + 2); xx++) g[yy * cols + xx] = 1;
         vus++;
@@ -381,6 +399,30 @@
       .catch(function (e) { alert("Suppression impossible : " + ((e && e.message) || e)); });
   }
 
-  function init() { construire(); if (window.MPB_APPARENCE) { window.MPB_APPARENCE.bouton(); window.MPB_APPARENCE.griffons(); window.MPB_APPARENCE.fondSchemas(); } if (config && enLigne) demarrer().catch(function () {}); }
+  // ---------- Thème Noël : quelques flocons qui tombent doucement ----------
+  function noelActif() { var h = document.documentElement; return (h.getAttribute("data-accueil") || h.getAttribute("data-theme")) === "noel"; }
+  function neige() {
+    var cv = null, ctx, flocons = [], anim = 0, W = 0, H = 0, calme = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function taille() { var r = window.devicePixelRatio || 1; W = innerWidth; H = innerHeight; cv.width = W * r; cv.height = H * r; ctx.setTransform(r, 0, 0, r, 0, 0); }
+    function nouveau(haut) { return { x: Math.random() * W, y: haut ? -10 : Math.random() * H, r: 1 + Math.random() * 2.2, v: .25 + Math.random() * .55, a: Math.random() * 6.28, o: .35 + Math.random() * .45 }; }
+    function tour() {
+      ctx.clearRect(0, 0, W, H);
+      for (var i = 0; i < flocons.length; i++) { var f = flocons[i]; f.y += f.v; f.a += .01; f.x += Math.sin(f.a) * .3;
+        if (f.y > H + 6) flocons[i] = nouveau(true);
+        ctx.globalAlpha = f.o; ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fill(); }
+      anim = requestAnimationFrame(tour);
+    }
+    function maj() {
+      var on = noelActif() && !calme;
+      if (on && !cv) {
+        cv = document.createElement("canvas"); cv.className = "noel-neige"; cv.setAttribute("aria-hidden", "true"); document.body.appendChild(cv);
+        ctx = cv.getContext("2d"); taille(); ctx.fillStyle = "#ffffff"; addEventListener("resize", function () { if (cv) { taille(); ctx.fillStyle = "#ffffff"; } });
+        var n = W < 700 ? 22 : 45; flocons = []; for (var i = 0; i < n; i++) flocons.push(nouveau(false)); tour();
+      } else if (!on && cv) { cancelAnimationFrame(anim); cv.remove(); cv = null; }
+    }
+    maj(); new MutationObserver(maj).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "data-accueil"] });
+  }
+
+  function init() { construire(); if (window.MPB_APPARENCE) { window.MPB_APPARENCE.bouton(); window.MPB_APPARENCE.griffons(); window.MPB_APPARENCE.fondSchemas(); } neige(); if (config && enLigne) demarrer().catch(function () {}); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();
