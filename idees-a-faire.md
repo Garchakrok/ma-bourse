@@ -12,6 +12,13 @@
 - Pouvoir désactiver ce fond et ces illustrations.
 - But : que chacun configure le site comme il le souhaite.
 
+## Noté le 23 décembre 2026 : une application Raven sur téléphone
+- Une vraie application iPhone, dans l'esprit de Duolingo, avec Raven comme mascotte.
+- Des widgets Raven sur l'écran d'accueil : le portefeuille et sa variation du jour, et des cours proposés.
+- À prévoir : l'abonnement développeur Apple, 99 $ par an, obligatoire pour publier sur l'App Store. Un simple identifiant Apple suffit pour tester sur son propre téléphone.
+- Déjà prêt et réutilisable : le compte Google du site, le portefeuille en ligne, les cours, et les calculs de Raven sur ordinateur.
+- À vérifier avant de publier : les conditions des sources de cours et d'actualités (le flux Google Actualités est réservé à un usage personnel).
+
 ## Petits défauts à corriger (notés le 1er décembre 2026, au soir)
 - ~~**Courbe « Évolution » du portefeuille** : bulle trop sombre.~~ Fait le 2 décembre.
 - ~~**Barre de pages en haut**~~ : fait le 2 décembre, elle est au même endroit partout. Reste à lui donner exactement le même style sur toutes les pages.
